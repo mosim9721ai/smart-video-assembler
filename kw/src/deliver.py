@@ -66,6 +66,7 @@ def build_srt(ep_id):
 def cover(ep_id):
     ep = importlib.import_module(f"episode.{ep_id}_lines")
     tl = load_timeline(ep_id)
+    tl["captions"], tl["speakers"] = [], []          # clean cover: no caption words
     st = Stage(tl, 2.0)
     p = ROOT / "out" / f"{ep.TITLE}_cover.png"
     st.save_png(COVER_T, p)
