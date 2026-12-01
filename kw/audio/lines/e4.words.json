@@ -1,0 +1,85 @@
+{
+ "id": "e4",
+ "speaker": "N",
+ "text": "Then their own scout plane circled over Reykjavik, and alerted everyone. Even the German consul.",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 5.863,
+ "words": [
+  {
+   "w": "Then",
+   "s": 0.069,
+   "e": 0.244
+  },
+  {
+   "w": "their",
+   "s": 0.294,
+   "e": 0.419
+  },
+  {
+   "w": "own",
+   "s": 0.469,
+   "e": 0.669
+  },
+  {
+   "w": "scout",
+   "s": 0.744,
+   "e": 1.044
+  },
+  {
+   "w": "plane",
+   "s": 1.094,
+   "e": 1.419
+  },
+  {
+   "w": "circled",
+   "s": 1.494,
+   "e": 1.819
+  },
+  {
+   "w": "over",
+   "s": 1.844,
+   "e": 2.019
+  },
+  {
+   "w": "Reykjavik,",
+   "s": 2.069,
+   "e": 2.769
+  },
+  {
+   "w": "and",
+   "s": 2.964,
+   "e": 3.039
+  },
+  {
+   "w": "alerted",
+   "s": 3.089,
+   "e": 3.439
+  },
+  {
+   "w": "everyone.",
+   "s": 3.489,
+   "e": 4.264
+  },
+  {
+   "w": "Even",
+   "s": 4.464,
+   "e": 4.714
+  },
+  {
+   "w": "the",
+   "s": 4.739,
+   "e": 4.789
+  },
+  {
+   "w": "German",
+   "s": 4.839,
+   "e": 5.189
+  },
+  {
+   "w": "consul.",
+   "s": 5.239,
+   "e": 5.723
+  }
+ ]
+}

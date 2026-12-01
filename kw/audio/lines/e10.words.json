@@ -1,0 +1,40 @@
+{
+ "id": "e10",
+ "speaker": "N",
+ "text": "And that was the entire battle.",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 1.741,
+ "words": [
+  {
+   "w": "And",
+   "s": 0.069,
+   "e": 0.144
+  },
+  {
+   "w": "that",
+   "s": 0.194,
+   "e": 0.394
+  },
+  {
+   "w": "was",
+   "s": 0.444,
+   "e": 0.594
+  },
+  {
+   "w": "the",
+   "s": 0.594,
+   "e": 0.694
+  },
+  {
+   "w": "entire",
+   "s": 0.744,
+   "e": 1.169
+  },
+  {
+   "w": "battle.",
+   "s": 1.219,
+   "e": 1.621
+  }
+ ]
+}

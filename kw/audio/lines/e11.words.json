@@ -1,0 +1,45 @@
+{
+ "id": "e11",
+ "speaker": "N",
+ "text": "Then the marines reached the German consulate.",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 2.455,
+ "words": [
+  {
+   "w": "Then",
+   "s": 0.069,
+   "e": 0.169
+  },
+  {
+   "w": "the",
+   "s": 0.194,
+   "e": 0.244
+  },
+  {
+   "w": "marines",
+   "s": 0.269,
+   "e": 0.894
+  },
+  {
+   "w": "reached",
+   "s": 0.969,
+   "e": 1.219
+  },
+  {
+   "w": "the",
+   "s": 1.244,
+   "e": 1.294
+  },
+  {
+   "w": "German",
+   "s": 1.344,
+   "e": 1.669
+  },
+  {
+   "w": "consulate.",
+   "s": 1.719,
+   "e": 2.325
+  }
+ ]
+}

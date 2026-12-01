@@ -1,0 +1,30 @@
+{
+ "id": "e5",
+ "speaker": "gerlach",
+ "text": "British ships?! Burn everything!",
+ "voice": "am_fenrir",
+ "speed": 1.14,
+ "duration": 2.117,
+ "words": [
+  {
+   "w": "British",
+   "s": 0.033,
+   "e": 0.308
+  },
+  {
+   "w": "ships?!",
+   "s": 0.358,
+   "e": 0.633
+  },
+  {
+   "w": "Burn",
+   "s": 1.153,
+   "e": 1.378
+  },
+  {
+   "w": "everything!",
+   "s": 1.428,
+   "e": 1.977
+  }
+ ]
+}

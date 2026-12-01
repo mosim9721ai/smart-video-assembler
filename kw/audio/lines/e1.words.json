@@ -1,0 +1,80 @@
+{
+ "id": "e1",
+ "speaker": "N",
+ "text": "So Britain sent two cruisers, two destroyers, and seven hundred and forty-six Royal Marines.",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 5.493,
+ "words": [
+  {
+   "w": "So",
+   "s": 0.09,
+   "e": 0.19
+  },
+  {
+   "w": "Britain",
+   "s": 0.24,
+   "e": 0.515
+  },
+  {
+   "w": "sent",
+   "s": 0.565,
+   "e": 0.74
+  },
+  {
+   "w": "two",
+   "s": 0.815,
+   "e": 0.94
+  },
+  {
+   "w": "cruisers,",
+   "s": 0.99,
+   "e": 1.615
+  },
+  {
+   "w": "two",
+   "s": 1.74,
+   "e": 1.865
+  },
+  {
+   "w": "destroyers,",
+   "s": 1.915,
+   "e": 2.715
+  },
+  {
+   "w": "and",
+   "s": 2.815,
+   "e": 2.89
+  },
+  {
+   "w": "seven",
+   "s": 2.965,
+   "e": 3.24
+  },
+  {
+   "w": "hundred",
+   "s": 3.29,
+   "e": 3.665
+  },
+  {
+   "w": "and",
+   "s": 3.715,
+   "e": 3.79
+  },
+  {
+   "w": "forty-six",
+   "s": 3.865,
+   "e": 4.415
+  },
+  {
+   "w": "Royal",
+   "s": 4.465,
+   "e": 4.715
+  },
+  {
+   "w": "Marines.",
+   "s": 4.74,
+   "e": 5.333
+  }
+ ]
+}

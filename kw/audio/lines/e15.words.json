@@ -1,0 +1,85 @@
+{
+ "id": "e15",
+ "speaker": "jonasson",
+ "text": "We protest this flagrant violation of our neutrality. But please\u2026 treat the soldiers as guests.",
+ "voice": "am_michael",
+ "speed": 0.94,
+ "duration": 7.267,
+ "words": [
+  {
+   "w": "We",
+   "s": 0.173,
+   "e": 0.273
+  },
+  {
+   "w": "protest",
+   "s": 0.323,
+   "e": 0.748
+  },
+  {
+   "w": "this",
+   "s": 0.798,
+   "e": 0.973
+  },
+  {
+   "w": "flagrant",
+   "s": 1.073,
+   "e": 1.498
+  },
+  {
+   "w": "violation",
+   "s": 1.548,
+   "e": 2.273
+  },
+  {
+   "w": "of",
+   "s": 2.323,
+   "e": 2.373
+  },
+  {
+   "w": "our",
+   "s": 2.398,
+   "e": 2.498
+  },
+  {
+   "w": "neutrality.",
+   "s": 2.548,
+   "e": 3.573
+  },
+  {
+   "w": "But",
+   "s": 3.898,
+   "e": 4.023
+  },
+  {
+   "w": "please\u2026",
+   "s": 4.123,
+   "e": 4.998
+  },
+  {
+   "w": "treat",
+   "s": 5.223,
+   "e": 5.473
+  },
+  {
+   "w": "the",
+   "s": 5.523,
+   "e": 5.598
+  },
+  {
+   "w": "soldiers",
+   "s": 5.698,
+   "e": 6.298
+  },
+  {
+   "w": "as",
+   "s": 6.348,
+   "e": 6.448
+  },
+  {
+   "w": "guests.",
+   "s": 6.523,
+   "e": 7.147
+  }
+ ]
+}

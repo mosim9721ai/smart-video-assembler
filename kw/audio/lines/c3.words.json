@@ -1,0 +1,80 @@
+{
+ "id": "c3",
+ "speaker": "N",
+ "text": "Britain feared Germany would grab it first, and asked Iceland to join the Allies.",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 4.512,
+ "words": [
+  {
+   "w": "Britain",
+   "s": 0.044,
+   "e": 0.344
+  },
+  {
+   "w": "feared",
+   "s": 0.419,
+   "e": 0.619
+  },
+  {
+   "w": "Germany",
+   "s": 0.669,
+   "e": 1.119
+  },
+  {
+   "w": "would",
+   "s": 1.169,
+   "e": 1.244
+  },
+  {
+   "w": "grab",
+   "s": 1.294,
+   "e": 1.569
+  },
+  {
+   "w": "it",
+   "s": 1.594,
+   "e": 1.694
+  },
+  {
+   "w": "first,",
+   "s": 1.744,
+   "e": 2.319
+  },
+  {
+   "w": "and",
+   "s": 2.444,
+   "e": 2.519
+  },
+  {
+   "w": "asked",
+   "s": 2.569,
+   "e": 2.844
+  },
+  {
+   "w": "Iceland",
+   "s": 2.919,
+   "e": 3.344
+  },
+  {
+   "w": "to",
+   "s": 3.394,
+   "e": 3.444
+  },
+  {
+   "w": "join",
+   "s": 3.494,
+   "e": 3.719
+  },
+  {
+   "w": "the",
+   "s": 3.744,
+   "e": 3.819
+  },
+  {
+   "w": "Allies.",
+   "s": 3.869,
+   "e": 4.352
+  }
+ ]
+}

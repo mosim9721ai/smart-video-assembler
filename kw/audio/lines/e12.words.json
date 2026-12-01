@@ -1,0 +1,40 @@
+{
+ "id": "e12",
+ "speaker": "gerlach",
+ "text": "This is outrageous! Iceland is neutral!",
+ "voice": "am_fenrir",
+ "speed": 1.14,
+ "duration": 2.382,
+ "words": [
+  {
+   "w": "This",
+   "s": 0.033,
+   "e": 0.183
+  },
+  {
+   "w": "is",
+   "s": 0.233,
+   "e": 0.308
+  },
+  {
+   "w": "outrageous!",
+   "s": 0.358,
+   "e": 1.008
+  },
+  {
+   "w": "Iceland",
+   "s": 1.228,
+   "e": 1.578
+  },
+  {
+   "w": "is",
+   "s": 1.628,
+   "e": 1.728
+  },
+  {
+   "w": "neutral!",
+   "s": 1.778,
+   "e": 2.232
+  }
+ ]
+}

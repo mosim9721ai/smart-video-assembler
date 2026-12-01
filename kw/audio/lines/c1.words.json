@@ -1,0 +1,65 @@
+{
+ "id": "c1",
+ "speaker": "N",
+ "text": "April nineteen forty. Germany occupies Denmark, which ran Iceland's foreign affairs.",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 5.354,
+ "words": [
+  {
+   "w": "April",
+   "s": 0.048,
+   "e": 0.348
+  },
+  {
+   "w": "nineteen",
+   "s": 0.398,
+   "e": 0.773
+  },
+  {
+   "w": "forty.",
+   "s": 0.823,
+   "e": 1.423
+  },
+  {
+   "w": "Germany",
+   "s": 1.598,
+   "e": 2.023
+  },
+  {
+   "w": "occupies",
+   "s": 2.073,
+   "e": 2.573
+  },
+  {
+   "w": "Denmark,",
+   "s": 2.623,
+   "e": 3.223
+  },
+  {
+   "w": "which",
+   "s": 3.323,
+   "e": 3.498
+  },
+  {
+   "w": "ran",
+   "s": 3.548,
+   "e": 3.798
+  },
+  {
+   "w": "Iceland's",
+   "s": 3.873,
+   "e": 4.323
+  },
+  {
+   "w": "foreign",
+   "s": 4.373,
+   "e": 4.623
+  },
+  {
+   "w": "affairs.",
+   "s": 4.673,
+   "e": 5.184
+  }
+ ]
+}

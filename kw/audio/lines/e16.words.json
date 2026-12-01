@@ -1,0 +1,85 @@
+{
+ "id": "e16",
+ "speaker": "N",
+ "text": "In nineteen forty-one, American troops took over\u2026 months before the US even joined the war.",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 5.579,
+ "words": [
+  {
+   "w": "In",
+   "s": 0.069,
+   "e": 0.144
+  },
+  {
+   "w": "nineteen",
+   "s": 0.194,
+   "e": 0.569
+  },
+  {
+   "w": "forty-one,",
+   "s": 0.644,
+   "e": 1.269
+  },
+  {
+   "w": "American",
+   "s": 1.394,
+   "e": 1.844
+  },
+  {
+   "w": "troops",
+   "s": 1.894,
+   "e": 2.169
+  },
+  {
+   "w": "took",
+   "s": 2.219,
+   "e": 2.344
+  },
+  {
+   "w": "over\u2026",
+   "s": 2.369,
+   "e": 2.944
+  },
+  {
+   "w": "months",
+   "s": 3.194,
+   "e": 3.494
+  },
+  {
+   "w": "before",
+   "s": 3.544,
+   "e": 3.794
+  },
+  {
+   "w": "the",
+   "s": 3.819,
+   "e": 3.869
+  },
+  {
+   "w": "US",
+   "s": 3.919,
+   "e": 4.344
+  },
+  {
+   "w": "even",
+   "s": 4.419,
+   "e": 4.669
+  },
+  {
+   "w": "joined",
+   "s": 4.719,
+   "e": 4.969
+  },
+  {
+   "w": "the",
+   "s": 4.994,
+   "e": 5.044
+  },
+  {
+   "w": "war.",
+   "s": 5.094,
+   "e": 5.419
+  }
+ ]
+}

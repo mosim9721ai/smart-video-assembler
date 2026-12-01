@@ -1,0 +1,30 @@
+{
+ "id": "e3",
+ "speaker": "sturges",
+ "text": "Remember, men. Total surprise!",
+ "voice": "bm_fable",
+ "speed": 1.02,
+ "duration": 2.817,
+ "words": [
+  {
+   "w": "Remember,",
+   "s": 0.158,
+   "e": 0.533
+  },
+  {
+   "w": "men.",
+   "s": 0.608,
+   "e": 0.908
+  },
+  {
+   "w": "Total",
+   "s": 1.033,
+   "e": 1.383
+  },
+  {
+   "w": "surprise!",
+   "s": 1.433,
+   "e": 2.608
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": "c4",
+ "speaker": "jonasson",
+ "text": "No thanks. We're neutral.",
+ "voice": "am_michael",
+ "speed": 0.94,
+ "duration": 1.947,
+ "words": [
+  {
+   "w": "No",
+   "s": 0.159,
+   "e": 0.359
+  },
+  {
+   "w": "thanks.",
+   "s": 0.434,
+   "e": 0.809
+  },
+  {
+   "w": "We're",
+   "s": 1.109,
+   "e": 1.234
+  },
+  {
+   "w": "neutral.",
+   "s": 1.284,
+   "e": 1.907
+  }
+ ]
+}

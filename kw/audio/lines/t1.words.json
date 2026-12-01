@@ -1,0 +1,55 @@
+{
+ "id": "t1",
+ "speaker": "N",
+ "text": "This is the friendliest invasion of World War Two.",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 2.785,
+ "words": [
+  {
+   "w": "This",
+   "s": 0.048,
+   "e": 0.273
+  },
+  {
+   "w": "is",
+   "s": 0.323,
+   "e": 0.423
+  },
+  {
+   "w": "the",
+   "s": 0.448,
+   "e": 0.523
+  },
+  {
+   "w": "friendliest",
+   "s": 0.623,
+   "e": 1.148
+  },
+  {
+   "w": "invasion",
+   "s": 1.198,
+   "e": 1.698
+  },
+  {
+   "w": "of",
+   "s": 1.748,
+   "e": 1.823
+  },
+  {
+   "w": "World",
+   "s": 1.873,
+   "e": 2.098
+  },
+  {
+   "w": "War",
+   "s": 2.123,
+   "e": 2.298
+  },
+  {
+   "w": "Two.",
+   "s": 2.373,
+   "e": 2.645
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "e2",
+ "speaker": "N",
+ "text": "Most were barely trained\u2026 and spent the voyage seasick.",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 3.125,
+ "words": [
+  {
+   "w": "Most",
+   "s": 0.094,
+   "e": 0.344
+  },
+  {
+   "w": "were",
+   "s": 0.369,
+   "e": 0.444
+  },
+  {
+   "w": "barely",
+   "s": 0.494,
+   "e": 0.794
+  },
+  {
+   "w": "trained\u2026",
+   "s": 0.844,
+   "e": 1.444
+  },
+  {
+   "w": "and",
+   "s": 1.594,
+   "e": 1.669
+  },
+  {
+   "w": "spent",
+   "s": 1.719,
+   "e": 1.894
+  },
+  {
+   "w": "the",
+   "s": 1.919,
+   "e": 1.969
+  },
+  {
+   "w": "voyage",
+   "s": 2.019,
+   "e": 2.394
+  },
+  {
+   "w": "seasick.",
+   "s": 2.469,
+   "e": 2.965
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "e9",
+ "speaker": "police",
+ "text": "Certainly.",
+ "voice": "am_onyx",
+ "speed": 0.88,
+ "duration": 1.155,
+ "words": [
+  {
+   "w": "Certainly.",
+   "s": 0.208,
+   "e": 0.983
+  }
+ ]
+}

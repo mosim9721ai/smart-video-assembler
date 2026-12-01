@@ -1,0 +1,70 @@
+{
+ "id": "c2",
+ "speaker": "N",
+ "text": "Suddenly, Iceland was alone. No army. Just a few dozen police officers.",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 4.703,
+ "words": [
+  {
+   "w": "Suddenly,",
+   "s": 0.115,
+   "e": 0.515
+  },
+  {
+   "w": "Iceland",
+   "s": 0.635,
+   "e": 0.985
+  },
+  {
+   "w": "was",
+   "s": 1.01,
+   "e": 1.11
+  },
+  {
+   "w": "alone.",
+   "s": 1.16,
+   "e": 1.735
+  },
+  {
+   "w": "No",
+   "s": 1.91,
+   "e": 2.085
+  },
+  {
+   "w": "army.",
+   "s": 2.135,
+   "e": 2.66
+  },
+  {
+   "w": "Just",
+   "s": 2.81,
+   "e": 2.985
+  },
+  {
+   "w": "a",
+   "s": 3.01,
+   "e": 3.035
+  },
+  {
+   "w": "few",
+   "s": 3.085,
+   "e": 3.235
+  },
+  {
+   "w": "dozen",
+   "s": 3.285,
+   "e": 3.535
+  },
+  {
+   "w": "police",
+   "s": 3.585,
+   "e": 3.885
+  },
+  {
+   "w": "officers.",
+   "s": 3.935,
+   "e": 4.543
+  }
+ ]
+}

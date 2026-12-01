@@ -1,0 +1,25 @@
+{
+ "id": "e13",
+ "speaker": "officer",
+ "text": "So was Denmark.",
+ "voice": "bm_george",
+ "speed": 0.98,
+ "duration": 1.569,
+ "words": [
+  {
+   "w": "So",
+   "s": 0.112,
+   "e": 0.287
+  },
+  {
+   "w": "was",
+   "s": 0.337,
+   "e": 0.537
+  },
+  {
+   "w": "Denmark.",
+   "s": 0.637,
+   "e": 1.429
+  }
+ ]
+}

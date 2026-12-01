@@ -1,0 +1,55 @@
+{
+ "id": "h1",
+ "speaker": "N",
+ "text": "May nineteen forty. British warships invade a neutral country.",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 3.617,
+ "words": [
+  {
+   "w": "May",
+   "s": 0.094,
+   "e": 0.269
+  },
+  {
+   "w": "nineteen",
+   "s": 0.319,
+   "e": 0.644
+  },
+  {
+   "w": "forty.",
+   "s": 0.694,
+   "e": 1.194
+  },
+  {
+   "w": "British",
+   "s": 1.344,
+   "e": 1.619
+  },
+  {
+   "w": "warships",
+   "s": 1.669,
+   "e": 2.119
+  },
+  {
+   "w": "invade",
+   "s": 2.169,
+   "e": 2.494
+  },
+  {
+   "w": "a",
+   "s": 2.519,
+   "e": 2.544
+  },
+  {
+   "w": "neutral",
+   "s": 2.594,
+   "e": 2.944
+  },
+  {
+   "w": "country.",
+   "s": 2.994,
+   "e": 3.477
+  }
+ ]
+}

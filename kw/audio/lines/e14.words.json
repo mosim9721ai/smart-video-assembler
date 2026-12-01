@@ -1,0 +1,60 @@
+{
+ "id": "e14",
+ "speaker": "N",
+ "text": "That evening, Prime Minister Hermann Jonasson went on the radio.",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 3.68,
+ "words": [
+  {
+   "w": "That",
+   "s": 0.048,
+   "e": 0.198
+  },
+  {
+   "w": "evening,",
+   "s": 0.298,
+   "e": 0.748
+  },
+  {
+   "w": "Prime",
+   "s": 0.873,
+   "e": 1.148
+  },
+  {
+   "w": "Minister",
+   "s": 1.173,
+   "e": 1.523
+  },
+  {
+   "w": "Hermann",
+   "s": 1.573,
+   "e": 1.823
+  },
+  {
+   "w": "Jonasson",
+   "s": 1.873,
+   "e": 2.498
+  },
+  {
+   "w": "went",
+   "s": 2.573,
+   "e": 2.748
+  },
+  {
+   "w": "on",
+   "s": 2.823,
+   "e": 2.923
+  },
+  {
+   "w": "the",
+   "s": 2.923,
+   "e": 2.973
+  },
+  {
+   "w": "radio.",
+   "s": 3.023,
+   "e": 3.52
+  }
+ ]
+}

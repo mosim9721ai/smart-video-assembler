@@ -1,0 +1,90 @@
+{
+ "id": "e17",
+ "speaker": "N",
+ "text": "Their bases brought roads, harbours, airfields and jobs. Some Icelanders even call it the blessed war.",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 6.145,
+ "words": [
+  {
+   "w": "Their",
+   "s": 0.044,
+   "e": 0.169
+  },
+  {
+   "w": "bases",
+   "s": 0.219,
+   "e": 0.619
+  },
+  {
+   "w": "brought",
+   "s": 0.669,
+   "e": 0.869
+  },
+  {
+   "w": "roads,",
+   "s": 0.944,
+   "e": 1.469
+  },
+  {
+   "w": "harbours,",
+   "s": 1.569,
+   "e": 2.119
+  },
+  {
+   "w": "airfields",
+   "s": 2.244,
+   "e": 2.719
+  },
+  {
+   "w": "and",
+   "s": 2.744,
+   "e": 2.819
+  },
+  {
+   "w": "jobs.",
+   "s": 2.869,
+   "e": 3.669
+  },
+  {
+   "w": "Some",
+   "s": 3.844,
+   "e": 3.969
+  },
+  {
+   "w": "Icelanders",
+   "s": 4.019,
+   "e": 4.594
+  },
+  {
+   "w": "even",
+   "s": 4.644,
+   "e": 4.869
+  },
+  {
+   "w": "call",
+   "s": 4.919,
+   "e": 5.119
+  },
+  {
+   "w": "it",
+   "s": 5.144,
+   "e": 5.219
+  },
+  {
+   "w": "the",
+   "s": 5.244,
+   "e": 5.294
+  },
+  {
+   "w": "blessed",
+   "s": 5.344,
+   "e": 5.619
+  },
+  {
+   "w": "war.",
+   "s": 5.669,
+   "e": 5.995
+  }
+ ]
+}

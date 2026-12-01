@@ -1,0 +1,55 @@
+{
+ "id": "e19",
+ "speaker": "N",
+ "text": "And the whole invasion began with one polite word\u2026",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "duration": 3.193,
+ "words": [
+  {
+   "w": "And",
+   "s": 0.069,
+   "e": 0.144
+  },
+  {
+   "w": "the",
+   "s": 0.169,
+   "e": 0.219
+  },
+  {
+   "w": "whole",
+   "s": 0.269,
+   "e": 0.469
+  },
+  {
+   "w": "invasion",
+   "s": 0.494,
+   "e": 1.069
+  },
+  {
+   "w": "began",
+   "s": 1.119,
+   "e": 1.519
+  },
+  {
+   "w": "with",
+   "s": 1.569,
+   "e": 1.694
+  },
+  {
+   "w": "one",
+   "s": 1.769,
+   "e": 1.969
+  },
+  {
+   "w": "polite",
+   "s": 2.019,
+   "e": 2.369
+  },
+  {
+   "w": "word\u2026",
+   "s": 2.419,
+   "e": 2.773
+  }
+ ]
+}

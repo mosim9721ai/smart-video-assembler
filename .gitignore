@@ -1,0 +1,12 @@
+jobs/
+__pycache__/
+kw/build/
+kw/out/*.mp4
+kw/out/*.m4a
+kw/out/*.wav
+kw/audio/lines/*.wav
+kw/models/*.onnx
+kw/data/raster/
+kw/data/ne/*.geojson
+kw/models/*.npz
+kw/out/*.png
