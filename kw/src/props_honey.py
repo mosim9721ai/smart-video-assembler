@@ -442,7 +442,7 @@ def draw_cam_prop(c, pr, t, cam):
             x, y = p["x"], p["y"]
         swarm(c, x, y, t, n=p.get("n", 14), r=p.get("r", 110), s=p.get("s", 26), seed=p.get("seed", 2), spread=pop)
     elif k == "honeyjar":
-        x, y = p["x"], p["y"]
+        x, y = p.get("x", 540), p.get("y", 1500)
         if p.get("fall"):
             f = clamp(u / 0.5)
             y = lerp(y - 900, y, ease("out", f)) - abs(math.sin(f * 7)) * 40 * (1 - f)
