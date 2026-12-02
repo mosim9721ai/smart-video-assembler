@@ -107,7 +107,25 @@ class MapView:
         path = skia.Path()
         path.setFillType(skia.PathFillType.kEvenOdd)
         pts_all = []
-        if iso == "ISL_hi":
+        if iso.startswith("GSHHS:"):
+            from shapely.geometry import Polygon, box as sbox
+            lon0, lon1, lat0, lat1 = map(float, iso[6:].split(","))
+            bb = sbox(lon0, lat0, lon1, lat1)
+            for lev, lon, lat in read_gshhs("f", (lon0, lon1, lat0, lat1), max_level=1):
+                if lon.max() < lon0 or lon.min() > lon1 or lat.max() < lat0 or lat.min() > lat1:
+                    continue
+                try:
+                    g = Polygon(np.stack([lon, lat], 1)).buffer(0).intersection(bb)
+                except Exception:
+                    continue
+                geoms = getattr(g, "geoms", [g])
+                for gg in geoms:
+                    if gg.is_empty or gg.geom_type != "Polygon":
+                        continue
+                    ring = chaikin(np.asarray(gg.exterior.coords), 1)
+                    self._add_ring(path, ring)
+                    pts_all.append(ring)
+        elif iso == "ISL_hi":
             for lev, lon, lat in read_gshhs("f", (-25.5, -12.5, 62.8, 67.2), max_level=1):
                 if lon.mean() < -25.5 or lon.mean() > -12.5 or lat.mean() < 62.8 or lat.mean() > 67.2:
                     continue
@@ -328,23 +346,139 @@ class MapView:
         bob = math.sin(t * 3) * 2
         c.save(); c.translate(x, y + bob); c.scale(facing * s, s)
         c.saveLayerAlpha(None, int(255 * a))
-        L = 64 if kind == "cruiser" else 50
-        hull = path_from([(-L, -4), (L + 10, -4), (L - 4, 10), (-L + 6, 10)])
-        c.drawPath(hull, fill(rgb("#5d6873")))
-        c.drawPath(hull, stroke(INK, 3))
-        c.drawRect(skia.Rect.MakeLTRB(-L * 0.45, -16, L * 0.35, -4), fill(rgb("#7b8794")))
-        c.drawRect(skia.Rect.MakeLTRB(-L * 0.45, -16, L * 0.35, -4), stroke(INK, 2.5))
-        nf = 3 if kind == "cruiser" else 2
-        for i in range(nf):
-            fx = -L * 0.3 + i * 18
-            c.drawRect(skia.Rect.MakeLTRB(fx, -30, fx + 10, -16), fill(rgb("#6d7884")))
-            c.drawRect(skia.Rect.MakeLTRB(fx, -30, fx + 10, -16), stroke(INK, 2.5))
-            c.drawRect(skia.Rect.MakeLTRB(fx, -32, fx + 10, -27), fill(INK))
-        c.drawLine(L * 0.2, -16, L * 0.2, -40, stroke(INK, 2.5))
-        # wake
-        for i in range(3):
-            ph = (t * 1.5 + i / 3) % 1
-            c.drawLine(-L - 8 - ph * 40, 6 + i * 2, -L - 30 - ph * 60, 6 + i * 2, stroke(with_alpha(rgb("#ffffff"), 0.7 * (1 - ph)), 3))
+        if kind == "heli":
+            c.drawOval(skia.Rect.MakeLTRB(-34, -16, 34, 12), fill(rgb("#5d6b4f"))); c.drawOval(skia.Rect.MakeLTRB(-34, -16, 34, 12), stroke(INK, 3))
+            c.drawLine(-30, -2, -70, -6, stroke(rgb("#5d6b4f"), 8)); c.drawLine(-30, -2, -70, -6, stroke(INK, 2))
+            c.drawOval(skia.Rect.MakeLTRB(-60, -30, 60, -22), fill(with_alpha(rgb("#ffffff"), 0.5)))
+            aa = t * 30
+            c.drawLine(math.cos(aa) * 58, -26, -math.cos(aa) * 58, -26, stroke(INK, 3))
+            c.drawRRect(rrect(10, -12, 18, 10, 4), fill(rgb("#7fb4d6")))
+        elif kind == "van":
+            c.drawRRect(rrect(-36, -26, 72, 30, 6), fill(rgb("#f2f2f0"))); c.drawRRect(rrect(-36, -26, 72, 30, 6), stroke(INK, 3))
+            c.drawRect(skia.Rect.MakeLTRB(14, -22, 30, -10), fill(rgb("#7fb4d6")))
+            for wx in (-20, 20):
+                c.drawCircle(wx, 6, 8, fill(INK))
+        elif kind == "sub":
+            c.drawRRect(rrect(-50, -6, 100, 14, 7), fill(rgb("#2c3238"))); c.drawRRect(rrect(-50, -6, 100, 14, 7), stroke(INK, 3))
+            c.drawRect(skia.Rect.MakeLTRB(0, -18, 14, -6), fill(rgb("#2c3238"))); c.drawRect(skia.Rect.MakeLTRB(0, -18, 14, -6), stroke(INK, 2))
+        else:
+            L = {"cruiser": 64, "frigate": 58, "lpd": 66, "corvette": 46, "destroyer": 50}.get(kind, 50)
+            hull = path_from([(-L, -4), (L + 10, -4), (L - 4, 10), (-L + 6, 10)])
+            c.drawPath(hull, fill(rgb("#5d6873"))); c.drawPath(hull, stroke(INK, 3))
+            c.drawRect(skia.Rect.MakeLTRB(-L * 0.45, -16, L * 0.35, -4), fill(rgb("#7b8794")))
+            c.drawRect(skia.Rect.MakeLTRB(-L * 0.45, -16, L * 0.35, -4), stroke(INK, 2.5))
+            nf = {"cruiser": 3, "destroyer": 2}.get(kind, 1)
+            for i in range(nf):
+                fx = -L * 0.3 + i * 18
+                c.drawRect(skia.Rect.MakeLTRB(fx, -30, fx + 10, -16), fill(rgb("#6d7884")))
+                c.drawRect(skia.Rect.MakeLTRB(fx, -30, fx + 10, -16), stroke(INK, 2.5))
+            c.drawLine(L * 0.2, -16, L * 0.2, -40, stroke(INK, 2.5))
+            for i in range(3):
+                ph = (t * 1.5 + i / 3) % 1
+                c.drawLine(-L - 8 - ph * 40, 6 + i * 2, -L - 30 - ph * 60, 6 + i * 2, stroke(with_alpha(rgb("#ffffff"), 0.7 * (1 - ph)), 3))
+        c.restore(); c.restore()
+
+    def ov_icon(self, c, pr, t, cam, p):
+        a_in, a_out = self._fade(pr, t, 0.3, 0.25)
+        if a_out <= 0:
+            return
+        x, y = self.proj(cam, p["lon"], p["lat"])
+        sc = ease_out_back(a_in, 2.4) * p.get("size", 1.0)
+        self._ship_icon(c, x + p.get("dx", 0), y + p.get("dy", 0), sc, a_out, p.get("ship", "frigate"), p.get("facing", 1), t + p.get("seed", 0))
+        if p.get("label"):
+            self._label_box(c, p["label"], x + p.get("dx", 0), y + p.get("dy", 0), p.get("side", "right"), a_out * clamp(a_in * 2), p.get("label_size", 34), rgb(p.get("color", "#e3b341")))
+
+    def ov_ruler(self, c, pr, t, cam, p):
+        a_in, a_out = self._fade(pr, t, 0.5, 0.25)
+        a = min(1.0, a_out)
+        if a <= 0:
+            return
+        x0, y0 = self.proj(cam, *p["a"])
+        x1, y1 = self.proj(cam, *p["b"])
+        u = ease("out", a_in)
+        xe, ye = lerp(x0, x1, u), lerp(y0, y1, u)
+        col = rgb(p.get("color", "#FFE135"))
+        c.save(); c.saveLayerAlpha(None, int(255 * a))
+        c.drawLine(x0, y0, xe, ye, stroke(INK, 14)); c.drawLine(x0, y0, xe, ye, stroke(col, 7))
+        ang = math.atan2(y1 - y0, x1 - x0) + math.pi / 2
+        for (xx, yy) in ((x0, y0), (xe, ye)):
+            c.drawLine(xx - math.cos(ang) * 22, yy - math.sin(ang) * 22, xx + math.cos(ang) * 22, yy + math.sin(ang) * 22, stroke(INK, 12))
+            c.drawLine(xx - math.cos(ang) * 22, yy - math.sin(ang) * 22, xx + math.cos(ang) * 22, yy + math.sin(ang) * 22, stroke(col, 6))
+        if u > 0.6:
+            mx, my = (x0 + x1) / 2 + p.get("ldx", 0), (y0 + y1) / 2 + p.get("ldy", -60)
+            size = p.get("size", 54)
+            tw = text_width(p["text"], "comic", size)
+            sc = ease_out_back(clamp((u - 0.6) / 0.4), 2.5)
+            c.save(); c.translate(mx, my); c.scale(sc, sc)
+            c.drawRRect(rrect(-tw / 2 - 20, -size * 0.85, tw + 40, size * 1.25, 14), fill(col))
+            c.drawRRect(rrect(-tw / 2 - 20, -size * 0.85, tw + 40, size * 1.25, 14), stroke(INK, 6))
+            draw_text(c, p["text"], 0, size * 0.2, "comic", size, INK, "center")
+            c.restore()
+        c.restore(); c.restore()
+
+    def ov_lens(self, c, pr, t, cam, p):
+        """Magnifier: draws the map around (lon, lat) at `mag`x inside a circle at screen (x, y)."""
+        a_in, a_out = self._fade(pr, t, 0.35, 0.25)
+        if a_out <= 0:
+            return
+        tx, ty = self.proj(cam, p["lon"], p["lat"])
+        lx, ly, r = p.get("x", 700), p.get("y", 560), p.get("r", 230) * ease_out_back(a_in, 2.0)
+        if r <= 2:
+            return
+        col = rgb(p.get("color", "#FFE135"))
+        c.save(); c.saveLayerAlpha(None, int(255 * a_out))
+        c.drawLine(tx, ty, lx, ly, stroke(INK, 12)); c.drawLine(tx, ty, lx, ly, stroke(col, 6))
+        c.drawCircle(tx, ty, 26, stroke(INK, 10)); c.drawCircle(tx, ty, 26, stroke(col, 5))
+        c.save()
+        clip = skia.Path(); clip.addCircle(lx, ly, r)
+        c.clipPath(clip, doAntiAlias=True)
+        z2 = cam[2] / p.get("mag", 8.0)
+        c.translate(lx - W / 2, ly - H / 2)
+        sub = (p["lon"], p["lat"], z2)
+        self.draw_base(c, sub)
+        if p.get("vector"):
+            vp = self.country_path("GSHHS:" + p["vector"])
+            c.save(); c.concat(self.matrix(sub))
+            c.drawPath(vp, fill(rgb(p.get("land", "#b7cf9f"))))
+            c.drawPath(vp, stroke(rgb("#2f4a3a"), 3.0 / (W / z2)))
+            c.restore()
+        if p.get("islet"):
+            ip = self.country_path("GSHHS:" + p["islet"])
+            c.save(); c.concat(self.matrix(sub))
+            c.drawPath(ip, fill(rgb("#e8d9a8")))
+            c.drawPath(ip, stroke(rgb("#7a5a00"), 4.0 / (W / z2)))
+            c.restore()
+        if p.get("ruler"):
+            (ra, rb, rtxt) = p["ruler"]
+            ru = clamp((t - pr["t0"] - p.get("ruler_at", 0.8)) / 0.4)
+            if ru > 0:
+                x0, y0 = self.proj(sub, *ra); x1, y1 = self.proj(sub, *rb)
+                xe, ye = lerp(x0, x1, ease("out", ru)), lerp(y0, y1, ease("out", ru))
+                c.drawLine(x0, y0, xe, ye, stroke(INK, 16)); c.drawLine(x0, y0, xe, ye, stroke(col, 8))
+                for (xx, yy) in ((x0, y0), (xe, ye)):
+                    c.drawLine(xx - 24, yy, xx + 24, yy, stroke(INK, 14)); c.drawLine(xx - 24, yy, xx + 24, yy, stroke(col, 7))
+                if ru >= 0.99:
+                    size = 52
+                    tw = text_width(rtxt, "comic", size)
+                    mx, my = x0 + 40, (y0 + y1) / 2
+                    c.drawRRect(rrect(mx, my - size * 0.8, tw + 36, size * 1.25, 14), fill(col))
+                    c.drawRRect(rrect(mx, my - size * 0.8, tw + 36, size * 1.25, 14), stroke(INK, 6))
+                    draw_text(c, rtxt, mx + 18, my + size * 0.25, "comic", size, INK)
+        for iso in p.get("tint", []):
+            c.save(); c.concat(self.matrix(sub))
+            c.drawPath(self.country_path(iso), stroke(with_alpha(col, 0.9), 6 / (W / z2)))
+            c.restore()
+        c.restore()
+        c.drawCircle(lx, ly, r, stroke(INK, 18)); c.drawCircle(lx, ly, r, stroke(col, 10))
+        ang = math.radians(45)
+        hx, hy = lx + math.cos(ang) * r, ly + math.sin(ang) * r
+        c.drawLine(hx, hy, hx + 90, hy + 90, stroke(INK, 34)); c.drawLine(hx, hy, hx + 90, hy + 90, stroke(rgb("#6b4529"), 22))
+        if p.get("label"):
+            size = 44
+            tw = text_width(p["label"], "comic", size)
+            c.drawRRect(rrect(lx - tw / 2 - 18, ly + r + 24, tw + 36, size * 1.3, 14), fill(col))
+            c.drawRRect(rrect(lx - tw / 2 - 18, ly + r + 24, tw + 36, size * 1.3, 14), stroke(INK, 6))
+            draw_text(c, p["label"], lx, ly + r + 24 + size * 0.98, "comic", size, INK, "center")
         c.restore(); c.restore()
 
     def ov_pin(self, c, pr, t, cam, p):
@@ -402,6 +536,8 @@ class MapView:
         if a <= 0:
             return
         x, y = self.proj(cam, p["lon"], p["lat"])
+        if not (-60 <= x <= W + 60 and 100 <= y <= H - 100):
+            return
         style = p.get("style", "country")
         size = p.get("size", 46)
         text = p["text"]

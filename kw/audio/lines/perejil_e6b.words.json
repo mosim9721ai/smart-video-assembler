@@ -1,0 +1,40 @@
+{
+ "id": "e6b",
+ "speaker": "N",
+ "text": "Against six marines\u2026 and their tents.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.261,
+ "words": [
+  {
+   "w": "Against",
+   "s": 0.069,
+   "e": 0.344
+  },
+  {
+   "w": "six",
+   "s": 0.394,
+   "e": 0.594
+  },
+  {
+   "w": "marines\u2026",
+   "s": 0.619,
+   "e": 1.244
+  },
+  {
+   "w": "and",
+   "s": 1.394,
+   "e": 1.469
+  },
+  {
+   "w": "their",
+   "s": 1.494,
+   "e": 1.619
+  },
+  {
+   "w": "tents.",
+   "s": 1.694,
+   "e": 2.091
+  }
+ ]
+}

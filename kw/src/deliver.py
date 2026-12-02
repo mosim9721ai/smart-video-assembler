@@ -69,7 +69,8 @@ def cover(ep_id):
     tl["captions"], tl["speakers"] = [], []          # clean cover: no caption words
     st = Stage(tl, 2.0)
     p = ROOT / "out" / f"{ep.TITLE}_cover.png"
-    st.save_png(COVER_T, p)
+    tmod = importlib.import_module(f"episode.{ep_id}_timeline")
+    st.save_png(getattr(tmod, "COVER_T", COVER_T), p)
     print("wrote", p)
     return p
 

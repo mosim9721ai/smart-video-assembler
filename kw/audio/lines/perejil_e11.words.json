@@ -1,0 +1,50 @@
+{
+ "id": "e11",
+ "speaker": "N",
+ "text": "But two countries were still furious. Over parsley.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.817,
+ "words": [
+  {
+   "w": "But",
+   "s": 0.044,
+   "e": 0.144
+  },
+  {
+   "w": "two",
+   "s": 0.219,
+   "e": 0.344
+  },
+  {
+   "w": "countries",
+   "s": 0.394,
+   "e": 0.769
+  },
+  {
+   "w": "were",
+   "s": 0.794,
+   "e": 0.869
+  },
+  {
+   "w": "still",
+   "s": 0.919,
+   "e": 1.119
+  },
+  {
+   "w": "furious.",
+   "s": 1.169,
+   "e": 1.744
+  },
+  {
+   "w": "Over",
+   "s": 1.894,
+   "e": 2.069
+  },
+  {
+   "w": "parsley.",
+   "s": 2.119,
+   "e": 2.667
+  }
+ ]
+}

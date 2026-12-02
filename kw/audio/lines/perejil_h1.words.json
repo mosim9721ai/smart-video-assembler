@@ -1,0 +1,45 @@
+{
+ "id": "h1",
+ "speaker": "N",
+ "text": "Spain sent warships. Helicopters. Even a submarine\u2026",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 3.834,
+ "words": [
+  {
+   "w": "Spain",
+   "s": 0.09,
+   "e": 0.39
+  },
+  {
+   "w": "sent",
+   "s": 0.44,
+   "e": 0.565
+  },
+  {
+   "w": "warships.",
+   "s": 0.615,
+   "e": 1.315
+  },
+  {
+   "w": "Helicopters.",
+   "s": 1.44,
+   "e": 2.215
+  },
+  {
+   "w": "Even",
+   "s": 2.485,
+   "e": 2.635
+  },
+  {
+   "w": "a",
+   "s": 2.66,
+   "e": 2.71
+  },
+  {
+   "w": "submarine\u2026",
+   "s": 2.785,
+   "e": 3.384
+  }
+ ]
+}

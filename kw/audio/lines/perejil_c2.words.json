@@ -1,0 +1,65 @@
+{
+ "id": "c2",
+ "speaker": "N",
+ "text": "Spain controls it. Morocco claims it. Nobody lives there\u2026 except goats.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 4.693,
+ "words": [
+  {
+   "w": "Spain",
+   "s": 0.112,
+   "e": 0.412
+  },
+  {
+   "w": "controls",
+   "s": 0.462,
+   "e": 0.862
+  },
+  {
+   "w": "it.",
+   "s": 0.912,
+   "e": 1.162
+  },
+  {
+   "w": "Morocco",
+   "s": 1.262,
+   "e": 1.687
+  },
+  {
+   "w": "claims",
+   "s": 1.737,
+   "e": 2.062
+  },
+  {
+   "w": "it.",
+   "s": 2.112,
+   "e": 2.362
+  },
+  {
+   "w": "Nobody",
+   "s": 2.512,
+   "e": 2.862
+  },
+  {
+   "w": "lives",
+   "s": 2.912,
+   "e": 3.187
+  },
+  {
+   "w": "there\u2026",
+   "s": 3.237,
+   "e": 3.612
+  },
+  {
+   "w": "except",
+   "s": 3.762,
+   "e": 4.087
+  },
+  {
+   "w": "goats.",
+   "s": 4.137,
+   "e": 4.523
+  }
+ ]
+}

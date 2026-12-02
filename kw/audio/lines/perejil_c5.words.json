@@ -1,0 +1,45 @@
+{
+ "id": "c5",
+ "speaker": "moro",
+ "text": "Relax! We're just watching for illegal migrants.",
+ "voice": "am_eric",
+ "speed": 1.1,
+ "duration": 2.589,
+ "words": [
+  {
+   "w": "Relax!",
+   "s": 0.065,
+   "e": 0.515
+  },
+  {
+   "w": "We're",
+   "s": 0.565,
+   "e": 0.64
+  },
+  {
+   "w": "just",
+   "s": 0.665,
+   "e": 0.815
+  },
+  {
+   "w": "watching",
+   "s": 0.865,
+   "e": 1.19
+  },
+  {
+   "w": "for",
+   "s": 1.24,
+   "e": 1.34
+  },
+  {
+   "w": "illegal",
+   "s": 1.39,
+   "e": 1.79
+  },
+  {
+   "w": "migrants.",
+   "s": 1.84,
+   "e": 2.539
+  }
+ ]
+}

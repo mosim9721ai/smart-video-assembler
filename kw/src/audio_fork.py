@@ -52,7 +52,7 @@ def main():
     voice = np.zeros(n)
     meter = pyln.Meter(SR)
     for c in tl["cues"]:
-        a, sr = sf.read(ROOT / f"audio/lines/{c['id']}.wav")
+        a, sr = sf.read(ROOT / f"audio/lines/{EP}_{c['id']}.wav")
         a = signal.resample_poly(a, SR // 8000 * 1, sr // 8000) if sr != SR else a
         try:
             ld = meter.integrated_loudness(np.pad(a, (0, max(0, int(0.5 * SR) - len(a)))))

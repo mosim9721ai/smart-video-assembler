@@ -33,7 +33,66 @@ def fit_x(cx, w):
 
 
 # ------------------------------------------------------------------ captions
+def draw_captions_box(c, tl, t):
+    """High-energy style: UPPERCASE, current word on a colour box, springy pops, slight tilt per chunk."""
+    for ci, ch in enumerate(tl["captions"]):
+        if not (ch["t0"] <= t < ch["t1"]):
+            continue
+        if any(pr["t0"] <= t <= pr["t1"] and pr["p"].get("nocap") for pr in tl["hud"]):
+            break
+        words = ch["words"]
+        size = 84
+        sp = 36
+        up = [w["w"].upper() for w in words]
+        def total(sz):
+            return sum(text_width(u, "cap", sz) for u in up) + sp * (len(up) - 1)
+        tw = total(size)
+        while tw > 860 and size > 50:
+            size -= 2
+            tw = total(size)
+        box_col = [rgb("#FFE135"), rgb("#7CFF6B"), rgb("#4FC3FF"), rgb("#FF8FAB")][ci % 4]
+        rot = (hash01(ch["line"], ci) - 0.5) * 4
+        cx = fit_x(CAP_CX, tw)
+        x = cx - tw / 2
+        exit_a = clamp((ch["t1"] - t) / 0.05)
+        enter = clamp((t - ch["t0"]) / 0.12)
+        c.save()
+        c.translate(cx, CAP_Y - size * 0.3)
+        c.rotate(rot)
+        c.scale(0.85 + 0.15 * ease_out_back(enter, 3), 0.85 + 0.15 * ease_out_back(enter, 3))
+        c.translate(-cx, -(CAP_Y - size * 0.3))
+        for w, u_txt in zip(words, up):
+            ww = text_width(u_txt, "cap", size)
+            if t >= w["s"] - 0.04:
+                u = clamp((t - (w["s"] - 0.04)) / 0.16)
+                sc = 0.55 + 0.45 * ease_out_back(u, 3.2)
+                active = w["s"] - 0.04 <= t <= w["e"] + 0.06
+                wcx = x + ww / 2
+                c.save()
+                c.translate(wcx, CAP_Y - size * 0.32)
+                c.scale(sc * (1.04 if active else 1.0), sc * (1.04 if active else 1.0))
+                c.translate(-wcx, -(CAP_Y - size * 0.32))
+                if active:
+                    pad = size * 0.12
+                    sh = fill(with_alpha(rgb("#000000"), 0.45 * exit_a)); blur(sh, 6)
+                    c.drawRRect(rrect(x - pad + 4, CAP_Y - size * 0.86 + 8, ww + 2 * pad, size * 1.1, size * 0.2), sh)
+                    c.drawRRect(rrect(x - pad, CAP_Y - size * 0.86, ww + 2 * pad, size * 1.1, size * 0.2), fill(with_alpha(box_col, exit_a)))
+                    c.drawRRect(rrect(x - pad, CAP_Y - size * 0.86, ww + 2 * pad, size * 1.1, size * 0.2), stroke(with_alpha(INK, exit_a), 6))
+                    draw_text(c, u_txt, x, CAP_Y, "cap", size, with_alpha(INK, exit_a))
+                else:
+                    col = YEL if w["key"] else rgb("#ffffff")
+                    draw_text(c, u_txt, x, CAP_Y, "cap", size, with_alpha(col, exit_a),
+                              outline=with_alpha(INK, exit_a), outline_w=size * 0.14,
+                              shadow=(with_alpha(rgb("#000000"), 0.6 * exit_a), 0, size * 0.09, 3))
+                c.restore()
+            x += ww + sp
+        c.restore()
+        break
+
+
 def draw_captions(c, tl, t):
+    if tl.get("caption_style") == "box":
+        return draw_captions_box(c, tl, t)
     for ch in tl["captions"]:
         if not (ch["t0"] <= t < ch["t1"]):
             continue

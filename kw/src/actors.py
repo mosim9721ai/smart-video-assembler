@@ -8,7 +8,7 @@ import math
 import skia
 from .draw import (fill, stroke, rgb, lerp, clamp, smooth, ease_out_back, hash01, noise1, path_from,
                    smooth_path, rad_grad, lin_grad, blur, load_image, draw_image_rect, mix, with_alpha,
-                   ROOT, draw_text, star_path)
+                   ROOT, draw_text, star_path, rrect)
 
 INK = rgb("#1b1b22")
 GLOVE = rgb("#fbfbf7")
@@ -41,6 +41,7 @@ POSES = {
     "hands_up": ((1.0, -0.95, "open", -1.57), (-1.0, -0.95, "open", 1.57)),
     "offer":    ((1.10, 0.10, "fist", 0.0), (-0.96, 0.44, "open", -0.3)),
     "belly":    ((0.55, 0.62, "open", 0.2), (-0.55, 0.62, "open", -0.2)),
+    "phone":    ((0.80, -0.08, "fist", 0.0), (-0.96, 0.44, "open", -0.3)),
 }
 FRONT_POSES = {"cross", "facepalm", "binoc", "belly"}   # hands drawn over the face
 
@@ -111,6 +112,32 @@ def draw_hat(c, kind, r, facing, opts=None):
         col = rgb(o.get("color", "#3d3248"))
         p = smooth_path([(-0.78 * r, -0.72 * r), (-0.70 * r, -1.02 * r), (0.10 * r, -1.14 * r), (0.85 * r, -0.95 * r), (0.70 * r, -0.70 * r)])
         c.drawPath(p, fill(col)); c.drawPath(p, stroke(INK, 0.04 * r))
+    elif kind == "helmet":            # modern combat helmet with goggles
+        col = rgb(o.get("color", "#7d7154"))
+        dome = skia.Path()
+        dome.addArc(skia.Rect.MakeLTRB(-0.86 * r, -1.30 * r, 0.86 * r, -0.10 * r), 180, 180)
+        dome.lineTo(0.86 * r, -0.62 * r); dome.lineTo(-0.86 * r, -0.62 * r); dome.close()
+        c.drawPath(dome, lin_grad((-0.8 * r, -1.3 * r), (0.8 * r, -0.6 * r), [mix(col, rgb("#ffffff"), 0.22), col]))
+        c.drawPath(dome, stroke(INK, 0.05 * r))
+        c.drawRect(skia.Rect.MakeLTRB(-0.88 * r, -0.80 * r, 0.88 * r, -0.66 * r), fill(mix(col, rgb("#000000"), 0.25)))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-0.20 * r, -1.30 * r, 0.20 * r, -1.10 * r), 0.05 * r, 0.05 * r), fill(rgb("#2a2a2e")))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-0.62 * r, -1.08 * r, 0.62 * r, -0.86 * r), 0.1 * r, 0.1 * r), fill(rgb("#1d2b33")))
+        for gx in (-0.31, 0.31):
+            c.drawOval(skia.Rect.MakeXYWH((gx - 0.2) * r, -1.08 * r, 0.4 * r, 0.22 * r), fill(rgb("#6fb3d2")))
+            c.drawOval(skia.Rect.MakeXYWH((gx - 0.2) * r, -1.08 * r, 0.4 * r, 0.22 * r), stroke(INK, 0.04 * r))
+    elif kind == "tie":               # suit collar + necktie (civilian politicians)
+        col = rgb(o.get("color", "#8b1e2d"))
+        suit = rgb(o.get("suit", "#20242c"))
+        lap = skia.Path()
+        lap.moveTo(-0.62 * r, 0.62 * r); lap.lineTo(0, 0.98 * r); lap.lineTo(0.62 * r, 0.62 * r)
+        lap.quadTo(0.4 * r, 0.95 * r, 0, 1.0 * r); lap.quadTo(-0.4 * r, 0.95 * r, -0.62 * r, 0.62 * r); lap.close()
+        c.drawPath(lap, fill(suit)); c.drawPath(lap, stroke(INK, 0.03 * r))
+        col_l = path_from([(-0.30 * r, 0.70 * r), (0, 0.80 * r), (-0.08 * r, 0.92 * r)])
+        col_r = path_from([(0.30 * r, 0.70 * r), (0, 0.80 * r), (0.08 * r, 0.92 * r)])
+        for cp in (col_l, col_r):
+            c.drawPath(cp, fill(rgb("#ffffff"))); c.drawPath(cp, stroke(INK, 0.025 * r))
+        tie = path_from([(-0.07 * r, 0.80 * r), (0.07 * r, 0.80 * r), (0.11 * r, 1.08 * r), (0, 1.18 * r), (-0.11 * r, 1.08 * r)])
+        c.drawPath(tie, fill(col)); c.drawPath(tie, stroke(INK, 0.03 * r))
     elif kind == "kerchief":
         col = rgb(o.get("color", "#b8443c"))
         p = smooth_path([(-0.86 * r, -0.40 * r), (-0.70 * r, -0.98 * r), (0.0, -1.10 * r), (0.70 * r, -0.98 * r), (0.86 * r, -0.40 * r), (0.0, -0.70 * r)])
@@ -203,6 +230,27 @@ def draw_held(c, kind, s, t):
         for j in range(4):
             c.drawLine(-6 * k + j * 3.2 * k, -0.6 * k, -4.5 * k + j * 3.2 * k, -0.6 * k, stroke(rgb("#9c7442"), 0.12 * k))
         c.restore()
+    elif kind == "phone":
+        hs = skia.Path()
+        hs.moveTo(-0.6 * k, -2.0 * k); hs.quadTo(-1.4 * k, -1.6 * k, -1.2 * k, -0.9 * k); hs.lineTo(-0.4 * k, 1.0 * k)
+        hs.quadTo(0.0, 1.8 * k, 0.8 * k, 1.6 * k); hs.lineTo(0.6 * k, 0.9 * k); hs.quadTo(0.0, 0.8 * k, -0.2 * k, 0.0)
+        hs.quadTo(-0.4 * k, -0.9 * k, 0.0, -1.3 * k); hs.close()
+        c.drawPath(hs, fill(rgb("#2b2b33"))); c.drawPath(hs, stroke(INK, 0.15 * k))
+        cord = skia.Path(); cord.moveTo(0.6 * k, 1.5 * k)
+        for i in range(10):
+            cord.lineTo(0.8 * k + (0.3 * k if i % 2 else -0.1 * k), 1.8 * k + i * 0.35 * k)
+        c.drawPath(cord, stroke(rgb("#2b2b33"), 0.12 * k))
+    elif kind == "walkie":
+        c.drawRRect(rrect(-0.6 * k, -1.6 * k, 1.2 * k, 2.6 * k, 0.3 * k), fill(rgb("#2d3436")))
+        c.drawRRect(rrect(-0.6 * k, -1.6 * k, 1.2 * k, 2.6 * k, 0.3 * k), stroke(INK, 0.14 * k))
+        c.drawLine(0.3 * k, -1.6 * k, 0.3 * k, -3.0 * k, stroke(rgb("#2d3436"), 0.25 * k))
+        c.drawCircle(0, -0.8 * k, 0.3 * k, fill(rgb("#59c36a")))
+    elif kind == "flag_ma":
+        c.drawLine(0, 0.6 * k, 0, -4.2 * k, stroke(rgb("#6b4a2b"), 0.22 * k))
+        wv = [(x * k, -4.2 * k + 0.25 * k * math.sin(t * 8 + x)) for x in range(0, 4)]
+        fp = path_from(wv + [(x, y + 2.2 * k) for x, y in reversed(wv)])
+        c.drawPath(fp, fill(rgb("#C1272D"))); c.drawPath(fp, stroke(INK, 0.1 * k))
+        c.drawPath(star_path(1.5 * k, -3.1 * k, 0.6 * k, 0.24 * k), stroke(rgb("#006233"), 0.12 * k))
     elif kind == "flag_uk_small":
         c.drawLine(0, 0, 0, -4 * k, stroke(rgb("#6b4a2b"), 0.2 * k))
         c.drawRect(skia.Rect.MakeXYWH(0, -4 * k, 2.4 * k, 1.5 * k), fill(rgb("#012169")))

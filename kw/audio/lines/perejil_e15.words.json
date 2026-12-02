@@ -1,0 +1,50 @@
+{
+ "id": "e15",
+ "speaker": "N",
+ "text": "The deal? Everybody leaves. Nobody gets the island.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 3.363,
+ "words": [
+  {
+   "w": "The",
+   "s": 0.044,
+   "e": 0.119
+  },
+  {
+   "w": "deal?",
+   "s": 0.169,
+   "e": 0.519
+  },
+  {
+   "w": "Everybody",
+   "s": 0.779,
+   "e": 1.229
+  },
+  {
+   "w": "leaves.",
+   "s": 1.279,
+   "e": 1.829
+  },
+  {
+   "w": "Nobody",
+   "s": 1.979,
+   "e": 2.329
+  },
+  {
+   "w": "gets",
+   "s": 2.379,
+   "e": 2.604
+  },
+  {
+   "w": "the",
+   "s": 2.629,
+   "e": 2.704
+  },
+  {
+   "w": "island.",
+   "s": 2.804,
+   "e": 3.203
+  }
+ ]
+}

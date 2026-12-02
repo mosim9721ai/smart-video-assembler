@@ -1,0 +1,50 @@
+{
+ "id": "e14",
+ "speaker": "N",
+ "text": "He reportedly called it\u2026 a stupid little island.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.721,
+ "words": [
+  {
+   "w": "He",
+   "s": 0.087,
+   "e": 0.162
+  },
+  {
+   "w": "reportedly",
+   "s": 0.212,
+   "e": 0.712
+  },
+  {
+   "w": "called",
+   "s": 0.762,
+   "e": 1.012
+  },
+  {
+   "w": "it\u2026",
+   "s": 1.062,
+   "e": 1.312
+  },
+  {
+   "w": "a",
+   "s": 1.462,
+   "e": 1.512
+  },
+  {
+   "w": "stupid",
+   "s": 1.587,
+   "e": 1.887
+  },
+  {
+   "w": "little",
+   "s": 1.912,
+   "e": 2.062
+  },
+  {
+   "w": "island.",
+   "s": 2.162,
+   "e": 2.581
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "id": "perejil",
+ "total": 105.01,
+ "cues": [
+  {
+   "id": "h1",
+   "speaker": "N",
+   "start": 0.12,
+   "end": 3.954,
+   "pause": 0.1
+  },
+  {
+   "id": "h2",
+   "speaker": "N",
+   "start": 4.054,
+   "end": 8.184,
+   "pause": 0.3
+  },
+  {
+   "id": "t1",
+   "speaker": "N",
+   "start": 8.484,
+   "end": 12.046,
+   "pause": 0.3
+  },
+  {
+   "id": "c1",
+   "speaker": "N",
+   "start": 12.346,
+   "end": 18.18,
+   "pause": 0.15
+  },
+  {
+   "id": "c2",
+   "speaker": "N",
+   "start": 18.33,
+   "end": 23.023,
+   "pause": 0.25
+  },
+  {
+   "id": "c3",
+   "speaker": "N",
+   "start": 23.273,
+   "end": 30.129,
+   "pause": 0.15
+  },
+  {
+   "id": "c4",
+   "speaker": "guard",
+   "start": 30.279,
+   "end": 32.389,
+   "pause": 0.15
+  },
+  {
+   "id": "c5",
+   "speaker": "moro",
+   "start": 32.539,
+   "end": 35.128,
+   "pause": 0.25
+  },
+  {
+   "id": "e1",
+   "speaker": "N",
+   "start": 35.378,
+   "end": 36.84,
+   "pause": 0.2
+  },
+  {
+   "id": "e2",
+   "speaker": "N",
+   "start": 37.04,
+   "end": 41.339,
+   "pause": 0.15
+  },
+  {
+   "id": "e3",
+   "speaker": "N",
+   "start": 41.489,
+   "end": 46.744,
+   "pause": 0.15
+  },
+  {
+   "id": "e3b",
+   "speaker": "N",
+   "start": 46.894,
+   "end": 49.55,
+   "pause": 0.15
+  },
+  {
+   "id": "e4",
+   "speaker": "N",
+   "start": 49.7,
+   "end": 51.889,
+   "pause": 0.1
+  },
+  {
+   "id": "e5",
+   "speaker": "trillo",
+   "start": 51.989,
+   "end": 54.594,
+   "pause": 0.25
+  },
+  {
+   "id": "e6",
+   "speaker": "N",
+   "start": 54.844,
+   "end": 59.953,
+   "pause": 0.15
+  },
+  {
+   "id": "e6b",
+   "speaker": "N",
+   "start": 60.103,
+   "end": 62.364,
+   "pause": 0.2
+  },
+  {
+   "id": "e7",
+   "speaker": "N",
+   "start": 62.564,
+   "end": 64.69,
+   "pause": 0.05
+  },
+  {
+   "id": "e8",
+   "speaker": "moro",
+   "start": 64.74,
+   "end": 66.392,
+   "pause": 0.25
+  },
+  {
+   "id": "e9",
+   "speaker": "N",
+   "start": 66.642,
+   "end": 72.275,
+   "pause": 0.2
+  },
+  {
+   "id": "e10",
+   "speaker": "N",
+   "start": 72.475,
+   "end": 75.077,
+   "pause": 0.35
+  },
+  {
+   "id": "e11",
+   "speaker": "N",
+   "start": 75.427,
+   "end": 78.243,
+   "pause": 0.15
+  },
+  {
+   "id": "e12",
+   "speaker": "N",
+   "start": 78.394,
+   "end": 83.099,
+   "pause": 0.1
+  },
+  {
+   "id": "e13",
+   "speaker": "N",
+   "start": 83.199,
+   "end": 85.567,
+   "pause": 0.2
+  },
+  {
+   "id": "e14",
+   "speaker": "N",
+   "start": 85.767,
+   "end": 88.488,
+   "pause": 0.35
+  },
+  {
+   "id": "e15",
+   "speaker": "N",
+   "start": 88.838,
+   "end": 92.201,
+   "pause": 0.2
+  },
+  {
+   "id": "e15b",
+   "speaker": "N",
+   "start": 92.401,
+   "end": 95.505,
+   "pause": 0.15
+  },
+  {
+   "id": "e16",
+   "speaker": "N",
+   "start": 95.656,
+   "end": 99.011,
+   "pause": 0.2
+  },
+  {
+   "id": "e17",
+   "speaker": "N",
+   "start": 99.212,
+   "end": 101.707,
+   "pause": 0.3
+  },
+  {
+   "id": "e18",
+   "speaker": "N",
+   "start": 102.007,
+   "end": 104.31,
+   "pause": 0.7
+  }
+ ]
+}

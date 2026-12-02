@@ -1,0 +1,45 @@
+{
+ "id": "e7",
+ "speaker": "N",
+ "text": "They stormed the island at full speed\u2026",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.126,
+ "words": [
+  {
+   "w": "They",
+   "s": 0.044,
+   "e": 0.144
+  },
+  {
+   "w": "stormed",
+   "s": 0.219,
+   "e": 0.469
+  },
+  {
+   "w": "the",
+   "s": 0.494,
+   "e": 0.569
+  },
+  {
+   "w": "island",
+   "s": 0.669,
+   "e": 0.944
+  },
+  {
+   "w": "at",
+   "s": 0.994,
+   "e": 1.069
+  },
+  {
+   "w": "full",
+   "s": 1.119,
+   "e": 1.294
+  },
+  {
+   "w": "speed\u2026",
+   "s": 1.369,
+   "e": 1.856
+  }
+ ]
+}

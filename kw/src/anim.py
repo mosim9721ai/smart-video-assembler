@@ -174,6 +174,15 @@ def actor_state(entry, t, tl):
             pop = math.sin(uu * math.pi)
             st["hat_lift"] = pop * e.get("lift", 0.5)
             st["hat_rot"] = pop * e.get("rot", -15)
+        elif act == "take":
+            d = d or 0.55
+            if t <= te + d:
+                uu = (t - te) / d
+                st["scale"] *= 1 + 0.24 * math.sin(min(1.0, uu * 2.4) * math.pi) * (1 - uu * 0.5)
+                st["expr"] = e.get("e", "shock")
+                st["bang"] = clamp((te + d - t) / 0.15)
+                st["bang_t"] = t - te
+                st["squash"] -= 0.12 * math.sin(min(1.0, uu * 3) * math.pi)
         elif act == "squash":
             d = d or 0.3
             if t <= te + d:
@@ -204,6 +213,11 @@ def _finish(st, a, t, tl):
     ph = hash01(name, "ph") * 6.28
     # breathing + idle sway
     st["squash"] += 0.014 * math.sin(t * 2.5 + ph)
+    bpm = tl.get("bpm")
+    if bpm and a.get("bounce", True):
+        beat = 60.0 / bpm
+        f = ((t - tl.get("beat0", 0.0)) / beat + hash01(name, "bb") * 0.08) % 1.0
+        st["squash"] += 0.045 * math.exp(-f * beat * 9) * a.get("bounce_amt", 1.0)
     m = st.get("mouth_force", _mouth(a, t, tl))
     st["mouth"] = m
     st["squash"] += 0.035 * m

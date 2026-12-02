@@ -1,0 +1,50 @@
+{
+ "id": "e6",
+ "speaker": "N",
+ "text": "Helicopters roared in. Twenty-eight elite commandos. Operation Romeo-Sierra!",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 5.109,
+ "words": [
+  {
+   "w": "Helicopters",
+   "s": 0.065,
+   "e": 0.74
+  },
+  {
+   "w": "roared",
+   "s": 0.815,
+   "e": 1.065
+  },
+  {
+   "w": "in.",
+   "s": 1.165,
+   "e": 1.465
+  },
+  {
+   "w": "Twenty-eight",
+   "s": 1.615,
+   "e": 2.14
+  },
+  {
+   "w": "elite",
+   "s": 2.19,
+   "e": 2.465
+  },
+  {
+   "w": "commandos.",
+   "s": 2.515,
+   "e": 3.29
+  },
+  {
+   "w": "Operation",
+   "s": 3.465,
+   "e": 4.04
+  },
+  {
+   "w": "Romeo-Sierra!",
+   "s": 4.115,
+   "e": 4.949
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "e18",
+ "speaker": "N",
+ "text": "Would you send a submarine\u2026 for parsley?",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.303,
+ "words": [
+  {
+   "w": "Would",
+   "s": 0.044,
+   "e": 0.144
+  },
+  {
+   "w": "you",
+   "s": 0.194,
+   "e": 0.269
+  },
+  {
+   "w": "send",
+   "s": 0.344,
+   "e": 0.519
+  },
+  {
+   "w": "a",
+   "s": 0.544,
+   "e": 0.569
+  },
+  {
+   "w": "submarine\u2026",
+   "s": 0.619,
+   "e": 1.269
+  },
+  {
+   "w": "for",
+   "s": 1.449,
+   "e": 1.549
+  },
+  {
+   "w": "parsley?",
+   "s": 1.599,
+   "e": 2.163
+  }
+ ]
+}

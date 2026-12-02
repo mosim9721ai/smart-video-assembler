@@ -1,0 +1,45 @@
+{
+ "id": "e4",
+ "speaker": "N",
+ "text": "Then the defence minister announced the plan.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.189,
+ "words": [
+  {
+   "w": "Then",
+   "s": 0.069,
+   "e": 0.269
+  },
+  {
+   "w": "the",
+   "s": 0.294,
+   "e": 0.344
+  },
+  {
+   "w": "defence",
+   "s": 0.394,
+   "e": 0.719
+  },
+  {
+   "w": "minister",
+   "s": 0.744,
+   "e": 1.144
+  },
+  {
+   "w": "announced",
+   "s": 1.194,
+   "e": 1.519
+  },
+  {
+   "w": "the",
+   "s": 1.544,
+   "e": 1.594
+  },
+  {
+   "w": "plan.",
+   "s": 1.644,
+   "e": 2.069
+  }
+ ]
+}

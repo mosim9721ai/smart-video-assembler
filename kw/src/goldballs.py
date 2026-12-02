@@ -88,6 +88,62 @@ def flag_texture(key):
                     pts.append(skia.Point(x * T + rr * T * math.cos(a), y * T + rr * T * math.sin(a)))
                 path = skia.Path(); path.addPoly(pts, True)
                 c.drawPath(path, P(C("#FFFFFF")))
+    elif key == "spain":
+        c.drawRect(R(0, 0, 1, 1), P(C("#AA151B")))
+        c.drawRect(R(0, 0.25, 1, 0.5), P(C("#F1BF00")))
+        # simplified coat of arms: crowned quartered shield
+        cx, cy, w, h = 0.34 * T, 0.52 * T, 0.17 * T, 0.2 * T
+        sh = skia.Path()
+        sh.moveTo(cx - w / 2, cy - h / 2); sh.lineTo(cx + w / 2, cy - h / 2); sh.lineTo(cx + w / 2, cy + h * 0.15)
+        sh.quadTo(cx + w / 2, cy + h / 2, cx, cy + h / 2); sh.quadTo(cx - w / 2, cy + h / 2, cx - w / 2, cy + h * 0.15); sh.close()
+        c.save(); c.clipPath(sh, doAntiAlias=True)
+        c.drawRect(skia.Rect.MakeLTRB(cx - w / 2, cy - h / 2, cx, cy), P(C("#C8102E")))
+        c.drawRect(skia.Rect.MakeLTRB(cx, cy - h / 2, cx + w / 2, cy), P(C("#FFFFFF")))
+        c.drawRect(skia.Rect.MakeLTRB(cx - w / 2, cy, cx, cy + h / 2), P(C("#FFFFFF")))
+        c.drawRect(skia.Rect.MakeLTRB(cx, cy, cx + w / 2, cy + h / 2), P(C("#C8102E")))
+        c.restore()
+        ol = skia.Paint(AntiAlias=True, Color=C("#7a5a00"), StrokeWidth=0.008 * T); ol.setStyle(skia.Paint.kStroke_Style)
+        c.drawPath(sh, ol)
+        cr = skia.Path()
+        cr.moveTo(cx - w * 0.42, cy - h * 0.55); cr.lineTo(cx - w * 0.42, cy - h * 0.8); cr.lineTo(cx - w * 0.2, cy - h * 0.66)
+        cr.lineTo(cx, cy - h * 0.9); cr.lineTo(cx + w * 0.2, cy - h * 0.66); cr.lineTo(cx + w * 0.42, cy - h * 0.8)
+        cr.lineTo(cx + w * 0.42, cy - h * 0.55); cr.close()
+        c.drawPath(cr, P(C("#D4A10C"))); c.drawPath(cr, ol)
+        for px in (-0.68, 0.68):
+            c.drawRect(skia.Rect.MakeXYWH(cx + px * w - 0.015 * T, cy - h * 0.45, 0.03 * T, h * 0.9), P(C("#D9D9D9")))
+            c.drawRect(skia.Rect.MakeXYWH(cx + px * w - 0.015 * T, cy - h * 0.45, 0.03 * T, h * 0.9), ol)
+    elif key == "morocco":
+        c.drawRect(R(0, 0, 1, 1), P(C("#C1272D")))
+        pts = []
+        for i in range(5):
+            a = -math.pi / 2 + i * 2 * math.pi / 5
+            pts.append((0.5 * T + 0.19 * T * math.cos(a), 0.34 * T + 0.19 * T * math.sin(a)))
+        st = skia.Paint(AntiAlias=True, Color=C("#006233"), StrokeWidth=0.03 * T)
+        st.setStyle(skia.Paint.kStroke_Style); st.setStrokeJoin(skia.Paint.kMiter_Join)
+        path = skia.Path(); order = [0, 2, 4, 1, 3]
+        path.moveTo(*pts[order[0]])
+        for k in order[1:]:
+            path.lineTo(*pts[k])
+        path.close()
+        c.drawPath(path, st)
+    elif key == "usa50":
+        for i in range(13):
+            c.drawRect(R(0, i / 13, 1, 1 / 13 + 0.002), P(C("#B22234") if i % 2 == 0 else C("#FFFFFF")))
+        cw, ch = 0.52, 7 / 13
+        c.drawRect(R(0, 0, cw, ch), P(C("#3C3B6E")))
+        for r in range(9):
+            n = 6 if r % 2 == 0 else 5
+            for k in range(n):
+                x = ((k + 0.5) / 6 if r % 2 == 0 else (k + 1) / 6) * cw
+                y = (r + 0.5) / 9 * ch
+                rad = 0.018
+                pts = []
+                for i in range(10):
+                    rr = rad if i % 2 == 0 else rad * 0.4
+                    a = -math.pi / 2 + i * math.pi / 5
+                    pts.append(skia.Point(x * T + rr * T * math.cos(a), y * T + rr * T * math.sin(a)))
+                path = skia.Path(); path.addPoly(pts, True)
+                c.drawPath(path, P(C("#FFFFFF")))
     else:
         raise ValueError(key)
     img = s.makeImageSnapshot()
@@ -167,7 +223,8 @@ def make_ball(key):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     force = "--force" in sys.argv
-    for key in ["iceland", "uk", "germany", "denmark", "usa48"]:
+    keys = sys.argv[1:] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else ["iceland", "uk", "germany", "denmark", "usa48", "spain", "morocco", "usa50"]
+    for key in [k for k in keys if not k.startswith("-")]:
         p = OUT / f"{key}.png"
         if p.exists() and not force:
             print("keep", p)

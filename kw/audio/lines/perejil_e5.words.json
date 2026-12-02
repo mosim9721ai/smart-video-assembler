@@ -1,0 +1,40 @@
+{
+ "id": "e5",
+ "speaker": "trillo",
+ "text": "At dawn, with harsh easterly winds!",
+ "voice": "bm_george",
+ "speed": 1.0,
+ "duration": 2.605,
+ "words": [
+  {
+   "w": "At",
+   "s": 0.09,
+   "e": 0.19
+  },
+  {
+   "w": "dawn,",
+   "s": 0.265,
+   "e": 0.665
+  },
+  {
+   "w": "with",
+   "s": 0.715,
+   "e": 0.815
+  },
+  {
+   "w": "harsh",
+   "s": 0.865,
+   "e": 1.29
+  },
+  {
+   "w": "easterly",
+   "s": 1.415,
+   "e": 1.84
+  },
+  {
+   "w": "winds!",
+   "s": 1.915,
+   "e": 2.475
+  }
+ ]
+}

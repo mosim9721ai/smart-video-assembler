@@ -1,0 +1,60 @@
+{
+ "id": "e3b",
+ "speaker": "N",
+ "text": "And ran the whole thing from an amphibious assault ship.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.656,
+ "words": [
+  {
+   "w": "And",
+   "s": 0.069,
+   "e": 0.144
+  },
+  {
+   "w": "ran",
+   "s": 0.194,
+   "e": 0.369
+  },
+  {
+   "w": "the",
+   "s": 0.394,
+   "e": 0.444
+  },
+  {
+   "w": "whole",
+   "s": 0.494,
+   "e": 0.694
+  },
+  {
+   "w": "thing",
+   "s": 0.769,
+   "e": 1.019
+  },
+  {
+   "w": "from",
+   "s": 1.069,
+   "e": 1.169
+  },
+  {
+   "w": "an",
+   "s": 1.194,
+   "e": 1.244
+  },
+  {
+   "w": "amphibious",
+   "s": 1.319,
+   "e": 1.844
+  },
+  {
+   "w": "assault",
+   "s": 1.894,
+   "e": 2.194
+  },
+  {
+   "w": "ship.",
+   "s": 2.244,
+   "e": 2.496
+  }
+ ]
+}

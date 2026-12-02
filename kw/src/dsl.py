@@ -72,3 +72,8 @@ def Fx(kind, at=0.0, dur=0.3, **p):
 
 def Music(style, at=0.0, gain=1.0):
     return _c("music", at=at, style=style, gain=gain)
+
+
+def Punch(amt=0.06, at=0.0):
+    """Camera zoom punch (accent) at a moment."""
+    return _c("punch", at=at, amt=amt)

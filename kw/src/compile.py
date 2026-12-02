@@ -18,12 +18,13 @@ def norm(w):
 
 class Ctx:
     def __init__(self, ep_id):
+        self.ep_id = ep_id
         sys.path.insert(0, str(ROOT))
         self.ep = importlib.import_module(f"episode.{ep_id}_lines")
         self.cues = {c["id"]: c for c in json.loads((ROOT / f"audio/cues_{ep_id}.json").read_text())["cues"]}
         self.words = {}
         for lid in self.cues:
-            d = json.loads((ROOT / f"audio/lines/{lid}.words.json").read_text())
+            d = json.loads((ROOT / f"audio/lines/{self.ep_id}_{lid}.words.json").read_text())
             self.words[lid] = d["words"]
 
     def resolve(self, at, line):
@@ -34,10 +35,12 @@ class Ctx:
         if isinstance(at, (int, float)):
             return base + float(at)
         s = str(at).strip()
-        m = re.match(r"^(.*?)([+-]\d+(?:\.\d+)?)$", s)
         off = 0.0
-        if m and not re.match(r"^-?\d+(\.\d+)?$", s):
-            s, off = m.group(1), float(m.group(2))
+        while not re.match(r"^-?\d+(\.\d+)?$", s):
+            m = re.match(r"^(.*?[^+\-eE\d.].*?|.*?[A-Za-z].*?)([+-]\d+(?:\.\d+)?)$", s)
+            if not m:
+                break
+            s, off = m.group(1), off + float(m.group(2))
         if re.match(r"^-?\d+(\.\d+)?$", s):
             return base + float(s) + off
         ln = line
@@ -63,8 +66,8 @@ class Ctx:
         raise KeyError(f"word '{s}' (#{nth}) not in line {ln}: {[w['w'] for w in self.words[ln]]}")
 
 
-def envelope(lid):
-    a, sr = sf.read(ROOT / f"audio/lines/{lid}.wav")
+def envelope(ep_id, lid):
+    a, sr = sf.read(ROOT / f"audio/lines/{ep_id}_{lid}.wav")
     hop = sr // FPS
     n = len(a) // hop + 1
     a = np.pad(a, (0, n * hop - len(a) + hop))
@@ -154,7 +157,7 @@ def build(ep_id):
                 return sh
         return shots[0]
 
-    hud, sfx, shakes, fxs, music = [], [], [], [], []
+    hud, sfx, shakes, fxs, music, punches = [], [], [], [], [], []
     for e in events:
         k, t = e["kind"], e["t"]
         if k == "scene":
@@ -192,19 +195,34 @@ def build(ep_id):
             fxs.append(dict(t=t, dur=e["dur"], fx=e["fx"], p=e["p"]))
         elif k == "music":
             music.append(dict(t=t, style=e["style"], gain=e["gain"]))
+        elif k == "punch":
+            punches.append(dict(t=t, amt=e["amt"]))
     # ---- automatic SFX for graphics + fast camera moves
     auto = {"stamp": "stamp", "burst": "pop", "chip": "pop_soft", "counter": "counter", "poll": "ding",
-            "nameplate": "pop_soft", "title": "impact", "focus": "whoosh_small", "versus": "impact"}
+            "nameplate": "pop_soft", "title": "impact", "focus": "whoosh_small", "versus": "impact",
+            "slam": "slam", "impact": "boom", "confetti": "tada", "vs": "vs_hit", "callout": "swoosh_up",
+            "phone": "phone_ring", "bigcount": "counter", "emoji": "pop", "typetext": "type", "wipe_bar": "whoosh",
+            "rays": "none"}
+    auto.update(getattr(tl_mod, "AUTO_SFX", {}))
+    # camera punches on hits (unless disabled per prop)
+    hit_punch = {"slam": 0.05, "stamp": 0.045, "impact": 0.06, "vs": 0.04, "title": 0.03, "bigcount": 0.035}
+    if getattr(tl_mod, "AUTO_PUNCH", False):
+        for pr in hud:
+            amt = pr["p"].get("punch", hit_punch.get(pr["kind"], 0))
+            if amt and not pr["instant"]:
+                punches.append(dict(t=pr["t0"] + (0.1 if pr["kind"] in ("slam", "stamp") else 0.0), amt=amt))
     for pr in hud + [p for sh in shots for p in sh["props"]]:
         snd = pr["p"].get("sfx", auto.get(pr["kind"]))
         if snd and snd != "none" and not pr["instant"]:
             sfx.append(dict(t=pr["t0"], name=snd, gain=pr["p"].get("sfx_gain", 0.8), dur=pr["t1"] - pr["t0"],
                             auto=True))
+    trans_sfx = {"whip": ("whoosh", -0.12), "zoom": ("whoosh_long", -0.3), "zoompunch": ("punch_whoosh", -0.05),
+                 "iris": ("swoosh_up", 0.0), "stripes": ("whoosh", -0.05), "glitch": ("glitch", 0.0),
+                 "flash": ("impact", 0.0)}
     for sh in shots:
-        if sh["trans"] == "whip":
-            sfx.append(dict(t=sh["t0"] - 0.12, name="whoosh", gain=0.9, auto=True))
-        if sh["trans"] == "zoom":
-            sfx.append(dict(t=sh["t0"] - 0.3, name="whoosh_long", gain=0.8, auto=True))
+        if sh["trans"] in trans_sfx and sh["i"] > 0 and sh["params"].get("trans_sfx", True):
+            nm, off = trans_sfx[sh["trans"]]
+            sfx.append(dict(t=sh["t0"] + off, name=nm, gain=0.85, auto=True))
         for c in sh["cams"]:
             if 0 < c["dur"] <= 0.45 and c["t"] > sh["t0"] + 0.05:
                 sfx.append(dict(t=c["t"], name="whoosh_small", gain=0.7, auto=True))
@@ -227,8 +245,11 @@ def build(ep_id):
             name, role = ctx.ep.SPEAKERS[spk]
             cue = ctx.cues[lid]
             speakers.append(dict(line=lid, speaker=spk, name=name, role=role, t0=cue["start"] - 0.08, t1=cue["end"] + 0.12))
-    env = {lid: envelope(lid) for lid in ctx.cues}
-    tl = dict(id=ep_id, fps=FPS, total=total, nframes=int(math.ceil(total * FPS)), shots=shots, hud=hud,
+    env = {lid: envelope(ep_id, lid) for lid in ctx.cues}
+    tl = dict(bpm=getattr(tl_mod, "BPM", None), beat0=getattr(tl_mod, "BEAT0", 0.0),
+              caption_style=getattr(tl_mod, "CAPTION_STYLE", "classic"), handheld=getattr(tl_mod, "HANDHELD", 0.0),
+              punches=sorted(punches, key=lambda p: p["t"]),
+              id=ep_id, fps=FPS, total=total, nframes=int(math.ceil(total * FPS)), shots=shots, hud=hud,
               sfx=sfx, shakes=shakes, fx=fxs, music=music, captions=caps, speakers=speakers,
               cues=list(ctx.cues.values()), env=env, words=ctx.words,
               lines={l[0]: dict(speaker=l[1], text=l[2]) for l in ctx.ep.LINES})

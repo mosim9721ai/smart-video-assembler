@@ -109,8 +109,8 @@ def main(ep_id):
     cues, t = [], LEAD_IN
     for lid, spk, text, pause in ep.LINES:
         voice, speed = ep.VOICES[spk]
-        wav_p = outdir / f"{lid}.wav"
-        words_p = outdir / f"{lid}.words.json"
+        wav_p = outdir / f"{ep_id}_{lid}.wav"
+        words_p = outdir / f"{ep_id}_{lid}.words.json"
         if only and lid not in only and wav_p.exists():
             audio, _ = sf.read(wav_p)
             words = json.loads(words_p.read_text())["words"]

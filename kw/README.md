@@ -22,10 +22,20 @@ src/props_<id>.py             episode props + ground scenes (drawn procedurally)
 src/sfx_<id>.py               synthesized SFX library (compile fails on unmapped names, so no cue can be silent)
 src/score.py                  procedural music (comic, sneaky, tension, sad, calm, march, anthem, victory, stop)
 src/audio_<id>.py             mix + ducking, master to -14 LUFS / < -1 dBTP, AAC 320k
+src/mg.py                     v2 motion graphics: kinetic slams, impacts, confetti, VS cards, callouts, phone counter,
+                              big counters, emoji reactions, sunburst/halftone/speed backgrounds, typewriter, wipe bars
+src/score2.py                 v2 beat-grid score (124 BPM styles: groove, drop, tiptoe, military, build, action, calm)
+src/mix.py                    shared mixer: voice compression/EQ, SFX pitch variation + room reverb, ducking, mastering
 src/qa.py                     stills + contact sheets (frame 0, line starts, camera moves, gags)
 src/deliver.py                SRT, cover, final encode, spot checks
 render.sh                     2160x3840 @ 60 fps in parallel chunks, lossless concat
 ```
+
+High-energy options (set in episode/<id>_timeline.py): `BPM`/`BEAT0` (beat-synced camera pulses, actor bounce,
+score grid), `CAPTION_STYLE = "box"`, `HANDHELD`, `AUTO_PUNCH` (camera punches on slams/stamps), transitions
+`whip` (motion blur), `zoompunch`, `iris`, `stripes`, `glitch`, plus `Punch()` and the actor `take` reaction.
+
+Episodes: `fork` (Operation Fork, 1940) and `perejil` (Parsley Island, 2002, high-energy style).
 
 ## Make an episode
 

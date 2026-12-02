@@ -1,0 +1,30 @@
+{
+ "id": "e1",
+ "speaker": "N",
+ "text": "Spain did not relax.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 1.463,
+ "words": [
+  {
+   "w": "Spain",
+   "s": 0.112,
+   "e": 0.412
+  },
+  {
+   "w": "did",
+   "s": 0.437,
+   "e": 0.587
+  },
+  {
+   "w": "not",
+   "s": 0.587,
+   "e": 0.737
+  },
+  {
+   "w": "relax.",
+   "s": 0.762,
+   "e": 1.323
+  }
+ ]
+}

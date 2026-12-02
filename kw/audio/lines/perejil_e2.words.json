@@ -1,0 +1,70 @@
+{
+ "id": "e2",
+ "speaker": "N",
+ "text": "Europe backed Spain. The Arab League backed Morocco. All over one rock.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 4.299,
+ "words": [
+  {
+   "w": "Europe",
+   "s": 0.094,
+   "e": 0.419
+  },
+  {
+   "w": "backed",
+   "s": 0.469,
+   "e": 0.719
+  },
+  {
+   "w": "Spain.",
+   "s": 0.769,
+   "e": 1.344
+  },
+  {
+   "w": "The",
+   "s": 1.469,
+   "e": 1.569
+  },
+  {
+   "w": "Arab",
+   "s": 1.669,
+   "e": 1.844
+  },
+  {
+   "w": "League",
+   "s": 1.869,
+   "e": 2.044
+  },
+  {
+   "w": "backed",
+   "s": 2.094,
+   "e": 2.344
+  },
+  {
+   "w": "Morocco.",
+   "s": 2.369,
+   "e": 2.994
+  },
+  {
+   "w": "All",
+   "s": 3.194,
+   "e": 3.294
+  },
+  {
+   "w": "over",
+   "s": 3.344,
+   "e": 3.494
+  },
+  {
+   "w": "one",
+   "s": 3.544,
+   "e": 3.719
+  },
+  {
+   "w": "rock.",
+   "s": 3.769,
+   "e": 4.139
+  }
+ ]
+}
