@@ -126,6 +126,43 @@ def flag_texture(key):
             path.lineTo(*pts[k])
         path.close()
         c.drawPath(path, st)
+    elif key == "usa26":
+        # 1837-1845 flag: 26 stars (rows of 7-6-7-6, a common period arrangement)
+        for i in range(13):
+            c.drawRect(R(0, i / 13, 1, 1 / 13 + 0.002), P(C("#B22234") if i % 2 == 0 else C("#FFFFFF")))
+        cw, ch = 0.52, 7 / 13
+        c.drawRect(R(0, 0, cw, ch), P(C("#3C3B6E")))
+        rows = [7, 6, 7, 6]
+        for r, n in enumerate(rows):
+            for k in range(n):
+                x = ((k + 0.5) / 7 + (0.5 / 7 if n == 6 else 0)) * cw
+                y = (r + 0.5) / 4 * ch
+                rad = 0.024
+                pts = []
+                for i in range(10):
+                    rr = rad if i % 2 == 0 else rad * 0.4
+                    a = -math.pi / 2 + i * math.pi / 5
+                    pts.append(skia.Point(x * T + rr * T * math.cos(a), y * T + rr * T * math.sin(a)))
+                path = skia.Path(); path.addPoly(pts, True)
+                c.drawPath(path, P(C("#FFFFFF")))
+    elif key == "usa30":
+        # 1848-1851 flag: 30 stars (5 rows of 6)
+        for i in range(13):
+            c.drawRect(R(0, i / 13, 1, 1 / 13 + 0.002), P(C("#B22234") if i % 2 == 0 else C("#FFFFFF")))
+        cw, ch = 0.52, 7 / 13
+        c.drawRect(R(0, 0, cw, ch), P(C("#3C3B6E")))
+        for r in range(5):
+            for k in range(6):
+                x = (k + 0.5) / 6 * cw
+                y = (r + 0.5) / 5 * ch
+                rad = 0.021
+                pts = []
+                for i in range(10):
+                    rr = rad if i % 2 == 0 else rad * 0.4
+                    a = -math.pi / 2 + i * math.pi / 5
+                    pts.append(skia.Point(x * T + rr * T * math.cos(a), y * T + rr * T * math.sin(a)))
+                path = skia.Path(); path.addPoly(pts, True)
+                c.drawPath(path, P(C("#FFFFFF")))
     elif key == "usa50":
         for i in range(13):
             c.drawRect(R(0, i / 13, 1, 1 / 13 + 0.002), P(C("#B22234") if i % 2 == 0 else C("#FFFFFF")))

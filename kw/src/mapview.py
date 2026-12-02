@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import skia
 from PIL import Image
-from .draw import (ROOT, W, H, fill, stroke, rgb, with_alpha, clamp, lerp, ease, smooth, ease_out_back,
+from .draw import (ROOT, W, H, fill, stroke, rgb, with_alpha, clamp, lerp, ease, smooth, ease_out_back, lin_grad,
                    draw_text, text_width, rrect, blur, rad_grad, hash01, mix, path_from, SAMPLING, load_image,
                    draw_image_rect)
 from .mapbake import merc_y, merc_lat, read_gshhs, chaikin, geojson_polys
@@ -353,6 +353,11 @@ class MapView:
             aa = t * 30
             c.drawLine(math.cos(aa) * 58, -26, -math.cos(aa) * 58, -26, stroke(INK, 3))
             c.drawRRect(rrect(10, -12, 18, 10, 4), fill(rgb("#7fb4d6")))
+        elif kind == "pillar":
+            body = path_from([(-9, 8), (-7, -34), (7, -34), (9, 8)])
+            c.drawPath(body, lin_grad((-9, 0), (9, 0), [rgb("#2f3438"), rgb("#8a939b"), rgb("#2a2e33")])); c.drawPath(body, stroke(INK, 2.5))
+            c.drawPath(path_from([(-9, -34), (0, -46), (9, -34)]), fill(rgb("#495057")))
+            c.drawPath(path_from([(-9, -34), (0, -46), (9, -34)]), stroke(INK, 2.5))
         elif kind == "van":
             c.drawRRect(rrect(-36, -26, 72, 30, 6), fill(rgb("#f2f2f0"))); c.drawRRect(rrect(-36, -26, 72, 30, 6), stroke(INK, 3))
             c.drawRect(skia.Rect.MakeLTRB(14, -22, 30, -10), fill(rgb("#7fb4d6")))
@@ -377,6 +382,87 @@ class MapView:
                 ph = (t * 1.5 + i / 3) % 1
                 c.drawLine(-L - 8 - ph * 40, 6 + i * 2, -L - 30 - ph * 60, 6 + i * 2, stroke(with_alpha(rgb("#ffffff"), 0.7 * (1 - ph)), 3))
         c.restore(); c.restore()
+
+    _rivers = None
+
+    def river_lines(self, name):
+        if MapView._rivers is None:
+            gj = json.loads((ROOT / "data/ne/ne_10m_rivers_lake_centerlines.geojson").read_text())
+            MapView._rivers = {}
+            for ft in gj["features"]:
+                n = ft["properties"].get("name") or ""
+                g = ft["geometry"]
+                if not g:
+                    continue
+                lines = g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]
+                MapView._rivers.setdefault(n, []).extend(np.asarray(l, dtype=float) for l in lines)
+        return MapView._rivers.get(name, [])
+
+    def ov_river(self, c, pr, t, cam, p):
+        """Draw named river(s) as a glowing animated line; optional label."""
+        a_in, a_out = self._fade(pr, t, p.get("reveal", 0.6), 0.3)
+        if a_out <= 0:
+            return
+        col = rgb(p.get("color", "#4FC3FF"))
+        s = W / cam[2]
+        c.save(); c.concat(self.matrix(cam))
+        for name in (p["name"] if isinstance(p["name"], (list, tuple)) else [p["name"]]):
+            for line in self.river_lines(name):
+                path = skia.Path()
+                path.moveTo(float(line[0, 0]), float(-merc_y(line[0, 1])))
+                for lo, la in line[1:]:
+                    path.lineTo(float(lo), float(-merc_y(la)))
+                w = p.get("width", 7)
+                gl = stroke(with_alpha(col, 0.35 * a_out), (w + 10) / s)
+                c.drawPath(path, gl)
+                st = stroke(with_alpha(col, a_out), w / s)
+                if a_in < 1:
+                    meas = skia.PathMeasure(path, False)
+                    L = meas.getLength()
+                    st.setPathEffect(skia.DashPathEffect.Make([L * a_in + 1e-3, L + 1], 0))
+                c.drawPath(path, stroke(with_alpha(rgb("#0d3b66"), 0.7 * a_out), (w + 3) / s))
+                c.drawPath(path, st)
+        c.restore()
+        if p.get("label"):
+            x, y = self.proj(cam, *p["label_at"])
+            size = p.get("size", 40)
+            c.save(); c.translate(x, y); c.rotate(p.get("rot", 0))
+            draw_text(c, p["label"], 0, 0, "bold", size, with_alpha(rgb("#0d3b66"), a_out * clamp(a_in * 2)), "center",
+                      outline=with_alpha(rgb("#eaf6ff"), a_out * clamp(a_in * 2)), outline_w=5, spacing=4)
+            c.restore()
+
+    def ov_band(self, c, pr, t, cam, p):
+        """Lat band between two latitudes (disputed strip), revealed west->east, striped."""
+        a_in, a_out = self._fade(pr, t, p.get("reveal", 0.8), 0.3)
+        if a_out <= 0:
+            return
+        lon0, lon1, lat0, lat1 = p["box"]
+        col = rgb(p.get("color", "#FFE135"))
+        x0, y1 = self.proj(cam, lon0, lat1)
+        x1, y0 = self.proj(cam, lon1, lat0)
+        xr = lerp(x1, x0, ease("out", a_in)) if p.get("from_east", True) else lerp(x0, x1, ease("out", a_in))
+        rect = skia.Rect.MakeLTRB(min(xr, x1), y1, x1, y0) if p.get("from_east", True) else skia.Rect.MakeLTRB(x0, y1, xr, y0)
+        c.save(); c.clipRect(rect)
+        pulse = 0.85 + 0.15 * math.sin(t * 5)
+        c.drawRect(skia.Rect.MakeLTRB(x0, y1, x1, y0), fill(with_alpha(col, p.get("alpha", 0.45) * a_out * pulse)))
+        step = 34
+        hp = stroke(with_alpha(rgb("#ffffff"), 0.35 * a_out), 8)
+        off = (t * 40) % step
+        for k in range(-40, int((x1 - x0 + (y0 - y1)) / step) + 40):
+            xx = x0 + k * step + off
+            c.drawLine(xx, y0, xx + (y0 - y1), y1, hp)
+        c.restore()
+        c.drawRect(rect, stroke(with_alpha(INK, 0.8 * a_out), 5))
+
+    def ov_hline(self, c, pr, t, cam, p):
+        """A survey line (list of lon/lat points) that draws on, with an optional tag at its west end."""
+        q = dict(p); q.setdefault("dash", True); q.setdefault("width", 9); q.setdefault("draw", 1.0)
+        self.ov_line(c, pr, t, cam, q)
+        if p.get("tag"):
+            a_in, a_out = self._fade(pr, t, 0.6, 0.3)
+            x, y = self.proj(cam, *p.get("tag_at", p["pts"][0]))
+            self._label_box(c, p["tag"], x, y + p.get("tag_dy", 0), p.get("side", "right"), a_out * clamp(a_in * 1.5),
+                            p.get("tag_size", 36), rgb(p.get("color", "#ffffff")))
 
     def ov_icon(self, c, pr, t, cam, p):
         a_in, a_out = self._fade(pr, t, 0.3, 0.25)

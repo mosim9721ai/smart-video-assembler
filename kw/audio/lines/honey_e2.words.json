@@ -1,0 +1,35 @@
+{
+ "id": "e2",
+ "speaker": "gregory",
+ "text": "Tax time, folks! Pay up!",
+ "voice": "am_fenrir",
+ "speed": 1.08,
+ "duration": 1.793,
+ "words": [
+  {
+   "w": "Tax",
+   "s": 0.033,
+   "e": 0.283
+  },
+  {
+   "w": "time,",
+   "s": 0.333,
+   "e": 0.558
+  },
+  {
+   "w": "folks!",
+   "s": 0.633,
+   "e": 0.908
+  },
+  {
+   "w": "Pay",
+   "s": 1.153,
+   "e": 1.353
+  },
+  {
+   "w": "up!",
+   "s": 1.478,
+   "e": 1.663
+  }
+ ]
+}

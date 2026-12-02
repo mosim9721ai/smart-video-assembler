@@ -1,0 +1,20 @@
+{
+ "id": "e13",
+ "speaker": "delegate",
+ "text": "Hello? Anybody?",
+ "voice": "am_eric",
+ "speed": 1.0,
+ "duration": 1.395,
+ "words": [
+  {
+   "w": "Hello?",
+   "s": 0.108,
+   "e": 0.483
+  },
+  {
+   "w": "Anybody?",
+   "s": 0.583,
+   "e": 1.365
+  }
+ ]
+}

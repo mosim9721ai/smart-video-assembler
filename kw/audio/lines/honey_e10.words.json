@@ -1,0 +1,30 @@
+{
+ "id": "e10",
+ "speaker": "lucas",
+ "text": "Not another border war\u2026",
+ "voice": "am_michael",
+ "speed": 0.92,
+ "duration": 2.147,
+ "words": [
+  {
+   "w": "Not",
+   "s": 0.223,
+   "e": 0.498
+  },
+  {
+   "w": "another",
+   "s": 0.548,
+   "e": 0.923
+  },
+  {
+   "w": "border",
+   "s": 1.023,
+   "e": 1.373
+  },
+  {
+   "w": "war\u2026",
+   "s": 1.423,
+   "e": 1.877
+  }
+ ]
+}

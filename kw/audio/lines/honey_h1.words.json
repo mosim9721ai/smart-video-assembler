@@ -1,0 +1,70 @@
+{
+ "id": "h1",
+ "speaker": "N",
+ "text": "Eighteen thirty-nine. Two American armies march to the border\u2026 ready for war.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 4.597,
+ "words": [
+  {
+   "w": "Eighteen",
+   "s": 0.094,
+   "e": 0.444
+  },
+  {
+   "w": "thirty-nine.",
+   "s": 0.519,
+   "e": 1.269
+  },
+  {
+   "w": "Two",
+   "s": 1.419,
+   "e": 1.569
+  },
+  {
+   "w": "American",
+   "s": 1.619,
+   "e": 2.069
+  },
+  {
+   "w": "armies",
+   "s": 2.169,
+   "e": 2.469
+  },
+  {
+   "w": "march",
+   "s": 2.519,
+   "e": 2.794
+  },
+  {
+   "w": "to",
+   "s": 2.844,
+   "e": 2.894
+  },
+  {
+   "w": "the",
+   "s": 2.919,
+   "e": 2.969
+  },
+  {
+   "w": "border\u2026",
+   "s": 3.019,
+   "e": 3.494
+  },
+  {
+   "w": "ready",
+   "s": 3.669,
+   "e": 3.894
+  },
+  {
+   "w": "for",
+   "s": 3.944,
+   "e": 4.044
+  },
+  {
+   "w": "war.",
+   "s": 4.094,
+   "e": 4.437
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "c3",
+ "speaker": "N",
+ "text": "Missouri picked rapids up north. Iowa said the rapids were on the Mississippi.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 4.407,
+ "words": [
+  {
+   "w": "Missouri",
+   "s": 0.044,
+   "e": 0.469
+  },
+  {
+   "w": "picked",
+   "s": 0.519,
+   "e": 0.769
+  },
+  {
+   "w": "rapids",
+   "s": 0.819,
+   "e": 1.194
+  },
+  {
+   "w": "up",
+   "s": 1.269,
+   "e": 1.369
+  },
+  {
+   "w": "north.",
+   "s": 1.419,
+   "e": 2.019
+  },
+  {
+   "w": "Iowa",
+   "s": 2.294,
+   "e": 2.544
+  },
+  {
+   "w": "said",
+   "s": 2.594,
+   "e": 2.694
+  },
+  {
+   "w": "the",
+   "s": 2.719,
+   "e": 2.769
+  },
+  {
+   "w": "rapids",
+   "s": 2.819,
+   "e": 3.219
+  },
+  {
+   "w": "were",
+   "s": 3.244,
+   "e": 3.344
+  },
+  {
+   "w": "on",
+   "s": 3.419,
+   "e": 3.519
+  },
+  {
+   "w": "the",
+   "s": 3.519,
+   "e": 3.569
+  },
+  {
+   "w": "Mississippi.",
+   "s": 3.619,
+   "e": 4.267
+  }
+ ]
+}

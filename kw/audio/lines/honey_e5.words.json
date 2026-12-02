@@ -1,0 +1,40 @@
+{
+ "id": "e5",
+ "speaker": "N",
+ "text": "Then Iowa's sheriff arrested Missouri's sheriff.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.487,
+ "words": [
+  {
+   "w": "Then",
+   "s": 0.048,
+   "e": 0.198
+  },
+  {
+   "w": "Iowa's",
+   "s": 0.323,
+   "e": 0.598
+  },
+  {
+   "w": "sheriff",
+   "s": 0.648,
+   "e": 1.048
+  },
+  {
+   "w": "arrested",
+   "s": 1.123,
+   "e": 1.498
+  },
+  {
+   "w": "Missouri's",
+   "s": 1.523,
+   "e": 1.898
+  },
+  {
+   "w": "sheriff.",
+   "s": 1.948,
+   "e": 2.347
+  }
+ ]
+}

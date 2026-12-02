@@ -1,0 +1,40 @@
+{
+ "id": "e6b",
+ "speaker": "N",
+ "text": "The official charge? Usurpation of authority.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.849,
+ "words": [
+  {
+   "w": "The",
+   "s": 0.044,
+   "e": 0.144
+  },
+  {
+   "w": "official",
+   "s": 0.194,
+   "e": 0.519
+  },
+  {
+   "w": "charge?",
+   "s": 0.569,
+   "e": 1.194
+  },
+  {
+   "w": "Usurpation",
+   "s": 1.344,
+   "e": 2.019
+  },
+  {
+   "w": "of",
+   "s": 2.044,
+   "e": 2.094
+  },
+  {
+   "w": "authority.",
+   "s": 2.119,
+   "e": 2.709
+  }
+ ]
+}

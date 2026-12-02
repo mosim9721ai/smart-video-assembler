@@ -1,0 +1,55 @@
+{
+ "id": "e1",
+ "speaker": "N",
+ "text": "So a Missouri sheriff rode north to collect taxes.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.869,
+ "words": [
+  {
+   "w": "So",
+   "s": 0.09,
+   "e": 0.19
+  },
+  {
+   "w": "a",
+   "s": 0.215,
+   "e": 0.24
+  },
+  {
+   "w": "Missouri",
+   "s": 0.265,
+   "e": 0.64
+  },
+  {
+   "w": "sheriff",
+   "s": 0.715,
+   "e": 1.14
+  },
+  {
+   "w": "rode",
+   "s": 1.215,
+   "e": 1.415
+  },
+  {
+   "w": "north",
+   "s": 1.465,
+   "e": 1.74
+  },
+  {
+   "w": "to",
+   "s": 1.79,
+   "e": 1.84
+  },
+  {
+   "w": "collect",
+   "s": 1.89,
+   "e": 2.115
+  },
+  {
+   "w": "taxes.",
+   "s": 2.165,
+   "e": 2.709
+  }
+ ]
+}

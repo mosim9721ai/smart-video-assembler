@@ -1,0 +1,75 @@
+{
+ "id": "e11",
+ "speaker": "N",
+ "text": "Hundreds of men camped near the border. Iowa sent a peace delegation south\u2026",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 4.58,
+ "words": [
+  {
+   "w": "Hundreds",
+   "s": 0.065,
+   "e": 0.44
+  },
+  {
+   "w": "of",
+   "s": 0.465,
+   "e": 0.515
+  },
+  {
+   "w": "men",
+   "s": 0.565,
+   "e": 0.815
+  },
+  {
+   "w": "camped",
+   "s": 0.89,
+   "e": 1.215
+  },
+  {
+   "w": "near",
+   "s": 1.265,
+   "e": 1.39
+  },
+  {
+   "w": "the",
+   "s": 1.415,
+   "e": 1.465
+  },
+  {
+   "w": "border.",
+   "s": 1.515,
+   "e": 2.065
+  },
+  {
+   "w": "Iowa",
+   "s": 2.34,
+   "e": 2.59
+  },
+  {
+   "w": "sent",
+   "s": 2.64,
+   "e": 2.765
+  },
+  {
+   "w": "a",
+   "s": 2.79,
+   "e": 2.815
+  },
+  {
+   "w": "peace",
+   "s": 2.865,
+   "e": 3.09
+  },
+  {
+   "w": "delegation",
+   "s": 3.14,
+   "e": 3.69
+  },
+  {
+   "w": "south\u2026",
+   "s": 3.765,
+   "e": 4.16
+  }
+ ]
+}

@@ -138,6 +138,49 @@ def draw_hat(c, kind, r, facing, opts=None):
             c.drawPath(cp, fill(rgb("#ffffff"))); c.drawPath(cp, stroke(INK, 0.025 * r))
         tie = path_from([(-0.07 * r, 0.80 * r), (0.07 * r, 0.80 * r), (0.11 * r, 1.08 * r), (0, 1.18 * r), (-0.11 * r, 1.08 * r)])
         c.drawPath(tie, fill(col)); c.drawPath(tie, stroke(INK, 0.03 * r))
+    elif kind == "tophat":
+        col = rgb(o.get("color", "#1a1a1e"))
+        c.drawOval(skia.Rect.MakeLTRB(-0.86 * r, -0.84 * r, 0.86 * r, -0.60 * r), fill(col))
+        tube = path_from([(-0.50 * r, -0.74 * r), (-0.56 * r, -1.62 * r), (0.56 * r, -1.62 * r), (0.50 * r, -0.74 * r)])
+        c.drawPath(tube, lin_grad((-0.5 * r, 0), (0.5 * r, 0), [rgb("#3a3a44"), col, rgb("#2a2a30")]))
+        c.drawRect(skia.Rect.MakeLTRB(-0.52 * r, -0.98 * r, 0.52 * r, -0.84 * r), fill(rgb(o.get("band", "#5a3a22"))))
+        c.drawPath(tube, stroke(INK, 0.04 * r))
+        c.drawOval(skia.Rect.MakeLTRB(-0.56 * r, -1.70 * r, 0.56 * r, -1.54 * r), fill(rgb("#2a2a32")))
+        c.drawOval(skia.Rect.MakeLTRB(-0.56 * r, -1.70 * r, 0.56 * r, -1.54 * r), stroke(INK, 0.04 * r))
+        c.drawOval(skia.Rect.MakeLTRB(-0.86 * r, -0.84 * r, 0.86 * r, -0.60 * r), stroke(INK, 0.04 * r))
+    elif kind == "frontier":           # wide-brim frontier hat, optional tin star
+        col = rgb(o.get("color", "#6b4a2b"))
+        brim = smooth_path([(-1.10 * r, -0.66 * r), (-0.70 * r, -0.78 * r), (0.70 * r, -0.78 * r), (1.12 * r, -0.64 * r),
+                            (0.70 * r, -0.56 * r), (-0.70 * r, -0.56 * r)], close=True)
+        c.drawPath(brim, fill(mix(col, rgb("#000000"), 0.15))); c.drawPath(brim, stroke(INK, 0.045 * r))
+        crown = smooth_path([(-0.56 * r, -0.72 * r), (-0.54 * r, -1.20 * r), (-0.20 * r, -1.30 * r), (0.0, -1.20 * r),
+                             (0.22 * r, -1.30 * r), (0.56 * r, -1.20 * r), (0.56 * r, -0.72 * r)], close=True)
+        c.drawPath(crown, lin_grad((0, -1.3 * r), (0, -0.72 * r), [mix(col, rgb("#ffffff"), 0.18), col]))
+        c.drawRect(skia.Rect.MakeLTRB(-0.56 * r, -0.90 * r, 0.56 * r, -0.78 * r), fill(rgb(o.get("band", "#2a1d12"))))
+        c.drawPath(crown, stroke(INK, 0.045 * r))
+        if o.get("star"):
+            c.drawPath(star_path(0.18 * r, -1.02 * r, 0.16 * r, 0.07 * r), fill(rgb("#d9dde2")))
+            c.drawPath(star_path(0.18 * r, -1.02 * r, 0.16 * r, 0.07 * r), stroke(INK, 0.025 * r))
+    elif kind == "straw":
+        col = rgb(o.get("color", "#e3c27a"))
+        brim = skia.Rect.MakeLTRB(-1.0 * r, -0.80 * r, 1.0 * r, -0.58 * r)
+        c.drawOval(brim, fill(col)); c.drawOval(brim, stroke(INK, 0.04 * r))
+        dome = skia.Path(); dome.addArc(skia.Rect.MakeLTRB(-0.55 * r, -1.20 * r, 0.55 * r, -0.40 * r), 180, 180); dome.close()
+        c.drawPath(dome, fill(mix(col, rgb("#000000"), 0.08))); c.drawPath(dome, stroke(INK, 0.04 * r))
+        c.drawRect(skia.Rect.MakeLTRB(-0.55 * r, -0.86 * r, 0.55 * r, -0.76 * r), fill(rgb(o.get("band", "#b8443c"))))
+        for i in range(6):
+            c.drawLine(-0.9 * r + i * 0.36 * r, -0.70 * r, -0.8 * r + i * 0.36 * r, -0.66 * r, stroke(with_alpha(INK, 0.4), 0.02 * r))
+    elif kind == "coonskin":
+        col = rgb("#7a5634")
+        cap = skia.Path(); cap.addArc(skia.Rect.MakeLTRB(-0.72 * r, -1.30 * r, 0.72 * r, -0.30 * r), 180, 180); cap.close()
+        c.drawPath(cap, fill(col)); c.drawPath(cap, stroke(INK, 0.04 * r))
+        for i in range(8):
+            c.drawLine(-0.6 * r + i * 0.17 * r, -1.1 * r, -0.62 * r + i * 0.17 * r, -0.86 * r, stroke(with_alpha(rgb("#3a2614"), 0.6), 0.02 * r))
+        tail = skia.Path(); tail.moveTo(-0.6 * r, -0.86 * r); tail.cubicTo(-1.0 * r, -0.7 * r, -1.0 * r, -0.2 * r, -0.78 * r, 0.0)
+        c.drawPath(tail, stroke(col, 0.18 * r)); c.drawPath(tail, stroke(with_alpha(INK, 0.6), 0.02 * r))
+        for k in range(3):
+            u = 0.3 + k * 0.25
+            c.drawCircle(-0.6 * r - 0.38 * r * u, -0.86 * r + 0.86 * r * u * u, 0.09 * r, fill(rgb("#2a1d12")))
     elif kind == "kerchief":
         col = rgb(o.get("color", "#b8443c"))
         p = smooth_path([(-0.86 * r, -0.40 * r), (-0.70 * r, -0.98 * r), (0.0, -1.10 * r), (0.70 * r, -0.98 * r), (0.86 * r, -0.40 * r), (0.0, -0.70 * r)])
@@ -251,6 +294,13 @@ def draw_held(c, kind, s, t):
         fp = path_from(wv + [(x, y + 2.2 * k) for x, y in reversed(wv)])
         c.drawPath(fp, fill(rgb("#C1272D"))); c.drawPath(fp, stroke(INK, 0.1 * k))
         c.drawPath(star_path(1.5 * k, -3.1 * k, 0.6 * k, 0.24 * k), stroke(rgb("#006233"), 0.12 * k))
+    elif kind == "whiteflag":
+        c.drawLine(0, 1.0 * k, 0, -5.2 * k, stroke(rgb("#8a643c"), 0.24 * k))
+        wv = [(x * 0.9 * k, -5.2 * k + 0.25 * k * math.sin(t * 7 + x)) for x in range(0, 5)]
+        fp = path_from(wv + [(x, y + 2.4 * k) for x, y in reversed(wv)])
+        c.drawPath(fp, fill(rgb("#fbfbf7"))); c.drawPath(fp, stroke(INK, 0.12 * k))
+    elif kind == "pitchfork_free":
+        pass
     elif kind == "flag_uk_small":
         c.drawLine(0, 0, 0, -4 * k, stroke(rgb("#6b4a2b"), 0.2 * k))
         c.drawRect(skia.Rect.MakeXYWH(0, -4 * k, 2.4 * k, 1.5 * k), fill(rgb("#012169")))
@@ -498,6 +548,28 @@ def draw_actor(c, a, st, t):
         c.clipPath(clip, doAntiAlias=True)
         c.drawCircle(0, 0, r, fill(with_alpha(rgb(st.get("tint_color", "#7ac74f")), 0.45 * st["tint"])))
         c.restore()
+    scarf = a.get("scarf")
+    if scarf:
+        col = rgb(scarf)
+        band = skia.Path()
+        band.moveTo(-0.78 * r, 0.50 * r)
+        band.quadTo(0, 0.86 * r, 0.78 * r, 0.50 * r)
+        band.lineTo(0.70 * r, 0.70 * r)
+        band.quadTo(0, 1.04 * r, -0.70 * r, 0.70 * r)
+        band.close()
+        c.save()
+        clip = skia.Path(); clip.addCircle(0, 0, r * 0.985)
+        c.clipPath(clip, doAntiAlias=True)
+        c.drawPath(band, fill(col))
+        for i in range(7):
+            dx = -0.55 * r + i * 0.18 * r
+            c.drawCircle(dx, 0.66 * r + 0.13 * r * (1 - (dx / (0.75 * r)) ** 2), 0.03 * r, fill(with_alpha(rgb("#ffffff"), 0.85)))
+        c.restore()
+        c.drawPath(band, stroke(INK, 0.035 * r))
+        knot = skia.Path()
+        kx = -0.35 * r * facing
+        knot.moveTo(kx, 0.86 * r); knot.lineTo(kx - 0.16 * r, 1.12 * r); knot.lineTo(kx + 0.10 * r, 1.06 * r); knot.close()
+        c.drawPath(knot, fill(col)); c.drawPath(knot, stroke(INK, 0.03 * r))
     # face (mirrored by facing)
     c.save()
     c.scale(facing, 1)

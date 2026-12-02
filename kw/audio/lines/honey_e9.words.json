@@ -1,0 +1,85 @@
+{
+ "id": "e9",
+ "speaker": "N",
+ "text": "Iowa's governor, Robert Lucas, had done this before. As governor of Ohio, he'd fought Michigan.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 5.536,
+ "words": [
+  {
+   "w": "Iowa's",
+   "s": 0.144,
+   "e": 0.444
+  },
+  {
+   "w": "governor,",
+   "s": 0.494,
+   "e": 0.919
+  },
+  {
+   "w": "Robert",
+   "s": 1.039,
+   "e": 1.314
+  },
+  {
+   "w": "Lucas,",
+   "s": 1.364,
+   "e": 1.789
+  },
+  {
+   "w": "had",
+   "s": 1.864,
+   "e": 1.939
+  },
+  {
+   "w": "done",
+   "s": 1.989,
+   "e": 2.139
+  },
+  {
+   "w": "this",
+   "s": 2.164,
+   "e": 2.314
+  },
+  {
+   "w": "before.",
+   "s": 2.364,
+   "e": 3.114
+  },
+  {
+   "w": "As",
+   "s": 3.339,
+   "e": 3.464
+  },
+  {
+   "w": "governor",
+   "s": 3.514,
+   "e": 3.839
+  },
+  {
+   "w": "of",
+   "s": 3.864,
+   "e": 3.914
+  },
+  {
+   "w": "Ohio,",
+   "s": 3.964,
+   "e": 4.514
+  },
+  {
+   "w": "he'd",
+   "s": 4.589,
+   "e": 4.714
+  },
+  {
+   "w": "fought",
+   "s": 4.764,
+   "e": 4.914
+  },
+  {
+   "w": "Michigan.",
+   "s": 4.939,
+   "e": 5.396
+  }
+ ]
+}

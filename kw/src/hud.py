@@ -427,7 +427,8 @@ def poll(c, pr, t, p):
     qlines = p["q"].split("\n")
     for i, ln in enumerate(qlines):
         draw_text(c, ln, 500, y0 + 150 + i * 66, "cap", 56, INK, "center")
-    opts = [(p.get("a", "YES"), "#2e9e5b", "check"), (p.get("b", "NO"), "#d7263d", "x")]
+    opts = [(p.get("a", "YES"), p.get("a_color", "#2e9e5b"), p.get("a_icon", "check")),
+            (p.get("b", "NO"), p.get("b_color", "#d7263d"), p.get("b_icon", "x"))]
     for i, (txt, colh, ic) in enumerate(opts):
         oy = y0 + 150 + len(qlines) * 66 + 20 + i * 108
         u = clamp((t - pr["t0"] - 0.35 - i * 0.15) / 0.3)

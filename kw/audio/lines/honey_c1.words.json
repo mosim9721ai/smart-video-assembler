@@ -1,0 +1,60 @@
+{
+ "id": "c1",
+ "speaker": "N",
+ "text": "It started with one word in Missouri's border law: rapids.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 3.222,
+ "words": [
+  {
+   "w": "It",
+   "s": 0.065,
+   "e": 0.14
+  },
+  {
+   "w": "started",
+   "s": 0.19,
+   "e": 0.465
+  },
+  {
+   "w": "with",
+   "s": 0.49,
+   "e": 0.615
+  },
+  {
+   "w": "one",
+   "s": 0.665,
+   "e": 0.84
+  },
+  {
+   "w": "word",
+   "s": 0.89,
+   "e": 1.09
+  },
+  {
+   "w": "in",
+   "s": 1.115,
+   "e": 1.165
+  },
+  {
+   "w": "Missouri's",
+   "s": 1.19,
+   "e": 1.59
+  },
+  {
+   "w": "border",
+   "s": 1.64,
+   "e": 1.89
+  },
+  {
+   "w": "law:",
+   "s": 1.94,
+   "e": 2.34
+  },
+  {
+   "w": "rapids.",
+   "s": 2.54,
+   "e": 3.072
+  }
+ ]
+}

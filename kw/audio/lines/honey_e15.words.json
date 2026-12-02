@@ -1,0 +1,45 @@
+{
+ "id": "e15",
+ "speaker": "N",
+ "text": "Both sides let the Supreme Court decide.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.283,
+ "words": [
+  {
+   "w": "Both",
+   "s": 0.026,
+   "e": 0.276
+  },
+  {
+   "w": "sides",
+   "s": 0.326,
+   "e": 0.676
+  },
+  {
+   "w": "let",
+   "s": 0.726,
+   "e": 0.826
+  },
+  {
+   "w": "the",
+   "s": 0.851,
+   "e": 0.901
+  },
+  {
+   "w": "Supreme",
+   "s": 0.951,
+   "e": 1.326
+  },
+  {
+   "w": "Court",
+   "s": 1.376,
+   "e": 1.601
+  },
+  {
+   "w": "decide.",
+   "s": 1.651,
+   "e": 2.133
+  }
+ ]
+}

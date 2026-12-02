@@ -162,7 +162,8 @@ def vs(c, pr, t, p):
         img = load_image(ROOT / "assets/gold" / f"{side['ball']}.png")
         bob = math.sin(t * 6 + d) * 6
         draw_image_rect(c, img, skia.Rect.MakeXYWH(cx + ox - 105, y0 + 40 + bob, 210, 210))
-        draw_text(c, side["name"], cx + ox, y0 + 320, "comic", 64, rgb("#FFFFFF"), "center", outline=INK, outline_w=7)
+        nsz = min(64, 64 * 440 / max(1, text_width(side["name"], "comic", 64)))
+        draw_text(c, side["name"], cx + ox, y0 + 320, "comic", nsz, rgb("#FFFFFF"), "center", outline=INK, outline_w=7)
         for i, line in enumerate(side["stats"]):
             ti = p.get("stat_t", 0.45) + i * p.get("stat_dt", 0.32) + (0 if d < 0 else p.get("right_delay", 0.0))
             uu = clamp((u - ti) / 0.22)
@@ -264,7 +265,8 @@ def bigcount(c, pr, t, p):
     u = t - pr["t0"]
     dur = p.get("count", 0.9)
     v = lerp(p.get("frm", 0), p["to"], ease("out", clamp(u / dur)))
-    txt = p.get("prefix", "") + f"{int(round(v)):,}" + p.get("suffix", "")
+    dec = p.get("decimals", 0)
+    txt = p.get("prefix", "") + (f"{v:,.{dec}f}" if dec else f"{int(round(v)):,}") + p.get("suffix", "")
     size = p.get("size", 220)
     x, y = p.get("x", 540), p.get("y", 640)
     tick = (v % 1)
@@ -379,6 +381,9 @@ def typetext(c, pr, t, p):
     size = p.get("size", 64)
     x, y = p.get("x", 540), p.get("y", 300)
     tw = text_width(text, "cond", size)
+    if tw > 820:
+        size *= 820 / tw
+        tw = text_width(text, "cond", size)
     x0 = hud.fit_x(x, tw + 40) - tw / 2
     c.save(); c.saveLayerAlpha(None, int(255 * a_out))
     c.drawRRect(rrect(x0 - 24, y - size * 0.95, tw + 70, size * 1.35, 14), fill(with_alpha(rgb("#0e1422"), 0.9)))

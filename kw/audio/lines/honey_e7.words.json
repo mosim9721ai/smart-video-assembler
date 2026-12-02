@@ -1,0 +1,60 @@
+{
+ "id": "e7",
+ "speaker": "N",
+ "text": "Missouri called out its militia. Iowa answered with its own.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 3.371,
+ "words": [
+  {
+   "w": "Missouri",
+   "s": 0.069,
+   "e": 0.494
+  },
+  {
+   "w": "called",
+   "s": 0.544,
+   "e": 0.794
+  },
+  {
+   "w": "out",
+   "s": 0.869,
+   "e": 0.944
+  },
+  {
+   "w": "its",
+   "s": 0.969,
+   "e": 1.044
+  },
+  {
+   "w": "militia.",
+   "s": 1.069,
+   "e": 1.669
+  },
+  {
+   "w": "Iowa",
+   "s": 1.944,
+   "e": 2.194
+  },
+  {
+   "w": "answered",
+   "s": 2.344,
+   "e": 2.594
+  },
+  {
+   "w": "with",
+   "s": 2.619,
+   "e": 2.719
+  },
+  {
+   "w": "its",
+   "s": 2.744,
+   "e": 2.844
+  },
+  {
+   "w": "own.",
+   "s": 2.969,
+   "e": 3.221
+  }
+ ]
+}

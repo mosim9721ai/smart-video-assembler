@@ -267,9 +267,48 @@ def st_calm(buf, b, tb, B, pos, sec):
         place(buf, hat(0.06), tb)
 
 
-STYLES = dict(groove=st_groove, drop=st_drop, tiptoe=st_tiptoe, military=st_military, build=st_build,
+def banjo_pluck(f, v=1.0):
+    t = tt(0.45)
+    x = sum((0.6 ** k) * np.sin(2 * np.pi * f * (k + 1) * t) * np.exp(-t * (10 + 7 * k)) for k in range(5))
+    return x * np.minimum(1, t / 0.001) * v
+
+
+PROG_HOE = [("G", "maj"), ("C", "maj"), ("G", "maj"), ("D", "maj")]
+ROLL = [0, 1, 2, 0, 1, 2, 0, 2]          # forward roll over chord tones (8ths)
+FIDDLE = ["D5", "B4", "G4", "B4", "D5", "E5", "D5", "B4", "C5", "E5", "G5", "E5", "D5", "B4", "A4", "G4"]
+
+
+def st_hoedown(buf, b, tb, B, pos, sec, heavy=False):
+    """Frontier boom-chick: bass on 1 & 3 (root/fifth), chord chick on 2 & 4, banjo roll, fiddle-ish lead."""
+    bar, bi = divmod(b, 4)
+    root, kind = PROG_HOE[bar % 4]
+    cf = chord(root, kind, 3)
+    bf = chord(root, kind, 2)
+    place(buf, bass(bf[0] if bi in (0, 1) else bf[2], B * 0.45, 0.6, cut=700), tb)
+    if bi in (1, 3):
+        place(buf, stab([f * 2 for f in cf], 0.12, 0.28), tb)
+        place(buf, snap(0.35), tb)
+    if bi in (0, 2):
+        place(buf, kick(0.7 if heavy else 0.55), tb)
+    hi = chord(root, kind, 4)
+    for k in range(2):
+        idx = ROLL[(bi * 2 + k) % 8]
+        place(buf, banjo_pluck(hi[idx], 0.26), tb + k * B / 2)
+    n = FIDDLE[(bar % 4) * 4 + bi]
+    if (bar + bi) % 2 == 0 or heavy:
+        place(buf, pluck(hz(n), 0.35, 0.22, cut=2600), tb)
+    if heavy:
+        for k in range(2):
+            place(buf, hat(0.18), tb + k * B / 2 + B / 4)
+
+
+def st_hoedown_drop(buf, b, tb, B, pos, sec):
+    st_hoedown(buf, b, tb, B, pos, sec, heavy=True)
+
+
+STYLES = dict(hoedown=st_hoedown, hoedown_drop=st_hoedown_drop, groove=st_groove, drop=st_drop, tiptoe=st_tiptoe, military=st_military, build=st_build,
               action=st_action, calm=st_calm)
-LEVEL = dict(groove=0.85, drop=0.9, tiptoe=0.8, military=0.85, build=0.8, action=0.9, calm=0.7)
+LEVEL = dict(hoedown=0.85, hoedown_drop=0.9, groove=0.85, drop=0.9, tiptoe=0.8, military=0.85, build=0.8, action=0.9, calm=0.7)
 
 
 def render(tl):

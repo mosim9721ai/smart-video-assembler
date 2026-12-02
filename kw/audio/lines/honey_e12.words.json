@@ -1,0 +1,55 @@
+{
+ "id": "e12",
+ "speaker": "N",
+ "text": "\u2026and found the Missouri army had already gone home.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.951,
+ "words": [
+  {
+   "w": "and",
+   "s": 0.56,
+   "e": 0.635
+  },
+  {
+   "w": "found",
+   "s": 0.71,
+   "e": 0.935
+  },
+  {
+   "w": "the",
+   "s": 0.96,
+   "e": 1.01
+  },
+  {
+   "w": "Missouri",
+   "s": 1.035,
+   "e": 1.385
+  },
+  {
+   "w": "army",
+   "s": 1.485,
+   "e": 1.785
+  },
+  {
+   "w": "had",
+   "s": 1.835,
+   "e": 1.91
+  },
+  {
+   "w": "already",
+   "s": 1.96,
+   "e": 2.21
+  },
+  {
+   "w": "gone",
+   "s": 2.26,
+   "e": 2.46
+  },
+  {
+   "w": "home.",
+   "s": 2.51,
+   "e": 2.831
+  }
+ ]
+}

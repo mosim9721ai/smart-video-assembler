@@ -1,0 +1,45 @@
+{
+ "id": "h2",
+ "speaker": "N",
+ "text": "The reason? Three trees\u2026 full of honey.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.527,
+ "words": [
+  {
+   "w": "The",
+   "s": 0.065,
+   "e": 0.115
+  },
+  {
+   "w": "reason?",
+   "s": 0.165,
+   "e": 0.615
+  },
+  {
+   "w": "Three",
+   "s": 0.84,
+   "e": 1.015
+  },
+  {
+   "w": "trees\u2026",
+   "s": 1.065,
+   "e": 1.54
+  },
+  {
+   "w": "full",
+   "s": 1.78,
+   "e": 1.905
+  },
+  {
+   "w": "of",
+   "s": 1.93,
+   "e": 1.98
+  },
+  {
+   "w": "honey.",
+   "s": 2.03,
+   "e": 2.387
+  }
+ ]
+}
