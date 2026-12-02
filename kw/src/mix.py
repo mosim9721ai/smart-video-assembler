@@ -62,7 +62,7 @@ def room_ir(decay=0.7, seed=3):
     return ir / (np.sqrt(np.sum(ir ** 2, axis=0)) + 1e-9)
 
 
-def main(ep, sfx_gain=0.62, music_gain=0.32, duck_db=8.0):
+def main(ep, sfx_gain=0.62, music_gain=0.32, duck_db=8.0, ceiling_db=-1.8):
     from .stage import load_timeline
     tl = load_timeline(ep)
     sfx_mod = importlib.import_module(f"src.sfx_{ep}")
@@ -124,7 +124,7 @@ def main(ep, sfx_gain=0.62, music_gain=0.32, duck_db=8.0):
     for _ in range(4):
         ld = meter.integrated_loudness(mix)
         mix = mix * 10 ** ((-14.0 - ld) / 20)
-        mix = limiter(mix, -1.3)
+        mix = limiter(mix, ceiling_db)
     ld, tp = meter.integrated_loudness(mix), true_peak_db(mix)
     print(f"master: {ld:.2f} LUFS, true peak {tp:.2f} dBTP, {len(mix) / SR:.2f}s")
     out = ROOT / "out"
