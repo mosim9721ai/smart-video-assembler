@@ -1,0 +1,50 @@
+{
+ "id": "h2",
+ "speaker": "N",
+ "text": "Its secret weapon? Giant clippers\u2026 for fishing nets.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 3.255,
+ "words": [
+  {
+   "w": "Its",
+   "s": 0.065,
+   "e": 0.19
+  },
+  {
+   "w": "secret",
+   "s": 0.24,
+   "e": 0.515
+  },
+  {
+   "w": "weapon?",
+   "s": 0.565,
+   "e": 0.99
+  },
+  {
+   "w": "Giant",
+   "s": 1.235,
+   "e": 1.56
+  },
+  {
+   "w": "clippers\u2026",
+   "s": 1.61,
+   "e": 2.16
+  },
+  {
+   "w": "for",
+   "s": 2.26,
+   "e": 2.36
+  },
+  {
+   "w": "fishing",
+   "s": 2.41,
+   "e": 2.685
+  },
+  {
+   "w": "nets.",
+   "s": 2.735,
+   "e": 3.085
+  }
+ ]
+}

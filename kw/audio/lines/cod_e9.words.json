@@ -1,0 +1,45 @@
+{
+ "id": "e9",
+ "speaker": "N",
+ "text": "So Iceland played its trump card: NATO.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.528,
+ "words": [
+  {
+   "w": "So",
+   "s": 0.112,
+   "e": 0.237
+  },
+  {
+   "w": "Iceland",
+   "s": 0.337,
+   "e": 0.637
+  },
+  {
+   "w": "played",
+   "s": 0.687,
+   "e": 0.862
+  },
+  {
+   "w": "its",
+   "s": 0.887,
+   "e": 0.962
+  },
+  {
+   "w": "trump",
+   "s": 1.012,
+   "e": 1.187
+  },
+  {
+   "w": "card:",
+   "s": 1.237,
+   "e": 1.712
+  },
+  {
+   "w": "NATO.",
+   "s": 1.887,
+   "e": 2.368
+  }
+ ]
+}

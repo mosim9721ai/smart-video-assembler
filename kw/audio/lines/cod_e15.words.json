@@ -1,0 +1,100 @@
+{
+ "id": "e15",
+ "speaker": "N",
+ "text": "But Iceland's idea went global. Since nineteen eighty-two, every coastal country can claim two hundred miles of sea.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 6.753,
+ "words": [
+  {
+   "w": "But",
+   "s": 0.04,
+   "e": 0.14
+  },
+  {
+   "w": "Iceland's",
+   "s": 0.265,
+   "e": 0.64
+  },
+  {
+   "w": "idea",
+   "s": 0.715,
+   "e": 1.19
+  },
+  {
+   "w": "went",
+   "s": 1.265,
+   "e": 1.39
+  },
+  {
+   "w": "global.",
+   "s": 1.44,
+   "e": 2.165
+  },
+  {
+   "w": "Since",
+   "s": 2.34,
+   "e": 2.515
+  },
+  {
+   "w": "nineteen",
+   "s": 2.565,
+   "e": 2.865
+  },
+  {
+   "w": "eighty-two,",
+   "s": 2.915,
+   "e": 3.565
+  },
+  {
+   "w": "every",
+   "s": 3.74,
+   "e": 3.94
+  },
+  {
+   "w": "coastal",
+   "s": 3.99,
+   "e": 4.39
+  },
+  {
+   "w": "country",
+   "s": 4.44,
+   "e": 4.815
+  },
+  {
+   "w": "can",
+   "s": 4.865,
+   "e": 4.965
+  },
+  {
+   "w": "claim",
+   "s": 5.015,
+   "e": 5.29
+  },
+  {
+   "w": "two",
+   "s": 5.365,
+   "e": 5.49
+  },
+  {
+   "w": "hundred",
+   "s": 5.54,
+   "e": 5.815
+  },
+  {
+   "w": "miles",
+   "s": 5.865,
+   "e": 6.14
+  },
+  {
+   "w": "of",
+   "s": 6.165,
+   "e": 6.24
+  },
+  {
+   "w": "sea.",
+   "s": 6.315,
+   "e": 6.613
+  }
+ ]
+}

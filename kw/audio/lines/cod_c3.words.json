@@ -1,0 +1,25 @@
+{
+ "id": "c3",
+ "speaker": "admiral",
+ "text": "Twelve miles? Never!",
+ "voice": "bm_george",
+ "speed": 1.0,
+ "duration": 1.995,
+ "words": [
+  {
+   "w": "Twelve",
+   "s": 0.065,
+   "e": 0.39
+  },
+  {
+   "w": "miles?",
+   "s": 0.465,
+   "e": 1.14
+  },
+  {
+   "w": "Never!",
+   "s": 1.335,
+   "e": 1.855
+  }
+ ]
+}

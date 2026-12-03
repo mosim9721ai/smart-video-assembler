@@ -353,6 +353,36 @@ class MapView:
             aa = t * 30
             c.drawLine(math.cos(aa) * 58, -26, -math.cos(aa) * 58, -26, stroke(INK, 3))
             c.drawRRect(rrect(10, -12, 18, 10, 4), fill(rgb("#7fb4d6")))
+        elif kind == "trawler":
+            hull = path_from([(-34, -6), (30, -6), (38, -14), (34, 6), (-30, 6)])
+            c.drawPath(hull, fill(rgb("#2d3436"))); c.drawPath(hull, stroke(INK, 2.5))
+            c.drawRect(skia.Rect.MakeLTRB(-30, -1, 34, 2), fill(rgb("#c0392b")))
+            c.drawRect(skia.Rect.MakeLTRB(-26, -18, -6, -6), fill(rgb("#f2f2f0"))); c.drawRect(skia.Rect.MakeLTRB(-26, -18, -6, -6), stroke(INK, 2))
+            c.drawLine(10, -6, 10, -30, stroke(INK, 2.5)); c.drawLine(10, -30, 30, -8, stroke(INK, 1.5))
+            for i in range(2):
+                ph = (t * 1.6 + i / 2) % 1
+                c.drawLine(-34 - ph * 30, 4 + i * 2, -50 - ph * 40, 4 + i * 2, stroke(with_alpha(rgb("#ffffff"), 0.7 * (1 - ph)), 2.5))
+        elif kind == "cg":
+            hull = path_from([(-40, -6), (36, -6), (46, -14), (40, 8), (-36, 8)])
+            c.drawPath(hull, fill(rgb("#8a96a3"))); c.drawPath(hull, stroke(INK, 2.5))
+            c.drawRect(skia.Rect.MakeLTRB(-18, -22, 18, -6), fill(rgb("#f4f6f8"))); c.drawRect(skia.Rect.MakeLTRB(-18, -22, 18, -6), stroke(INK, 2))
+            c.drawRect(skia.Rect.MakeLTRB(-6, -32, 4, -22), fill(rgb("#c9d1d9")))
+            fx = -30
+            c.drawLine(fx, -6, fx, -26, stroke(INK, 2))
+            c.drawRect(skia.Rect.MakeXYWH(fx - 16, -26, 16, 11), fill(rgb("#02529C")))
+            c.drawRect(skia.Rect.MakeXYWH(fx - 11, -26, 3, 11), fill(rgb("#DC1E35")))
+            c.drawRect(skia.Rect.MakeXYWH(fx - 16, -22, 16, 3), fill(rgb("#DC1E35")))
+            for i in range(3):
+                ph = (t * 1.8 + i / 3) % 1
+                c.drawLine(-40 - ph * 40, 5 + i * 2, -60 - ph * 60, 5 + i * 2, stroke(with_alpha(rgb("#ffffff"), 0.7 * (1 - ph)), 3))
+        elif kind == "cod":
+            wig = math.sin(t * 9) * 5
+            body = skia.Path(); body.moveTo(-30, 0); body.quadTo(-4, -17, 26, 0); body.quadTo(-4, 17, -30, 0)
+            c.drawPath(body, lin_grad((0, -14), (0, 14), [rgb("#c9b98a"), rgb("#8f7d54")])); c.drawPath(body, stroke(INK, 2.5))
+            tail = path_from([(-28, 0), (-44, -11 + wig), (-44, 11 + wig)])
+            c.drawPath(tail, fill(rgb("#a8956a"))); c.drawPath(tail, stroke(INK, 2.5))
+            c.drawLine(-20, 2, 18, 2, stroke(with_alpha(rgb("#ffffff"), 0.7), 2))
+            c.drawCircle(15, -4, 3, fill(INK))
         elif kind == "pillar":
             body = path_from([(-9, 8), (-7, -34), (7, -34), (9, 8)])
             c.drawPath(body, lin_grad((-9, 0), (9, 0), [rgb("#2f3438"), rgb("#8a939b"), rgb("#2a2e33")])); c.drawPath(body, stroke(INK, 2.5))
@@ -463,6 +493,69 @@ class MapView:
             x, y = self.proj(cam, *p.get("tag_at", p["pts"][0]))
             self._label_box(c, p["tag"], x, y + p.get("tag_dy", 0), p.get("side", "right"), a_out * clamp(a_in * 1.5),
                             p.get("tag_size", 36), rgb(p.get("color", "#ffffff")))
+
+    _zone_imgs = {}
+    _zone_meta = None
+
+    def zone_img(self, name):
+        if MapView._zone_meta is None:
+            MapView._zone_meta = json.loads((ROOT / f"build/zones/{self.ep}/zones.json").read_text())
+        if name not in MapView._zone_imgs:
+            MapView._zone_imgs[name] = skia.Image.open(str(ROOT / f"build/zones/{self.ep}/{name}.png")).withDefaultMipmaps()
+        return MapView._zone_imgs[name], MapView._zone_meta[name]
+
+    def _draw_zone(self, c, cam, name, col, alpha, clip=None):
+        img, m = self.zone_img(name)
+        p = skia.Paint(AntiAlias=True)
+        p.setColorFilter(skia.ColorFilters.Blend(col, skia.BlendMode.kSrcIn))
+        p.setAlphaf(clamp(alpha))
+        c.save(); c.concat(self.matrix(cam))
+        if clip is not None:
+            c.clipPath(clip, doAntiAlias=True)
+        c.drawImageRect(img, skia.Rect.MakeLTRB(m["lon0"], -m["y1"], m["lon1"], -m["y0"]), SAMPLING, p)
+        c.restore()
+
+    def ov_zone(self, c, pr, t, cam, p):
+        """Fishing-limit zone around Iceland, growing from the coast via an expanding radial clip."""
+        a_in, a_out = self._fade(pr, t, 0.2, 0.35)
+        if a_out <= 0:
+            return
+        u = 1.0 if pr["instant"] else ease("out", clamp((t - pr["t0"]) / p.get("grow", 1.2)))
+        clon, clat = p.get("center", (-18.6, 64.95))
+        clip = None
+        if u < 1:
+            rdeg = u * p.get("radius", 14.0)
+            clip = skia.Path(); clip.addCircle(clon, -float(merc_y(clat)), rdeg)
+        col = rgb(p.get("color", "#FFD45A"))
+        pulse = 0.9 + 0.1 * math.sin(t * 4) if p.get("pulse", True) else 1.0
+        name = p["zone"]
+        self._draw_zone(c, cam, name, col, p.get("alpha", 0.42) * a_out * pulse, clip)
+        self._draw_zone(c, cam, name + "_edge", mix(col, rgb("#ffffff"), 0.45), 0.95 * a_out, clip)
+        if clip is not None:
+            # glowing growth front
+            c.save(); c.concat(self.matrix(cam))
+            c.clipPath(clip, doAntiAlias=True)
+            c.restore()
+
+    def ov_eez(self, c, pr, t, cam, p):
+        """World 200-nm zones growing in steps (50 -> 100 -> 150 -> 200 nm) with crossfades."""
+        a_in, a_out = self._fade(pr, t, 0.2, 0.4)
+        if a_out <= 0:
+            return
+        col = rgb(p.get("color", "#FFD45A"))
+        steps = p.get("steps", [50, 100, 150, 200])
+        dur = p.get("grow", 2.0)
+        u = 1.0 if pr["instant"] else clamp((t - pr["t0"]) / dur)
+        k = u * (len(steps) - 1)
+        i = min(len(steps) - 2, int(k))
+        f = k - i
+        alpha = p.get("alpha", 0.55) * a_out * (0.9 + 0.1 * math.sin(t * 3))
+        if u >= 1:
+            self._draw_zone(c, cam, f"world_{steps[-1]}", col, alpha)
+            self._draw_zone(c, cam, "world_200_edge", mix(col, rgb("#ffffff"), 0.5), 0.9 * a_out)
+        else:
+            self._draw_zone(c, cam, f"world_{steps[i]}", col, alpha * (1 - f) * clamp(u * 6))
+            self._draw_zone(c, cam, f"world_{steps[i + 1]}", col, alpha * f)
 
     def ov_icon(self, c, pr, t, cam, p):
         a_in, a_out = self._fade(pr, t, 0.3, 0.25)

@@ -274,7 +274,7 @@ def bigcount(c, pr, t, p):
     sc = ease_out_back(a_in, 2.2) * pop
     c.save(); c.translate(x, y); c.rotate(p.get("rot", -3)); c.scale(sc, sc)
     c.saveLayerAlpha(None, int(255 * a_out))
-    draw_text(c, txt, 0, 0, "comic", size, rgb(p.get("color", "#FFE135")), "center", outline=INK, outline_w=size * 0.07,
+    draw_text(c, txt, 0, 0, p.get("font", "comic"), size, rgb(p.get("color", "#FFE135")), "center", outline=INK, outline_w=size * 0.07,
               shadow=(with_alpha(rgb("#000000"), 0.6), 0, size * 0.06, 6))
     if p.get("label"):
         lw = text_width(p["label"], "cap", size * 0.24)
@@ -413,7 +413,64 @@ def wipe_bar(c, pr, t, p):
     c.restore()
 
 
-HUD = dict(slam=slam, impact=impact, confetti=confetti, vs=vs, callout=callout, phone=phone, bigcount=bigcount,
+def card(c, pr, t, p):
+    """Playing card that slides in face-down, then flips to reveal big text (e.g. a 'trump card')."""
+    u = t - pr["t0"]
+    a_out = clamp((pr["t1"] - t) / 0.2)
+    if a_out <= 0:
+        return
+    x, y = p.get("x", 540), p.get("y", 700)
+    w, h = p.get("w", 420), p.get("h", 600)
+    slide = 1.0 if pr["instant"] else ease("out", clamp(u / 0.35))
+    flip_t = p.get("flip", 0.8)
+    f = clamp((u - flip_t) / 0.32)
+    sx = math.cos(f * math.pi)
+    front = sx < 0
+    rot = lerp(-24, -5, slide) + 3 * math.sin(t * 2)
+    c.save()
+    c.translate(x + (1 - slide) * 700, y + (1 - slide) * 120)
+    c.rotate(rot)
+    pop = 1 + 0.12 * math.sin(clamp((u - flip_t - 0.32) / 0.25) * math.pi)
+    c.scale(max(0.02, abs(sx)) * pop, pop)
+    c.saveLayerAlpha(None, int(255 * a_out))
+    sh = fill(with_alpha(rgb("#000000"), 0.45)); blur(sh, 16)
+    c.drawRRect(rrect(-w / 2 + 10, -h / 2 + 18, w, h, 34), sh)
+    gold = rgb(p.get("accent", "#FFD45A"))
+    navy = rgb(p.get("navy", "#0F1B2D"))
+    if not front:
+        c.drawRRect(rrect(-w / 2, -h / 2, w, h, 34), fill(navy))
+        c.drawRRect(rrect(-w / 2 + 22, -h / 2 + 22, w - 44, h - 44, 22), stroke(gold, 5))
+        for i in range(-8, 9):
+            c.drawLine(-w / 2 + 30, i * 40, w / 2 - 30, i * 40 + 120, stroke(with_alpha(gold, 0.18), 3))
+        c.drawCircle(0, 0, 70, stroke(gold, 6))
+        c.drawCircle(0, 0, 40, fill(with_alpha(gold, 0.3)))
+    else:
+        c.drawRRect(rrect(-w / 2, -h / 2, w, h, 34), fill(rgb("#fbf7ee")))
+        c.drawRRect(rrect(-w / 2 + 18, -h / 2 + 18, w - 36, h - 36, 22), stroke(gold, 6))
+        corner = p.get("corner", "A")
+        for sgn in (1, -1):
+            c.save(); c.rotate(0 if sgn == 1 else 180)
+            draw_text(c, corner, -w / 2 + 52, -h / 2 + 96, "cap", 64, navy, "center")
+            spade = skia.Path()
+            spade.moveTo(-w / 2 + 52, -h / 2 + 118); spade.cubicTo(-w / 2 + 20, -h / 2 + 150, -w / 2 + 34, -h / 2 + 180, -w / 2 + 52, -h / 2 + 165)
+            spade.cubicTo(-w / 2 + 70, -h / 2 + 180, -w / 2 + 84, -h / 2 + 150, -w / 2 + 52, -h / 2 + 118)
+            c.drawPath(spade, fill(navy))
+            c.restore()
+        txt = p.get("text", "ACE")
+        fs = p.get("size", 120)
+        tw = text_width(txt, "cap", fs)
+        fs *= min(1.0, (w - 80) / max(tw, 1))
+        if p.get("kicker"):
+            draw_text(c, p["kicker"], 0, -fs * 0.9, "bold", 34, with_alpha(navy, 0.7), "center", spacing=4)
+        draw_text(c, txt, 0, fs * 0.35, "cap", fs, navy, "center", spacing=2)
+        c.drawLine(-w * 0.28, fs * 0.75, w * 0.28, fs * 0.75, stroke(gold, 8))
+    c.restore()
+    c.restore()
+    if f >= 1 and p.get("sparks", True):
+        sparks(c, x, y, (u - flip_t - 0.32) / 0.5, n=18, r0=w * 0.45, r1=w * 0.95 + 120, col=p.get("accent", "#FFD45A"), seed="card")
+
+
+HUD = dict(card=card, slam=slam, impact=impact, confetti=confetti, vs=vs, callout=callout, phone=phone, bigcount=bigcount,
            emoji=emoji, rays=rays, typetext=typetext, wipe_bar=wipe_bar)
 
 

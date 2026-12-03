@@ -1,0 +1,60 @@
+{
+ "id": "e7",
+ "speaker": "N",
+ "text": "Another deal followed. Then, in nineteen seventy-five\u2026 two hundred miles.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 4.485,
+ "words": [
+  {
+   "w": "Another",
+   "s": 0.069,
+   "e": 0.369
+  },
+  {
+   "w": "deal",
+   "s": 0.419,
+   "e": 0.619
+  },
+  {
+   "w": "followed.",
+   "s": 0.669,
+   "e": 1.269
+  },
+  {
+   "w": "Then,",
+   "s": 1.419,
+   "e": 1.694
+  },
+  {
+   "w": "in",
+   "s": 1.839,
+   "e": 1.914
+  },
+  {
+   "w": "nineteen",
+   "s": 1.964,
+   "e": 2.314
+  },
+  {
+   "w": "seventy-five\u2026",
+   "s": 2.364,
+   "e": 3.164
+  },
+  {
+   "w": "two",
+   "s": 3.314,
+   "e": 3.439
+  },
+  {
+   "w": "hundred",
+   "s": 3.489,
+   "e": 3.764
+  },
+  {
+   "w": "miles.",
+   "s": 3.814,
+   "e": 4.315
+  }
+ ]
+}

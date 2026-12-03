@@ -1,0 +1,50 @@
+{
+ "id": "e1",
+ "speaker": "N",
+ "text": "In nineteen seventy-two, Iceland went further. Fifty miles.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 3.583,
+ "words": [
+  {
+   "w": "In",
+   "s": 0.069,
+   "e": 0.144
+  },
+  {
+   "w": "nineteen",
+   "s": 0.194,
+   "e": 0.544
+  },
+  {
+   "w": "seventy-two,",
+   "s": 0.594,
+   "e": 1.244
+  },
+  {
+   "w": "Iceland",
+   "s": 1.419,
+   "e": 1.744
+  },
+  {
+   "w": "went",
+   "s": 1.794,
+   "e": 1.919
+  },
+  {
+   "w": "further.",
+   "s": 1.969,
+   "e": 2.444
+  },
+  {
+   "w": "Fifty",
+   "s": 2.619,
+   "e": 2.869
+  },
+  {
+   "w": "miles.",
+   "s": 2.919,
+   "e": 3.413
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "e5",
+ "speaker": "N",
+ "text": "Ships rammed each other like bumper cars.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.134,
+ "words": [
+  {
+   "w": "Ships",
+   "s": 0.115,
+   "e": 0.365
+  },
+  {
+   "w": "rammed",
+   "s": 0.44,
+   "e": 0.715
+  },
+  {
+   "w": "each",
+   "s": 0.765,
+   "e": 0.865
+  },
+  {
+   "w": "other",
+   "s": 0.915,
+   "e": 1.04
+  },
+  {
+   "w": "like",
+   "s": 1.065,
+   "e": 1.215
+  },
+  {
+   "w": "bumper",
+   "s": 1.265,
+   "e": 1.49
+  },
+  {
+   "w": "cars.",
+   "s": 1.54,
+   "e": 1.984
+  }
+ ]
+}

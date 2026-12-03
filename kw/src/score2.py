@@ -306,9 +306,38 @@ def st_hoedown_drop(buf, b, tb, B, pos, sec):
     st_hoedown(buf, b, tb, B, pos, sec, heavy=True)
 
 
-STYLES = dict(hoedown=st_hoedown, hoedown_drop=st_hoedown_drop, groove=st_groove, drop=st_drop, tiptoe=st_tiptoe, military=st_military, build=st_build,
+def st_somber(buf, b, tb, B, pos, sec):
+    """Serious beats: soft minor pads + sparse piano-like plucks, no drums."""
+    bar, bi = divmod(b, 4)
+    root, kind = [("A", "min"), ("F", "maj"), ("C", "maj"), ("E", "min")][bar % 4]
+    if bi == 0:
+        place(buf, pad(chord(root, kind, 3), 4 * B, 0.32, cut=1100), tb)
+    if bi in (0, 2):
+        place(buf, marimba(chord(root, kind, 4)[bi // 2 % 3] * 0.5, 0.16), tb)
+
+
+def st_epic(buf, b, tb, B, pos, sec):
+    """Cinematic drive: big kick on 1 and 3, toms, low stabs, rising pad (map montages)."""
+    bar, bi = divmod(b, 4)
+    root, kind = [("D", "min"), ("A#", "maj"), ("F", "maj"), ("C", "maj")][bar % 4]
+    place(buf, kick(0.95 if bi in (0, 2) else 0.5), tb)
+    if bi in (1, 3):
+        place(buf, clap(0.55), tb)
+    for k in range(2):
+        place(buf, hat(0.16), tb + k * B / 2 + B / 4)
+    place(buf, bass(chord(root, kind, 2)[0], B * 0.45, 0.55, cut=600), tb)
+    place(buf, bass(chord(root, kind, 2)[0], B * 0.2, 0.4, cut=600), tb + B / 2)
+    if bi == 0:
+        place(buf, pad(chord(root, kind, 3) + [chord(root, kind, 4)[0]], 4 * B, 0.3, cut=1600 + 900 * (bar % 2)), tb)
+        place(buf, stab(chord(root, kind, 3), 0.3, 0.42), tb)
+    if bar % 2 == 1 and bi == 3:
+        for k, f in enumerate((196, 165, 147, 123)):
+            place(buf, tom(f, 0.45), tb + k * B / 4)
+
+
+STYLES = dict(somber=st_somber, epic=st_epic, hoedown=st_hoedown, hoedown_drop=st_hoedown_drop, groove=st_groove, drop=st_drop, tiptoe=st_tiptoe, military=st_military, build=st_build,
               action=st_action, calm=st_calm)
-LEVEL = dict(hoedown=0.85, hoedown_drop=0.9, groove=0.85, drop=0.9, tiptoe=0.8, military=0.85, build=0.8, action=0.9, calm=0.7)
+LEVEL = dict(somber=0.55, epic=0.9, hoedown=0.85, hoedown_drop=0.9, groove=0.85, drop=0.9, tiptoe=0.8, military=0.85, build=0.8, action=0.9, calm=0.7)
 
 
 def render(tl):

@@ -1,0 +1,60 @@
+{
+ "id": "e12",
+ "speaker": "N",
+ "text": "In February nineteen seventy-six, Iceland cut diplomatic ties with Britain.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 4.566,
+ "words": [
+  {
+   "w": "In",
+   "s": 0.069,
+   "e": 0.169
+  },
+  {
+   "w": "February",
+   "s": 0.244,
+   "e": 0.644
+  },
+  {
+   "w": "nineteen",
+   "s": 0.694,
+   "e": 1.094
+  },
+  {
+   "w": "seventy-six,",
+   "s": 1.144,
+   "e": 2.069
+  },
+  {
+   "w": "Iceland",
+   "s": 2.269,
+   "e": 2.669
+  },
+  {
+   "w": "cut",
+   "s": 2.719,
+   "e": 2.919
+  },
+  {
+   "w": "diplomatic",
+   "s": 2.969,
+   "e": 3.469
+  },
+  {
+   "w": "ties",
+   "s": 3.519,
+   "e": 3.869
+  },
+  {
+   "w": "with",
+   "s": 3.894,
+   "e": 4.019
+  },
+  {
+   "w": "Britain.",
+   "s": 4.069,
+   "e": 4.416
+  }
+ ]
+}

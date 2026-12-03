@@ -1,0 +1,45 @@
+{
+ "id": "e8",
+ "speaker": "N",
+ "text": "Britain sent frigates. The ramming got worse.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.485,
+ "words": [
+  {
+   "w": "Britain",
+   "s": 0.044,
+   "e": 0.344
+  },
+  {
+   "w": "sent",
+   "s": 0.394,
+   "e": 0.569
+  },
+  {
+   "w": "frigates.",
+   "s": 0.619,
+   "e": 1.144
+  },
+  {
+   "w": "The",
+   "s": 1.269,
+   "e": 1.344
+  },
+  {
+   "w": "ramming",
+   "s": 1.394,
+   "e": 1.694
+  },
+  {
+   "w": "got",
+   "s": 1.744,
+   "e": 1.894
+  },
+  {
+   "w": "worse.",
+   "s": 1.944,
+   "e": 2.325
+  }
+ ]
+}

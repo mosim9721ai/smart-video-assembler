@@ -1,0 +1,105 @@
+{
+ "id": "e6",
+ "speaker": "N",
+ "text": "In nineteen seventy-three, an Icelandic engineer died repairing damage after a collision. The only death of the Cod Wars.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 7.627,
+ "words": [
+  {
+   "w": "In",
+   "s": 0.069,
+   "e": 0.144
+  },
+  {
+   "w": "nineteen",
+   "s": 0.194,
+   "e": 0.594
+  },
+  {
+   "w": "seventy-three,",
+   "s": 0.644,
+   "e": 1.569
+  },
+  {
+   "w": "an",
+   "s": 1.694,
+   "e": 1.769
+  },
+  {
+   "w": "Icelandic",
+   "s": 1.844,
+   "e": 2.469
+  },
+  {
+   "w": "engineer",
+   "s": 2.544,
+   "e": 3.044
+  },
+  {
+   "w": "died",
+   "s": 3.119,
+   "e": 3.444
+  },
+  {
+   "w": "repairing",
+   "s": 3.494,
+   "e": 3.944
+  },
+  {
+   "w": "damage",
+   "s": 3.994,
+   "e": 4.419
+  },
+  {
+   "w": "after",
+   "s": 4.519,
+   "e": 4.694
+  },
+  {
+   "w": "a",
+   "s": 4.719,
+   "e": 4.744
+  },
+  {
+   "w": "collision.",
+   "s": 4.794,
+   "e": 5.569
+  },
+  {
+   "w": "The",
+   "s": 5.719,
+   "e": 5.819
+  },
+  {
+   "w": "only",
+   "s": 5.919,
+   "e": 6.169
+  },
+  {
+   "w": "death",
+   "s": 6.244,
+   "e": 6.494
+  },
+  {
+   "w": "of",
+   "s": 6.519,
+   "e": 6.594
+  },
+  {
+   "w": "the",
+   "s": 6.594,
+   "e": 6.644
+  },
+  {
+   "w": "Cod",
+   "s": 6.694,
+   "e": 6.969
+  },
+  {
+   "w": "Wars.",
+   "s": 7.019,
+   "e": 7.467
+  }
+ ]
+}

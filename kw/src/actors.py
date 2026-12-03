@@ -138,6 +138,16 @@ def draw_hat(c, kind, r, facing, opts=None):
             c.drawPath(cp, fill(rgb("#ffffff"))); c.drawPath(cp, stroke(INK, 0.025 * r))
         tie = path_from([(-0.07 * r, 0.80 * r), (0.07 * r, 0.80 * r), (0.11 * r, 1.08 * r), (0, 1.18 * r), (-0.11 * r, 1.08 * r)])
         c.drawPath(tie, fill(col)); c.drawPath(tie, stroke(INK, 0.03 * r))
+    elif kind == "beanie":
+        col = rgb(o.get("color", "#1f3a5f"))
+        cap = skia.Path(); cap.addArc(skia.Rect.MakeLTRB(-0.80 * r, -1.30 * r, 0.80 * r, -0.30 * r), 180, 180); cap.close()
+        c.drawPath(cap, lin_grad((0, -1.3 * r), (0, -0.8 * r), [mix(col, rgb("#ffffff"), 0.15), col]))
+        for i in range(9):
+            c.drawLine(-0.7 * r + i * 0.175 * r, -1.15 * r, -0.72 * r + i * 0.175 * r, -0.82 * r, stroke(with_alpha(INK, 0.25), 0.03 * r))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-0.84 * r, -0.86 * r, 0.84 * r, -0.62 * r), 0.1 * r, 0.1 * r), fill(mix(col, rgb("#000000"), 0.2)))
+        c.drawPath(cap, stroke(INK, 0.04 * r))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-0.84 * r, -0.86 * r, 0.84 * r, -0.62 * r), 0.1 * r, 0.1 * r), stroke(INK, 0.04 * r))
+        c.drawCircle(0, -1.36 * r, 0.12 * r, fill(rgb(o.get("pom", "#c0392b")))); c.drawCircle(0, -1.36 * r, 0.12 * r, stroke(INK, 0.03 * r))
     elif kind == "tophat":
         col = rgb(o.get("color", "#1a1a1e"))
         c.drawOval(skia.Rect.MakeLTRB(-0.86 * r, -0.84 * r, 0.86 * r, -0.60 * r), fill(col))

@@ -90,7 +90,58 @@ def draw_captions_box(c, tl, t):
         break
 
 
+PREMIUM_ACCENT = rgb("#FFD45A")
+PREMIUM_INK = rgb("#0B1220")
+
+
+def draw_captions_premium(c, tl, t):
+    """Premium: the whole 2-3 word phrase in clean white, the spoken word in one gold accent.
+    No boxes, no rotating colours; soft shadow and a thin dark outline for legibility on maps."""
+    for ch in tl["captions"]:
+        if not (ch["t0"] <= t < ch["t1"]):
+            continue
+        if any(pr["t0"] <= t <= pr["t1"] and pr["p"].get("nocap") for pr in tl["hud"]):
+            break
+        words = ch["words"]
+        size = 80
+        sp = 24
+        up = [w["w"].upper() for w in words]
+        def total(sz):
+            return sum(text_width(u, "cap", sz) + 2.0 * (len(u) - 1) for u in up) + sp * (len(up) - 1)
+        tw = total(size)
+        while tw > 860 and size > 52:
+            size -= 2
+            tw = total(size)
+        cx = fit_x(CAP_CX, tw)
+        x = cx - tw / 2
+        enter = clamp((t - ch["t0"]) / 0.14)
+        exit_a = clamp((ch["t1"] - t) / 0.08)
+        a = min(ease("out", enter), exit_a)
+        dy = (1 - ease("out", enter)) * 18
+        for w, u_txt in zip(words, up):
+            ww = text_width(u_txt, "cap", size) + 2.0 * (len(u_txt) - 1)
+            spoken = t >= w["s"] - 0.03
+            active = w["s"] - 0.03 <= t <= w["e"] + 0.05
+            col = PREMIUM_ACCENT if active else rgb("#FFFFFF")
+            alpha = a * (1.0 if spoken else 0.92)
+            k = clamp((t - (w["s"] - 0.03)) / 0.12) if spoken else 0.0
+            sc = 1.0 + 0.07 * math.sin(k * math.pi) if active else 1.0
+            wcx = x + ww / 2
+            c.save()
+            c.translate(wcx, CAP_Y + dy - size * 0.32)
+            c.scale(sc, sc)
+            c.translate(-wcx, -(CAP_Y + dy - size * 0.32))
+            draw_text(c, u_txt, x, CAP_Y + dy, "cap", size, with_alpha(col, alpha), spacing=2.0,
+                      outline=with_alpha(PREMIUM_INK, alpha * 0.85), outline_w=size * 0.075,
+                      shadow=(with_alpha(rgb("#000000"), 0.55 * alpha), 0, size * 0.07, 7))
+            c.restore()
+            x += ww + sp
+        break
+
+
 def draw_captions(c, tl, t):
+    if tl.get("caption_style") == "premium":
+        return draw_captions_premium(c, tl, t)
     if tl.get("caption_style") == "box":
         return draw_captions_box(c, tl, t)
     for ch in tl["captions"]:
@@ -150,7 +201,7 @@ def draw_speaker(c, tl, t):
             c.save()
             c.saveLayerAlpha(None, int(255 * a))
             c.drawRRect(rrect(x0, y0, wbox, 58, 29), fill(with_alpha(rgb("#0e1422"), 0.88)))
-            acc = rgb(SPEAKER_COLORS.get(s["speaker"], "#e3b341"))
+            acc = rgb("#FFD45A") if tl.get("caption_style") == "premium" else rgb(SPEAKER_COLORS.get(s["speaker"], "#e3b341"))
             c.drawRRect(rrect(x0, y0, wbox, 58, 29), stroke(rgb("#e3b341"), 3))
             c.drawCircle(x0 + 29, y0 + 29, 11, fill(acc))
             c.drawCircle(x0 + 29, y0 + 29, 11, stroke(rgb("#ffffff"), 2.5))
@@ -372,15 +423,16 @@ def title(c, pr, t, p):
     for i, ln in enumerate(lines):
         u = 1.0 if pr["instant"] else clamp((t - pr["t0"] - i * 0.1) / 0.3)
         sc = ease_out_back(u, 2.0)
-        tw = text_width(ln, "comic", size)
+        font = p.get("font", "comic")
+        tw = text_width(ln, font, size)
         s2 = min(1.0, 880 / max(tw, 1))
         cx = fit_x(p.get("x", 540), tw * s2)
         c.save(); c.translate(cx, y + i * gap); c.scale(sc * s2, sc * s2)
         c.saveLayerAlpha(None, int(255 * a_out))
         col = rgb(p.get("colors", ["#ffffff", "#ffd23f", "#ffffff"])[i % 3] if isinstance(p.get("colors"), list) else p.get("color", "#ffffff"))
         if i == p.get("gold_line", 1):
-            col = YEL
-        draw_text(c, ln, 0, 0, "comic", size, col, "center", outline=INK, outline_w=size * 0.085,
+            col = rgb(p.get("gold", "#ffd23f")) if p.get("gold") else YEL
+        draw_text(c, ln, 0, 0, font, size, col, "center", outline=INK, outline_w=size * p.get("outline", 0.085),
                   shadow=(with_alpha(rgb("#000000"), 0.6), 0, size * 0.08, 5))
         c.restore(); c.restore()
 

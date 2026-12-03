@@ -1,0 +1,40 @@
+{
+ "id": "e18",
+ "speaker": "N",
+ "text": "Who was right: Iceland\u2026 or Britain?",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 2.285,
+ "words": [
+  {
+   "w": "Who",
+   "s": 0.065,
+   "e": 0.165
+  },
+  {
+   "w": "was",
+   "s": 0.19,
+   "e": 0.315
+  },
+  {
+   "w": "right:",
+   "s": 0.365,
+   "e": 0.64
+  },
+  {
+   "w": "Iceland\u2026",
+   "s": 0.8,
+   "e": 1.375
+  },
+  {
+   "w": "or",
+   "s": 1.55,
+   "e": 1.625
+  },
+  {
+   "w": "Britain?",
+   "s": 1.675,
+   "e": 2.165
+  }
+ ]
+}

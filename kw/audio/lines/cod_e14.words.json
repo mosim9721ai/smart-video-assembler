@@ -1,0 +1,90 @@
+{
+ "id": "e14",
+ "speaker": "N",
+ "text": "For British fishing towns like Hull and Grimsby, it was a disaster. Thousands lost their jobs.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 5.685,
+ "words": [
+  {
+   "w": "For",
+   "s": 0.065,
+   "e": 0.165
+  },
+  {
+   "w": "British",
+   "s": 0.215,
+   "e": 0.465
+  },
+  {
+   "w": "fishing",
+   "s": 0.515,
+   "e": 0.79
+  },
+  {
+   "w": "towns",
+   "s": 0.84,
+   "e": 1.19
+  },
+  {
+   "w": "like",
+   "s": 1.215,
+   "e": 1.39
+  },
+  {
+   "w": "Hull",
+   "s": 1.465,
+   "e": 1.715
+  },
+  {
+   "w": "and",
+   "s": 1.765,
+   "e": 1.84
+  },
+  {
+   "w": "Grimsby,",
+   "s": 1.89,
+   "e": 2.515
+  },
+  {
+   "w": "it",
+   "s": 2.64,
+   "e": 2.69
+  },
+  {
+   "w": "was",
+   "s": 2.715,
+   "e": 2.79
+  },
+  {
+   "w": "a",
+   "s": 2.79,
+   "e": 2.89
+  },
+  {
+   "w": "disaster.",
+   "s": 2.94,
+   "e": 3.84
+  },
+  {
+   "w": "Thousands",
+   "s": 4.04,
+   "e": 4.54
+  },
+  {
+   "w": "lost",
+   "s": 4.59,
+   "e": 4.865
+  },
+  {
+   "w": "their",
+   "s": 4.89,
+   "e": 4.965
+  },
+  {
+   "w": "jobs.",
+   "s": 5.015,
+   "e": 5.525
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "c2",
+ "speaker": "N",
+ "text": "So in nineteen fifty-eight, Iceland pushed its fishing limit from four miles\u2026 to twelve.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 4.961,
+ "words": [
+  {
+   "w": "So",
+   "s": 0.09,
+   "e": 0.19
+  },
+  {
+   "w": "in",
+   "s": 0.215,
+   "e": 0.265
+  },
+  {
+   "w": "nineteen",
+   "s": 0.315,
+   "e": 0.64
+  },
+  {
+   "w": "fifty-eight,",
+   "s": 0.69,
+   "e": 1.29
+  },
+  {
+   "w": "Iceland",
+   "s": 1.465,
+   "e": 1.815
+  },
+  {
+   "w": "pushed",
+   "s": 1.865,
+   "e": 2.09
+  },
+  {
+   "w": "its",
+   "s": 2.115,
+   "e": 2.24
+  },
+  {
+   "w": "fishing",
+   "s": 2.29,
+   "e": 2.59
+  },
+  {
+   "w": "limit",
+   "s": 2.64,
+   "e": 2.84
+  },
+  {
+   "w": "from",
+   "s": 2.89,
+   "e": 3.015
+  },
+  {
+   "w": "four",
+   "s": 3.09,
+   "e": 3.24
+  },
+  {
+   "w": "miles\u2026",
+   "s": 3.29,
+   "e": 4.015
+  },
+  {
+   "w": "to",
+   "s": 4.19,
+   "e": 4.265
+  },
+  {
+   "w": "twelve.",
+   "s": 4.315,
+   "e": 4.821
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "c1",
+ "speaker": "N",
+ "text": "Iceland lived from the sea. And British trawlers fished right off its coast.",
+ "voice": "af_heart",
+ "speed": 1.12,
+ "duration": 4.161,
+ "words": [
+  {
+   "w": "Iceland",
+   "s": 0.119,
+   "e": 0.494
+  },
+  {
+   "w": "lived",
+   "s": 0.544,
+   "e": 0.744
+  },
+  {
+   "w": "from",
+   "s": 0.794,
+   "e": 0.944
+  },
+  {
+   "w": "the",
+   "s": 0.944,
+   "e": 1.019
+  },
+  {
+   "w": "sea.",
+   "s": 1.094,
+   "e": 1.619
+  },
+  {
+   "w": "And",
+   "s": 1.744,
+   "e": 1.819
+  },
+  {
+   "w": "British",
+   "s": 1.869,
+   "e": 2.119
+  },
+  {
+   "w": "trawlers",
+   "s": 2.169,
+   "e": 2.594
+  },
+  {
+   "w": "fished",
+   "s": 2.669,
+   "e": 2.994
+  },
+  {
+   "w": "right",
+   "s": 3.094,
+   "e": 3.244
+  },
+  {
+   "w": "off",
+   "s": 3.319,
+   "e": 3.394
+  },
+  {
+   "w": "its",
+   "s": 3.419,
+   "e": 3.519
+  },
+  {
+   "w": "coast.",
+   "s": 3.569,
+   "e": 4.011
+  }
+ ]
+}
