@@ -1,0 +1,55 @@
+{
+ "id": "w1",
+ "speaker": "N",
+ "text": "On the eighteenth of December, India struck. Operation Vijay.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 4.003,
+ "words": [
+  {
+   "w": "On",
+   "s": 0.151,
+   "e": 0.251
+  },
+  {
+   "w": "the",
+   "s": 0.251,
+   "e": 0.351
+  },
+  {
+   "w": "eighteenth",
+   "s": 0.476,
+   "e": 0.826
+  },
+  {
+   "w": "of",
+   "s": 0.851,
+   "e": 0.901
+  },
+  {
+   "w": "December,",
+   "s": 0.951,
+   "e": 1.451
+  },
+  {
+   "w": "India",
+   "s": 1.626,
+   "e": 1.901
+  },
+  {
+   "w": "struck.",
+   "s": 1.976,
+   "e": 2.551
+  },
+  {
+   "w": "Operation",
+   "s": 2.776,
+   "e": 3.351
+  },
+  {
+   "w": "Vijay.",
+   "s": 3.401,
+   "e": 3.883
+  }
+ ]
+}

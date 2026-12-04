@@ -1,0 +1,50 @@
+{
+ "id": "c6",
+ "speaker": "N",
+ "text": "Portuguese police opened fire. Unarmed protesters were killed.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 4.223,
+ "words": [
+  {
+   "w": "Portuguese",
+   "s": 0.055,
+   "e": 0.655
+  },
+  {
+   "w": "police",
+   "s": 0.705,
+   "e": 1.08
+  },
+  {
+   "w": "opened",
+   "s": 1.155,
+   "e": 1.43
+  },
+  {
+   "w": "fire.",
+   "s": 1.505,
+   "e": 2.105
+  },
+  {
+   "w": "Unarmed",
+   "s": 2.415,
+   "e": 2.865
+  },
+  {
+   "w": "protesters",
+   "s": 2.915,
+   "e": 3.465
+  },
+  {
+   "w": "were",
+   "s": 3.49,
+   "e": 3.565
+  },
+  {
+   "w": "killed.",
+   "s": 3.64,
+   "e": 4.163
+  }
+ ]
+}

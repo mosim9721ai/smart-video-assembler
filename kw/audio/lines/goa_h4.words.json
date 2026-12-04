@@ -1,0 +1,85 @@
+{
+ "id": "h4",
+ "speaker": "N",
+ "text": "Portugal ruled Goa for four hundred and fifty-one years. India ended it in thirty-six hours.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 6.388,
+ "words": [
+  {
+   "w": "Portugal",
+   "s": 0.055,
+   "e": 0.555
+  },
+  {
+   "w": "ruled",
+   "s": 0.63,
+   "e": 0.93
+  },
+  {
+   "w": "Goa",
+   "s": 1.005,
+   "e": 1.33
+  },
+  {
+   "w": "for",
+   "s": 1.38,
+   "e": 1.48
+  },
+  {
+   "w": "four",
+   "s": 1.58,
+   "e": 1.855
+  },
+  {
+   "w": "hundred",
+   "s": 1.905,
+   "e": 2.255
+  },
+  {
+   "w": "and",
+   "s": 2.28,
+   "e": 2.355
+  },
+  {
+   "w": "fifty-one",
+   "s": 2.43,
+   "e": 2.905
+  },
+  {
+   "w": "years.",
+   "s": 2.955,
+   "e": 3.655
+  },
+  {
+   "w": "India",
+   "s": 3.88,
+   "e": 4.205
+  },
+  {
+   "w": "ended",
+   "s": 4.33,
+   "e": 4.555
+  },
+  {
+   "w": "it",
+   "s": 4.605,
+   "e": 4.705
+  },
+  {
+   "w": "in",
+   "s": 4.755,
+   "e": 4.88
+  },
+  {
+   "w": "thirty-six",
+   "s": 4.98,
+   "e": 5.63
+  },
+  {
+   "w": "hours.",
+   "s": 5.805,
+   "e": 6.208
+  }
+ ]
+}

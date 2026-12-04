@@ -1,0 +1,65 @@
+{
+ "id": "w3",
+ "speaker": "N",
+ "text": "Jets knocked out Goa's radio station and bombed the airfield's runway.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 4.599,
+ "words": [
+  {
+   "w": "Jets",
+   "s": 0.062,
+   "e": 0.387
+  },
+  {
+   "w": "knocked",
+   "s": 0.462,
+   "e": 0.762
+  },
+  {
+   "w": "out",
+   "s": 0.837,
+   "e": 0.987
+  },
+  {
+   "w": "Goa's",
+   "s": 1.062,
+   "e": 1.462
+  },
+  {
+   "w": "radio",
+   "s": 1.537,
+   "e": 1.912
+  },
+  {
+   "w": "station",
+   "s": 1.962,
+   "e": 2.687
+  },
+  {
+   "w": "and",
+   "s": 2.787,
+   "e": 2.862
+  },
+  {
+   "w": "bombed",
+   "s": 2.937,
+   "e": 3.287
+  },
+  {
+   "w": "the",
+   "s": 3.312,
+   "e": 3.387
+  },
+  {
+   "w": "airfield's",
+   "s": 3.487,
+   "e": 3.937
+  },
+  {
+   "w": "runway.",
+   "s": 3.987,
+   "e": 4.459
+  }
+ ]
+}

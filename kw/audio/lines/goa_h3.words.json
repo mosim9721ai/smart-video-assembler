@@ -1,0 +1,35 @@
+{
+ "id": "h3",
+ "speaker": "portugal",
+ "text": "Goa? Never. Goa is Portugal!",
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "duration": 1.878,
+ "words": [
+  {
+   "w": "Goa?",
+   "s": 0.058,
+   "e": 0.333
+  },
+  {
+   "w": "Never.",
+   "s": 0.408,
+   "e": 0.633
+  },
+  {
+   "w": "Goa",
+   "s": 0.708,
+   "e": 0.933
+  },
+  {
+   "w": "is",
+   "s": 0.983,
+   "e": 1.083
+  },
+  {
+   "w": "Portugal!",
+   "s": 1.133,
+   "e": 1.728
+  }
+ ]
+}

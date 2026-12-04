@@ -290,7 +290,9 @@ def main(ep):
     sys.path.insert(0, str(ROOT))
     cfg = importlib.import_module(f"episode.{ep}_map").MAP
     cfg["episode"] = ep
-    levels = [Level(**L) for L in cfg["levels"]]
+    LK = ("name", "lon0", "lon1", "lat0", "lat1", "px", "coast", "detail")
+    levels = [Level(**{k: v for k, v in L.items() if k in LK}) for L in cfg["levels"]]
+    extra = {L["name"]: {k: v for k, v in L.items() if k not in LK} for L in cfg["levels"]}
     only = set(sys.argv[2:])
     metas = []
     out = ROOT / "build/maps" / ep
@@ -300,7 +302,11 @@ def main(ep):
     for L in levels:
         if only and L.name not in only and L.name in old:
             metas.append(old[L.name]); continue
-        metas.append(bake_level(L, cfg))
+        if cfg.get("style") == "flat":
+            from .flatbake import bake_flat
+            metas.append(bake_flat(L, dict(cfg, **extra.get(L.name, {}))))
+        else:
+            metas.append(bake_level(L, cfg))
     (out / "atlas.json").write_text(json.dumps(dict(levels=metas), indent=1))
 
 

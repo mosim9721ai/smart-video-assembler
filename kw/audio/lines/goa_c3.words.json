@@ -1,0 +1,75 @@
+{
+ "id": "c3",
+ "speaker": "N",
+ "text": "In nineteen forty-seven, Britain left India. In nineteen fifty-four, France handed over Pondicherry.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 6.701,
+ "words": [
+  {
+   "w": "In",
+   "s": 0.084,
+   "e": 0.159
+  },
+  {
+   "w": "nineteen",
+   "s": 0.209,
+   "e": 0.634
+  },
+  {
+   "w": "forty-seven,",
+   "s": 0.709,
+   "e": 1.534
+  },
+  {
+   "w": "Britain",
+   "s": 1.684,
+   "e": 2.009
+  },
+  {
+   "w": "left",
+   "s": 2.059,
+   "e": 2.284
+  },
+  {
+   "w": "India.",
+   "s": 2.409,
+   "e": 3.109
+  },
+  {
+   "w": "In",
+   "s": 3.284,
+   "e": 3.359
+  },
+  {
+   "w": "nineteen",
+   "s": 3.409,
+   "e": 3.834
+  },
+  {
+   "w": "fifty-four,",
+   "s": 3.909,
+   "e": 4.659
+  },
+  {
+   "w": "France",
+   "s": 4.784,
+   "e": 5.134
+  },
+  {
+   "w": "handed",
+   "s": 5.209,
+   "e": 5.559
+  },
+  {
+   "w": "over",
+   "s": 5.609,
+   "e": 5.759
+  },
+  {
+   "w": "Pondicherry.",
+   "s": 5.809,
+   "e": 6.571
+  }
+ ]
+}

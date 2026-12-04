@@ -1,0 +1,85 @@
+{
+ "id": "w8",
+ "speaker": "N",
+ "text": "At the UN, America, Britain and France demanded India withdraw. The Soviet Union vetoed it.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 6.702,
+ "words": [
+  {
+   "w": "At",
+   "s": 0.148,
+   "e": 0.223
+  },
+  {
+   "w": "the",
+   "s": 0.273,
+   "e": 0.348
+  },
+  {
+   "w": "UN,",
+   "s": 0.423,
+   "e": 0.973
+  },
+  {
+   "w": "America,",
+   "s": 1.073,
+   "e": 1.748
+  },
+  {
+   "w": "Britain",
+   "s": 1.923,
+   "e": 2.223
+  },
+  {
+   "w": "and",
+   "s": 2.273,
+   "e": 2.348
+  },
+  {
+   "w": "France",
+   "s": 2.423,
+   "e": 2.773
+  },
+  {
+   "w": "demanded",
+   "s": 2.823,
+   "e": 3.348
+  },
+  {
+   "w": "India",
+   "s": 3.473,
+   "e": 3.773
+  },
+  {
+   "w": "withdraw.",
+   "s": 3.823,
+   "e": 4.673
+  },
+  {
+   "w": "The",
+   "s": 4.848,
+   "e": 4.923
+  },
+  {
+   "w": "Soviet",
+   "s": 4.998,
+   "e": 5.448
+  },
+  {
+   "w": "Union",
+   "s": 5.523,
+   "e": 5.923
+  },
+  {
+   "w": "vetoed",
+   "s": 5.998,
+   "e": 6.448
+  },
+  {
+   "w": "it.",
+   "s": 6.498,
+   "e": 6.592
+  }
+ ]
+}

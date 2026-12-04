@@ -1,0 +1,15 @@
+{
+ "id": "c9",
+ "speaker": "india",
+ "text": "Enough.",
+ "voice": "am_onyx",
+ "speed": 0.92,
+ "duration": 0.994,
+ "words": [
+  {
+   "w": "Enough.",
+   "s": 0.204,
+   "e": 0.729
+  }
+ ]
+}

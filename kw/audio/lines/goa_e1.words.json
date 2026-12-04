@@ -1,0 +1,100 @@
+{
+ "id": "e1",
+ "speaker": "N",
+ "text": "Dozens died on both sides. After thirty-six hours, four hundred and fifty-one years of Portuguese rule were over.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 7.683,
+ "words": [
+  {
+   "w": "Dozens",
+   "s": 0.062,
+   "e": 0.462
+  },
+  {
+   "w": "died",
+   "s": 0.537,
+   "e": 0.862
+  },
+  {
+   "w": "on",
+   "s": 0.912,
+   "e": 0.987
+  },
+  {
+   "w": "both",
+   "s": 1.037,
+   "e": 1.262
+  },
+  {
+   "w": "sides.",
+   "s": 1.337,
+   "e": 2.112
+  },
+  {
+   "w": "After",
+   "s": 2.337,
+   "e": 2.562
+  },
+  {
+   "w": "thirty-six",
+   "s": 2.662,
+   "e": 3.262
+  },
+  {
+   "w": "hours,",
+   "s": 3.437,
+   "e": 3.962
+  },
+  {
+   "w": "four",
+   "s": 4.137,
+   "e": 4.412
+  },
+  {
+   "w": "hundred",
+   "s": 4.462,
+   "e": 4.812
+  },
+  {
+   "w": "and",
+   "s": 4.837,
+   "e": 4.912
+  },
+  {
+   "w": "fifty-one",
+   "s": 4.987,
+   "e": 5.487
+  },
+  {
+   "w": "years",
+   "s": 5.562,
+   "e": 5.862
+  },
+  {
+   "w": "of",
+   "s": 5.887,
+   "e": 5.962
+  },
+  {
+   "w": "Portuguese",
+   "s": 6.012,
+   "e": 6.587
+  },
+  {
+   "w": "rule",
+   "s": 6.662,
+   "e": 6.912
+  },
+  {
+   "w": "were",
+   "s": 6.962,
+   "e": 7.087
+  },
+  {
+   "w": "over.",
+   "s": 7.187,
+   "e": 7.573
+  }
+ ]
+}

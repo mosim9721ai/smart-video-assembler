@@ -95,48 +95,154 @@ PREMIUM_INK = rgb("#0B1220")
 
 
 def draw_captions_premium(c, tl, t):
-    """Premium: the whole 2-3 word phrase in clean white, the spoken word in one gold accent.
-    No boxes, no rotating colours; soft shadow and a thin dark outline for legibility on maps."""
+    """Premium: white uppercase phrase (1 or 2 lines), the spoken word in one gold accent.
+    No boxes, no rotating colours; soft shadow and a thin dark outline for legibility on maps.
+    Lines voiced through a speech bubble on screen are not captioned twice."""
+    skip = tl.get("bubble_lines", ())
     for ch in tl["captions"]:
         if not (ch["t0"] <= t < ch["t1"]):
             continue
+        if ch["line"] in skip:
+            break
         if any(pr["t0"] <= t <= pr["t1"] and pr["p"].get("nocap") for pr in tl["hud"]):
             break
         words = ch["words"]
-        size = 80
-        sp = 24
+        size = tl.get("caption_size", 78)
+        sp = 22
         up = [w["w"].upper() for w in words]
-        def total(sz):
-            return sum(text_width(u, "cap", sz) + 2.0 * (len(u) - 1) for u in up) + sp * (len(up) - 1)
-        tw = total(size)
-        while tw > 860 and size > 52:
+        def wid(u, sz):
+            return text_width(u, "cap", sz) + 2.0 * (len(u) - 1)
+        def total(idx, sz):
+            return sum(wid(up[i], sz) for i in idx) + sp * (len(idx) - 1)
+        allidx = list(range(len(up)))
+        maxw = 880
+        if total(allidx, size) <= maxw or len(up) < 3:
+            lines = [allidx]
+        else:
+            best, cut = 1e9, 1
+            for k in range(1, len(up)):
+                d = abs(total(allidx[:k], size) - total(allidx[k:], size))
+                if d < best:
+                    best, cut = d, k
+            lines = [allidx[:cut], allidx[cut:]]
+        while max(total(ln, size) for ln in lines) > maxw and size > 50:
             size -= 2
-            tw = total(size)
-        cx = fit_x(CAP_CX, tw)
-        x = cx - tw / 2
         enter = clamp((t - ch["t0"]) / 0.14)
         exit_a = clamp((ch["t1"] - t) / 0.08)
         a = min(ease("out", enter), exit_a)
         dy = (1 - ease("out", enter)) * 18
-        for w, u_txt in zip(words, up):
-            ww = text_width(u_txt, "cap", size) + 2.0 * (len(u_txt) - 1)
+        lh = size * 1.06
+        y_last = CAP_Y + (lh * 0.5 if len(lines) == 2 else 0)
+        for li, ln in enumerate(lines):
+            tw = total(ln, size)
+            cx = fit_x(CAP_CX, tw)
+            x = cx - tw / 2
+            yb = y_last - (len(lines) - 1 - li) * lh + dy
+            for i in ln:
+                w, u_txt = words[i], up[i]
+                ww = wid(u_txt, size)
+                spoken = t >= w["s"] - 0.03
+                active = w["s"] - 0.03 <= t <= w["e"] + 0.05
+                col = PREMIUM_ACCENT if active else rgb("#FFFFFF")
+                alpha = a * (1.0 if spoken else 0.92)
+                k = clamp((t - (w["s"] - 0.03)) / 0.12) if spoken else 0.0
+                sc = 1.0 + 0.07 * math.sin(k * math.pi) if active else 1.0
+                wcx = x + ww / 2
+                c.save()
+                c.translate(wcx, yb - size * 0.32)
+                c.scale(sc, sc)
+                c.translate(-wcx, -(yb - size * 0.32))
+                draw_text(c, u_txt, x, yb, "cap", size, with_alpha(col, alpha), spacing=2.0,
+                          outline=with_alpha(PREMIUM_INK, alpha * 0.85), outline_w=size * 0.075,
+                          shadow=(with_alpha(rgb("#000000"), 0.55 * alpha), 0, size * 0.07, 7))
+                c.restore()
+                x += ww + sp
+        break
+
+
+def speech_bubble(c, t, cue, words, ax, ay, r, name, color="#FFD45A", side="auto"):
+    """Reference-style speech bubble over a countryball: dark rounded box, uppercase line, the spoken word gold,
+    a coloured speaker tag on top, a tail to the speaker."""
+    t0, t1 = cue["start"] - 0.12, cue["end"] + 0.45
+    a_in = clamp((t - t0) / 0.22)
+    a_out = clamp((t1 - t) / 0.2)
+    a = min(a_in, a_out)
+    if a <= 0 or not words:
+        return
+    size = 50
+    sp = 15
+    maxw = 600
+    up = [w["w"].upper() for w in words]
+    lines, cur, curw = [], [], 0.0
+    for i, u in enumerate(up):
+        ww = text_width(u, "cap", size)
+        if cur and curw + sp + ww > maxw:
+            lines.append(cur); cur, curw = [], 0.0
+        curw += (sp if cur else 0) + ww
+        cur.append(i)
+    if cur:
+        lines.append(cur)
+    widths = [sum(text_width(up[i], "cap", size) for i in ln) + sp * (len(ln) - 1) for ln in lines]
+    bw = max(widths) + 60
+    lh = size * 1.15
+    bh = lh * len(lines) + 44
+    head = ay - r
+    bx = clamp(ax - bw / 2, SAFE_L, SAFE_R - bw)
+    below = side == "below"
+    by = head - 54 - bh
+    if not below and by < 200:
+        below = True
+    if below:
+        by = ay + r + 54
+    by = clamp(by, 190, 1290 - bh)
+    tx = clamp(ax, bx + 50, bx + bw - 50)
+    pivot = (tx, by + (0 if below else bh))
+    sc = 0.55 + 0.45 * ease_out_back(a_in, 2.4)
+    col = rgb(color)
+    body = rgb("#121722")
+    c.save()
+    c.translate(*pivot); c.scale(sc, sc); c.translate(-pivot[0], -pivot[1])
+    c.saveLayerAlpha(None, int(255 * a))
+    sh = fill(with_alpha(rgb("#000000"), 0.42)); blur(sh, 12)
+    c.drawRRect(rrect(bx + 4, by + 10, bw, bh, 32), sh)
+    if below:
+        tail = path_from([(tx - 24, by + 4), (tx + 24, by + 4), (lerp(tx, ax, 0.7), ay + r + 6)])
+    else:
+        tail = path_from([(tx - 24, by + bh - 4), (tx + 24, by + bh - 4), (lerp(tx, ax, 0.7), head - 6)])
+    c.drawPath(tail, fill(with_alpha(body, 0.95)))
+    c.drawPath(tail, stroke(col, 3.5))
+    c.drawRRect(rrect(bx, by, bw, bh, 32), fill(with_alpha(body, 0.95)))
+    c.drawRRect(rrect(bx, by, bw, bh, 32), stroke(col, 3.5))
+    c.drawPath(path_from([(tx - 21, (by + 6) if below else (by + bh - 6)), (tx + 21, (by + 6) if below else (by + bh - 6))], close=False),
+               stroke(with_alpha(body, 1.0), 7))
+    if name:
+        nm = name.upper()
+        nfs = 30
+        nw = text_width(nm, "bold", nfs) + 36
+        r8, g8, b8 = (col >> 16) & 255, (col >> 8) & 255, col & 255
+        dark_text = (0.299 * r8 + 0.587 * g8 + 0.114 * b8) > 150
+        c.drawRRect(rrect(bx + 26, by - 25, nw, 48, 24), fill(col))
+        c.drawRRect(rrect(bx + 26, by - 25, nw, 48, 24), stroke(INK, 3))
+        draw_text(c, nm, bx + 26 + 18, by + 10, "bold", nfs, INK if dark_text else rgb("#ffffff"))
+    for li, ln in enumerate(lines):
+        x = bx + (bw - widths[li]) / 2
+        yb = by + 24 + lh * (li + 1) - size * 0.22
+        for i in ln:
+            w = words[i]
+            u = up[i]
+            ww = text_width(u, "cap", size)
+            active = w["s"] - 0.03 <= t <= w["e"] + 0.06
             spoken = t >= w["s"] - 0.03
-            active = w["s"] - 0.03 <= t <= w["e"] + 0.05
-            col = PREMIUM_ACCENT if active else rgb("#FFFFFF")
-            alpha = a * (1.0 if spoken else 0.92)
+            cc = PREMIUM_ACCENT if active else with_alpha(rgb("#ffffff"), 1.0 if spoken else 0.62)
             k = clamp((t - (w["s"] - 0.03)) / 0.12) if spoken else 0.0
-            sc = 1.0 + 0.07 * math.sin(k * math.pi) if active else 1.0
-            wcx = x + ww / 2
+            s2 = 1.0 + 0.08 * math.sin(k * math.pi) if active else 1.0
             c.save()
-            c.translate(wcx, CAP_Y + dy - size * 0.32)
-            c.scale(sc, sc)
-            c.translate(-wcx, -(CAP_Y + dy - size * 0.32))
-            draw_text(c, u_txt, x, CAP_Y + dy, "cap", size, with_alpha(col, alpha), spacing=2.0,
-                      outline=with_alpha(PREMIUM_INK, alpha * 0.85), outline_w=size * 0.075,
-                      shadow=(with_alpha(rgb("#000000"), 0.55 * alpha), 0, size * 0.07, 7))
+            c.translate(x + ww / 2, yb - size * 0.32); c.scale(s2, s2); c.translate(-(x + ww / 2), -(yb - size * 0.32))
+            draw_text(c, u, x, yb, "cap", size, cc)
             c.restore()
             x += ww + sp
-        break
+    c.restore()
+    c.restore()
 
 
 def draw_captions(c, tl, t):
@@ -185,7 +291,10 @@ SPEAKER_COLORS = {"jonasson": "#02529C", "police": "#02529C", "sturges": "#C8102
 
 
 def draw_speaker(c, tl, t):
+    skip = tl.get("bubble_lines", ())
     for s in tl["speakers"]:
+        if s["line"] in skip:
+            continue
         if s["t0"] <= t <= s["t1"]:
             a_in, a_out = _inout(t, s["t0"], s["t1"], 0.2, 0.15)
             a = min(a_in, a_out)

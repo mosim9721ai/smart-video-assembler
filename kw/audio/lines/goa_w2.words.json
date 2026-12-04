@@ -1,0 +1,95 @@
+{
+ "id": "w2",
+ "speaker": "N",
+ "text": "Over thirty thousand troops poured in from three sides. Portugal had about three and a half thousand.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 6.053,
+ "words": [
+  {
+   "w": "Over",
+   "s": 0.173,
+   "e": 0.373
+  },
+  {
+   "w": "thirty",
+   "s": 0.473,
+   "e": 0.698
+  },
+  {
+   "w": "thousand",
+   "s": 0.773,
+   "e": 1.148
+  },
+  {
+   "w": "troops",
+   "s": 1.223,
+   "e": 1.573
+  },
+  {
+   "w": "poured",
+   "s": 1.648,
+   "e": 1.973
+  },
+  {
+   "w": "in",
+   "s": 2.048,
+   "e": 2.173
+  },
+  {
+   "w": "from",
+   "s": 2.223,
+   "e": 2.373
+  },
+  {
+   "w": "three",
+   "s": 2.448,
+   "e": 2.648
+  },
+  {
+   "w": "sides.",
+   "s": 2.723,
+   "e": 3.498
+  },
+  {
+   "w": "Portugal",
+   "s": 3.673,
+   "e": 4.198
+  },
+  {
+   "w": "had",
+   "s": 4.248,
+   "e": 4.373
+  },
+  {
+   "w": "about",
+   "s": 4.398,
+   "e": 4.698
+  },
+  {
+   "w": "three",
+   "s": 4.798,
+   "e": 4.973
+  },
+  {
+   "w": "and",
+   "s": 4.998,
+   "e": 5.073
+  },
+  {
+   "w": "a",
+   "s": 5.098,
+   "e": 5.123
+  },
+  {
+   "w": "half",
+   "s": 5.173,
+   "e": 5.373
+  },
+  {
+   "w": "thousand.",
+   "s": 5.423,
+   "e": 5.973
+  }
+ ]
+}

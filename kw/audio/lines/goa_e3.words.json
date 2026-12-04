@@ -1,0 +1,65 @@
+{
+ "id": "e3",
+ "speaker": "N",
+ "text": "Today, Goa is an Indian state. December nineteenth is Liberation Day.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 4.758,
+ "words": [
+  {
+   "w": "Today,",
+   "s": 0.059,
+   "e": 0.434
+  },
+  {
+   "w": "Goa",
+   "s": 0.534,
+   "e": 0.884
+  },
+  {
+   "w": "is",
+   "s": 0.934,
+   "e": 1.009
+  },
+  {
+   "w": "an",
+   "s": 1.034,
+   "e": 1.109
+  },
+  {
+   "w": "Indian",
+   "s": 1.209,
+   "e": 1.559
+  },
+  {
+   "w": "state.",
+   "s": 1.634,
+   "e": 2.259
+  },
+  {
+   "w": "December",
+   "s": 2.409,
+   "e": 2.809
+  },
+  {
+   "w": "nineteenth",
+   "s": 2.859,
+   "e": 3.434
+  },
+  {
+   "w": "is",
+   "s": 3.509,
+   "e": 3.609
+  },
+  {
+   "w": "Liberation",
+   "s": 3.684,
+   "e": 4.284
+  },
+  {
+   "w": "Day.",
+   "s": 4.334,
+   "e": 4.608
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "w5",
+ "speaker": "N",
+ "text": "In Lisbon, Salazar sent his orders.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 2.434,
+ "words": [
+  {
+   "w": "In",
+   "s": 0.084,
+   "e": 0.184
+  },
+  {
+   "w": "Lisbon,",
+   "s": 0.234,
+   "e": 0.734
+  },
+  {
+   "w": "Salazar",
+   "s": 0.884,
+   "e": 1.384
+  },
+  {
+   "w": "sent",
+   "s": 1.434,
+   "e": 1.609
+  },
+  {
+   "w": "his",
+   "s": 1.634,
+   "e": 1.759
+  },
+  {
+   "w": "orders.",
+   "s": 1.859,
+   "e": 2.304
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "c5",
+ "speaker": "N",
+ "text": "In nineteen fifty-five, thousands of unarmed protesters marched into Goa.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 4.953,
+ "words": [
+  {
+   "w": "In",
+   "s": 0.084,
+   "e": 0.159
+  },
+  {
+   "w": "nineteen",
+   "s": 0.209,
+   "e": 0.609
+  },
+  {
+   "w": "fifty-five,",
+   "s": 0.684,
+   "e": 1.659
+  },
+  {
+   "w": "thousands",
+   "s": 1.834,
+   "e": 2.384
+  },
+  {
+   "w": "of",
+   "s": 2.434,
+   "e": 2.534
+  },
+  {
+   "w": "unarmed",
+   "s": 2.634,
+   "e": 3.109
+  },
+  {
+   "w": "protesters",
+   "s": 3.159,
+   "e": 3.759
+  },
+  {
+   "w": "marched",
+   "s": 3.834,
+   "e": 4.134
+  },
+  {
+   "w": "into",
+   "s": 4.184,
+   "e": 4.334
+  },
+  {
+   "w": "Goa.",
+   "s": 4.409,
+   "e": 4.843
+  }
+ ]
+}

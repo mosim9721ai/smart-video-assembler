@@ -1,0 +1,60 @@
+{
+ "id": "w7",
+ "speaker": "N",
+ "text": "Portugal turned to its oldest ally, Britain. Britain stayed out.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 4.079,
+ "words": [
+  {
+   "w": "Portugal",
+   "s": 0.055,
+   "e": 0.555
+  },
+  {
+   "w": "turned",
+   "s": 0.63,
+   "e": 0.93
+  },
+  {
+   "w": "to",
+   "s": 0.98,
+   "e": 1.08
+  },
+  {
+   "w": "its",
+   "s": 1.105,
+   "e": 1.205
+  },
+  {
+   "w": "oldest",
+   "s": 1.33,
+   "e": 1.68
+  },
+  {
+   "w": "ally,",
+   "s": 1.855,
+   "e": 2.13
+  },
+  {
+   "w": "Britain.",
+   "s": 2.205,
+   "e": 2.805
+  },
+  {
+   "w": "Britain",
+   "s": 2.98,
+   "e": 3.28
+  },
+  {
+   "w": "stayed",
+   "s": 3.355,
+   "e": 3.63
+  },
+  {
+   "w": "out.",
+   "s": 3.78,
+   "e": 3.989
+  }
+ ]
+}

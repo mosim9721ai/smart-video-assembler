@@ -1,0 +1,25 @@
+{
+ "id": "h1",
+ "speaker": "uk",
+ "text": "India\u2026 you're free.",
+ "voice": "bm_george",
+ "speed": 1.0,
+ "duration": 2.042,
+ "words": [
+  {
+   "w": "India\u2026",
+   "s": 0.115,
+   "e": 0.565
+  },
+  {
+   "w": "you're",
+   "s": 1.14,
+   "e": 1.29
+  },
+  {
+   "w": "free.",
+   "s": 1.39,
+   "e": 1.922
+  }
+ ]
+}

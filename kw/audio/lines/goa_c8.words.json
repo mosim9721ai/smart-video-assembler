@@ -1,0 +1,75 @@
+{
+ "id": "c8",
+ "speaker": "N",
+ "text": "Then, in November nineteen sixty-one, Portuguese troops fired on an Indian passenger ship.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 5.987,
+ "words": [
+  {
+   "w": "Then,",
+   "s": 0.087,
+   "e": 0.412
+  },
+  {
+   "w": "in",
+   "s": 0.537,
+   "e": 0.587
+  },
+  {
+   "w": "November",
+   "s": 0.637,
+   "e": 1.087
+  },
+  {
+   "w": "nineteen",
+   "s": 1.137,
+   "e": 1.587
+  },
+  {
+   "w": "sixty-one,",
+   "s": 1.662,
+   "e": 2.537
+  },
+  {
+   "w": "Portuguese",
+   "s": 2.712,
+   "e": 3.362
+  },
+  {
+   "w": "troops",
+   "s": 3.437,
+   "e": 3.737
+  },
+  {
+   "w": "fired",
+   "s": 3.812,
+   "e": 4.187
+  },
+  {
+   "w": "on",
+   "s": 4.262,
+   "e": 4.312
+  },
+  {
+   "w": "an",
+   "s": 4.337,
+   "e": 4.412
+  },
+  {
+   "w": "Indian",
+   "s": 4.537,
+   "e": 4.912
+  },
+  {
+   "w": "passenger",
+   "s": 4.962,
+   "e": 5.537
+  },
+  {
+   "w": "ship.",
+   "s": 5.637,
+   "e": 5.917
+  }
+ ]
+}

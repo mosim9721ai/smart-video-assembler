@@ -1,0 +1,30 @@
+{
+ "id": "h2",
+ "speaker": "france",
+ "text": "Pondicherry? Take it back.",
+ "voice": "bm_daniel",
+ "speed": 1.02,
+ "duration": 1.815,
+ "words": [
+  {
+   "w": "Pondicherry?",
+   "s": 0.062,
+   "e": 0.787
+  },
+  {
+   "w": "Take",
+   "s": 0.862,
+   "e": 1.037
+  },
+  {
+   "w": "it",
+   "s": 1.062,
+   "e": 1.112
+  },
+  {
+   "w": "back.",
+   "s": 1.162,
+   "e": 1.685
+  }
+ ]
+}

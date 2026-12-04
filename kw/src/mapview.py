@@ -20,8 +20,10 @@ INK = rgb("#0f1117")
 
 
 class MapView:
-    def __init__(self, ep, scale, lon_center=-15.0):
+    def __init__(self, ep, scale, lon_center=-15.0, countries=None, sea=None):
         self.ep = ep
+        self.sea = sea or "#9cc3dc"
+        self.countries = ROOT / (countries or "data/ne/ne_10m_admin_0_countries.geojson")
         self.S = scale
         self.lon_c = lon_center
         meta = json.loads((ROOT / f"build/maps/{ep}/atlas.json").read_text())["levels"]
@@ -62,7 +64,37 @@ class MapView:
         s = W / z
         return (W / 2 + (lon - clon) * s, H / 2 - (float(merc_y(lat)) - float(merc_y(clat))) * s)
 
-    def draw_base(self, c, cam):
+    def img_alt(self, level, name):
+        key = f"{level}__{name}"
+        if key not in self._imgs:
+            im = np.asarray(Image.open(ROOT / f"build/maps/{self.ep}/{key}.png").convert("RGB"))
+            rgba = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)])
+            simg = skia.Image.fromarray(np.ascontiguousarray(rgba), colorType=skia.kRGBA_8888_ColorType,
+                                        alphaType=skia.kUnpremul_AlphaType)
+            self._imgs[key] = simg.withDefaultMipmaps()
+        return self._imgs[key]
+
+    def _draw_alts(self, c, L, m, alts, alpha):
+        for al in alts:
+            box = L.get("alts", {}).get(al["name"])
+            if not box:
+                continue
+            x0, y0, x1, y1 = box
+            ppd = L["ppd"]
+            rect = skia.Rect.MakeLTRB(L["lon0"] + x0 / ppd, -(L["y1"] - y0 / ppd), L["lon0"] + x1 / ppd, -(L["y1"] - y1 / ppd))
+            c.save()
+            c.concat(m)
+            if al["r"] is not None:
+                clon, clat = al["center"]
+                circ = skia.Path(); circ.addCircle(clon, -float(merc_y(clat)), max(1e-6, al["r"]))
+                c.clipPath(circ, skia.ClipOp.kIntersect if al["mode"] == "in" else skia.ClipOp.kDifference, True)
+            p = skia.Paint(AntiAlias=False)
+            if alpha < 0.999:
+                p.setAlphaf(alpha)
+            c.drawImageRect(self.img_alt(L["name"], al["name"]), rect, SAMPLING, p)
+            c.restore()
+
+    def draw_base(self, c, cam, alts=None):
         lon, lat, z = cam
         s = W / z
         need = s * self.S                       # device pixels per degree
@@ -70,7 +102,7 @@ class MapView:
         vx0, vx1 = lon - z / 2, lon + z / 2
         vh = z * H / W
         vy0, vy1 = cy - vh / 2, cy + vh / 2
-        c.drawColor(rgb("#9cc3dc"))
+        c.drawColor(rgb(self.sea))
         prev = None
         for L in self.levels:
             covers = L["lon0"] <= vx0 and L["lon1"] >= vx1 and L["y0"] <= vy0 and L["y1"] >= vy1
@@ -85,14 +117,23 @@ class MapView:
             if a <= 0.002:
                 continue
             m = self.matrix(cam)
+            # level + its baked recolours fade in together (a layer), so a half-faded level never leaks its
+            # un-recoloured base through the recolour of the level below
+            group = bool(alts) and a < 0.999 and any(al["name"] in L.get("alts", {}) for al in alts)
+            if group:
+                c.saveLayerAlpha(None, int(255 * a))
             c.save()
             c.concat(m)
             rect = skia.Rect.MakeLTRB(L["lon0"], -L["y1"], L["lon1"], -L["y0"])
             p = skia.Paint(AntiAlias=False)
-            if a < 0.999:
+            if a < 0.999 and not group:
                 p.setAlphaf(a)
             c.drawImageRect(self.img(L["name"]), rect, SAMPLING, p)
             c.restore()
+            if alts:
+                self._draw_alts(c, L, m, alts, 1.0 if group else a)
+            if group:
+                c.restore()
             if covers and a >= 0.999:
                 prev = L
             elif prev is None:
@@ -132,9 +173,18 @@ class MapView:
                 ring = chaikin(np.stack([lon, lat], 1), 1)
                 self._add_ring(path, ring)
                 pts_all.append(ring)
+        elif iso.startswith("ADM1:"):
+            # "ADM1:Goa" or "ADM1:<name>@<max centroid lon>" (pick parts of a multipart region); exterior rings only
+            name, _, lmax = iso[5:].partition("@")
+            for props, rings in geojson_polys(ROOT / "data/ne/ind_admin1.geojson", keep=lambda p: p.get("name") == name):
+                ring = rings[0]
+                if lmax and ring[:, 0].mean() >= float(lmax):
+                    continue
+                ring = chaikin(ring, 2)
+                self._add_ring(path, ring)
+                pts_all.append(ring)
         else:
-            for props, rings in geojson_polys(ROOT / "data/ne/ne_10m_admin_0_countries.geojson",
-                                              keep=lambda p: p.get("ADM0_A3") == iso):
+            for props, rings in geojson_polys(self.countries, keep=lambda p: p.get("ADM0_A3") == iso):
                 for ring in rings:
                     self._add_ring(path, ring)
                     pts_all.append(ring)
@@ -161,7 +211,11 @@ class MapView:
     def draw_overlay(self, c, pr, t, cam):
         fn = getattr(self, "ov_" + pr["kind"], None)
         if fn is None:
-            raise KeyError(f"unknown map overlay {pr['kind']}")
+            from . import mapfx
+            g = getattr(mapfx, "ov_" + pr["kind"], None)
+            if g is None:
+                raise KeyError(f"unknown map overlay {pr['kind']}")
+            return g(self, c, pr, t, cam, pr["p"])
         fn(c, pr, t, cam, pr["p"])
 
     def _fade(self, pr, t, tin=0.35, tout=0.3):

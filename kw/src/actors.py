@@ -101,6 +101,20 @@ def draw_hat(c, kind, r, facing, opts=None):
         c.drawPath(dome, stroke(INK, 0.045 * r))
         c.drawOval(brim, stroke(INK, 0.045 * r))
         c.drawLine(-0.72 * r, -0.66 * r, -0.62 * r, 0.10 * r, stroke(rgb("#4a3a22"), 0.05 * r))   # chin strap hint
+    elif kind == "gandhi":            # white cotton side cap (worn by many in India's freedom movement)
+        col = rgb(o.get("color", "#f7f5ee"))
+        cap = smooth_path([(-0.66 * r, -0.70 * r), (-0.58 * r, -0.98 * r), (0.0, -1.06 * r),
+                           (0.60 * r, -0.98 * r), (0.68 * r, -0.70 * r)], close=True)
+        c.drawPath(cap, lin_grad((0, -1.06 * r), (0, -0.70 * r), [rgb("#ffffff"), mix(col, rgb("#c9c3b3"), 0.35)]))
+        c.drawPath(cap, stroke(INK, 0.045 * r))
+        c.drawLine(-0.6 * r, -0.80 * r, 0.62 * r, -0.80 * r, stroke(mix(col, rgb("#8f8a7c"), 0.6), 0.03 * r))
+    elif kind == "kepi":              # French-style kepi
+        crown = rgb(o.get("crown", "#1f2c55")); band = rgb(o.get("band", "#c8102e"))
+        body = path_from([(-0.62 * r, -0.70 * r), (-0.52 * r, -1.25 * r), (0.52 * r, -1.25 * r), (0.62 * r, -0.70 * r)])
+        c.drawPath(body, fill(band)); c.drawPath(body, stroke(INK, 0.045 * r))
+        c.drawRect(skia.Rect.MakeLTRB(-0.55 * r, -1.25 * r, 0.55 * r, -0.98 * r), fill(crown))
+        visor = smooth_path([(0.10 * r, -0.72 * r), (0.62 * r, -0.72 * r), (0.98 * r, -0.62 * r), (0.40 * r, -0.60 * r)], close=True)
+        c.drawPath(visor, fill(rgb("#0e0e12")))
     elif kind == "flatcap":
         col = rgb(o.get("color", "#6d6658"))
         cap = smooth_path([(-0.72 * r, -0.70 * r), (-0.66 * r, -1.00 * r), (0.10 * r, -1.12 * r),

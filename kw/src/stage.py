@@ -15,7 +15,7 @@ from .mapview import MapView
 from .mapbake import merc_y, merc_lat
 from .anim import actor_state, resolve_looks
 from .actors import draw_actor
-from . import hud, mg
+from . import hud, mg, mapfx
 
 
 class Stage:
@@ -28,10 +28,9 @@ class Stage:
         self.props = importlib.import_module(f"src.props_{tl['id']}")
         try:
             mcfg = importlib.import_module(f"episode.{tl['id']}_map").MAP
-            lonc = mcfg.get("lon_center", -15.0)
         except Exception:
-            lonc = -15.0
-        self.mapv = MapView(tl["id"], scale, lon_center=lonc)
+            mcfg = {}
+        self.mapv = MapView(tl["id"], scale, lon_center=mcfg.get("lon_center", -15.0), countries=mcfg.get("countries"), sea=mcfg.get("sea"))
         self.shots = tl["shots"]
         self.bpm = tl.get("bpm")
 
@@ -124,10 +123,24 @@ class Stage:
             c.save()
             c.translate(shake[0], shake[1])
             cam = (cv[0], cv[1], cv[2])
-            self.mapv.draw_base(c, cam)
-            for pr in sorted(active, key=lambda p: p["p"].get("z", 0)):
-                if pr["kind"] not in mg.SCENE_FX:
+            alts = [st for st in (mapfx.alt_state(pr, t) for pr in active if pr["kind"] == "alt") if st]
+            self.mapv.draw_base(c, cam, alts)
+            ovs = sorted([pr for pr in active if pr["kind"] not in mg.SCENE_FX], key=lambda p: p["p"].get("z", 0))
+            for pr in ovs:
+                if pr["p"].get("z", 0) < 5:
                     self.mapv.draw_overlay(c, pr, t, cam)
+            if shot["actors"]:
+                ms = self._map_actor_states(shot, t, cam)
+                for name, (a2, st) in sorted(ms.items(), key=lambda kv: (kv[1][0]["layer"], kv[1][1]["y"])):
+                    draw_actor(c, a2, st, t)
+                for pr in ovs:
+                    if pr["p"].get("z", 0) >= 5:
+                        self.mapv.draw_overlay(c, pr, t, cam)
+                self._bubbles(c, t, list(ms.values()))
+            else:
+                for pr in ovs:
+                    if pr["p"].get("z", 0) >= 5:
+                        self.mapv.draw_overlay(c, pr, t, cam)
             c.restore()
             self._scene_fx(c, active, t, "front")
             return
@@ -156,6 +169,72 @@ class Stage:
         c.restore()
         scene.front(c, cam, t, P)
         self._scene_fx(c, active, t, "front")
+        if any(ent["a"].get("bubble") for ent in shot["actors"].values()):
+            # bubbles in screen space: map actor positions through the scene camera
+            items = []
+            for name, ent in shot["actors"].items():
+                if ent["a"].get("bubble"):
+                    st = dict(states[name])
+                    sx, sy = cam.to_screen(st["x"], st["y"]) if hasattr(cam, "to_screen") else (st["x"], st["y"])
+                    st["x"], st["y"] = sx, sy
+                    a2 = dict(ent["a"]); a2["size"] = ent["a"]["size"] * getattr(cam, "z", 1.0)
+                    items.append((a2, st))
+            self._bubbles(c, t, items)
+
+    # ------------------------------------------------------------ map actors + speech bubbles
+    def _map_actor_states(self, shot, t, cam):
+        """Actors in map shots are placed by (lon, lat) = (x, y); converted to screen space every frame,
+        sitting on their point. zref scales them with the camera zoom."""
+        out = {}
+        z = cam[2]
+        for name, ent in shot["actors"].items():
+            a = ent["a"]
+            sc = 1.0
+            if a.get("zref"):
+                sc = clamp((a["zref"] / z) ** a.get("zpow", 0.5), a.get("zmin", 0.55), a.get("zmax", 1.8))
+            a2 = dict(a)
+            a2["size"] = a["size"] * sc
+            lift = a2["size"] * 0.5 * a.get("lift", 1.0)
+            x, y = self.mapv.proj(cam, a["x"], a["y"])
+            a2["x"], a2["y"] = x, y - lift
+            a2["ground"] = y
+            ev2 = []
+            for e in ent["ev"]:
+                if e["action"] in ("move", "walk") and ("x" in e or "y" in e):
+                    e2 = dict(e)
+                    ex, ey = self.mapv.proj(cam, e.get("x", a["x"]), e.get("y", a["y"]))
+                    e2["x"], e2["y"] = ex, ey - lift
+                    ev2.append(e2)
+                else:
+                    ev2.append(e)
+            st = actor_state(dict(a=a2, ev=ev2), t, self.tl)
+            out[name] = (a2, st)
+        return out
+
+    def _bubble_words(self, lid):
+        if not hasattr(self, "_bw"):
+            self._bw = {}
+        if lid not in self._bw:
+            ws = []
+            for ch in self.tl["captions"]:
+                if ch["line"] == lid:
+                    ws.extend(ch["words"])
+            self._bw[lid] = ws
+        return self._bw[lid]
+
+    def _bubbles(self, c, t, items):
+        for a, st in items:
+            if not a.get("bubble") or st["alpha"] <= 0.05:
+                continue
+            for cue in self.tl["cues"]:
+                if cue["speaker"] != a.get("voice"):
+                    continue
+                if not (cue["start"] - 0.12 <= t <= cue["end"] + 0.45):
+                    continue
+                hud.speech_bubble(c, t, cue, self._bubble_words(cue["id"]), st["x"], st["y"], a["size"] / 2 * st["scale"],
+                                  a.get("bubble_name") or self.tl["speaker_names"].get(cue["speaker"], ""),
+                                  a.get("bubble_color", "#FFD45A"), a.get("bubble_side", "auto"))
+                break
 
     def shot_index(self, t):
         for i in range(len(self.shots) - 1, -1, -1):
@@ -186,6 +265,7 @@ class Stage:
     # ------------------------------------------------------------ frame
     def render(self, t):
         c = self.surface.getCanvas()
+        c.restoreToCount(1)
         c.save()
         c.scale(self.S, self.S)
         c.clear(rgb("#000000"))

@@ -81,7 +81,7 @@ def envelope(ep_id, lid):
     return e.astype(np.float32)
 
 
-def caption_chunks(ctx):
+def caption_chunks(ctx, max_words=3, max_chars=15):
     aliases = getattr(ctx.ep, "CAPTION_ALIASES", [])
     keys = getattr(ctx.ep, "KEYWORDS", set())
     out = []
@@ -113,7 +113,8 @@ def caption_chunks(ctx):
         for t in toks:
             chunk.append(t)
             txt = " ".join(x["w"] for x in chunk)
-            if len(chunk) >= 3 or len(txt) >= 15 or re.search(r"[.,!?…;:]$", t["w"]):
+            brk = r"[.!?…;:]$" if max_words > 3 else r"[.,!?…;:]$"
+            if len(chunk) >= max_words or len(txt) >= max_chars or re.search(brk, t["w"]):
                 chunks.append(chunk); chunk = []
         if chunk:
             chunks.append(chunk)
@@ -238,7 +239,8 @@ def build(ep_id):
     if missing:
         raise KeyError(f"unmapped SFX names (would be silent): {missing}")
     # ---- speakers / captions / envelopes
-    caps = caption_chunks(ctx)
+    mw, mc = getattr(tl_mod, "CAPTION_CHUNK", (3, 15))
+    caps = caption_chunks(ctx, mw, mc)
     speakers = []
     for lid, spk, text, pause in ctx.ep.LINES:
         if spk != "N":
@@ -246,12 +248,22 @@ def build(ep_id):
             cue = ctx.cues[lid]
             speakers.append(dict(line=lid, speaker=spk, name=name, role=role, t0=cue["start"] - 0.08, t1=cue["end"] + 0.12))
     env = {lid: envelope(ep_id, lid) for lid in ctx.cues}
+    # lines spoken through an on-screen speech bubble are not captioned twice
+    bubble_lines = set()
+    for sh in shots:
+        voices = {ent["a"].get("voice") for ent in sh["actors"].values() if ent["a"].get("bubble")}
+        for lid, spk, text, pause in ctx.ep.LINES:
+            cue = ctx.cues[lid]
+            if spk in voices and sh["t0"] - 0.25 <= cue["start"] < sh["t1"]:
+                bubble_lines.add(lid)
+    speaker_names = {k: v[0] for k, v in getattr(ctx.ep, "SPEAKERS", {}).items()}
     tl = dict(bpm=getattr(tl_mod, "BPM", None), beat0=getattr(tl_mod, "BEAT0", 0.0),
               caption_style=getattr(tl_mod, "CAPTION_STYLE", "classic"), handheld=getattr(tl_mod, "HANDHELD", 0.0),
               punches=sorted(punches, key=lambda p: p["t"]),
               id=ep_id, fps=FPS, total=total, nframes=int(math.ceil(total * FPS)), shots=shots, hud=hud,
               sfx=sfx, shakes=shakes, fx=fxs, music=music, captions=caps, speakers=speakers,
-              cues=list(ctx.cues.values()), env=env, words=ctx.words,
+              cues=list(ctx.cues.values()), env=env, words=ctx.words, bubble_lines=bubble_lines,
+              speaker_names=speaker_names, caption_size=getattr(tl_mod, "CAPTION_SIZE", 78),
               lines={l[0]: dict(speaker=l[1], text=l[2]) for l in ctx.ep.LINES})
     out = ROOT / f"build/{ep_id}_timeline.pkl"
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,80 @@
+{
+ "id": "e2",
+ "speaker": "N",
+ "text": "Portugal refused to accept it until nineteen seventy-four, when a revolution toppled its dictatorship.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 6.693,
+ "words": [
+  {
+   "w": "Portugal",
+   "s": 0.055,
+   "e": 0.555
+  },
+  {
+   "w": "refused",
+   "s": 0.605,
+   "e": 1.205
+  },
+  {
+   "w": "to",
+   "s": 1.255,
+   "e": 1.355
+  },
+  {
+   "w": "accept",
+   "s": 1.405,
+   "e": 1.805
+  },
+  {
+   "w": "it",
+   "s": 1.855,
+   "e": 2.03
+  },
+  {
+   "w": "until",
+   "s": 2.08,
+   "e": 2.355
+  },
+  {
+   "w": "nineteen",
+   "s": 2.43,
+   "e": 2.905
+  },
+  {
+   "w": "seventy-four,",
+   "s": 2.98,
+   "e": 4.08
+  },
+  {
+   "w": "when",
+   "s": 4.205,
+   "e": 4.305
+  },
+  {
+   "w": "a",
+   "s": 4.33,
+   "e": 4.38
+  },
+  {
+   "w": "revolution",
+   "s": 4.43,
+   "e": 5.055
+  },
+  {
+   "w": "toppled",
+   "s": 5.13,
+   "e": 5.58
+  },
+  {
+   "w": "its",
+   "s": 5.63,
+   "e": 5.78
+  },
+  {
+   "w": "dictatorship.",
+   "s": 5.83,
+   "e": 6.613
+  }
+ ]
+}

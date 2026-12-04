@@ -1,0 +1,20 @@
+{
+ "id": "w10",
+ "speaker": "governor",
+ "text": "We surrender.",
+ "voice": "bm_fable",
+ "speed": 0.92,
+ "duration": 1.463,
+ "words": [
+  {
+   "w": "We",
+   "s": 0.179,
+   "e": 0.329
+  },
+  {
+   "w": "surrender.",
+   "s": 0.404,
+   "e": 1.154
+  }
+ ]
+}

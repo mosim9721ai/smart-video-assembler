@@ -1,0 +1,65 @@
+{
+ "id": "c1",
+ "speaker": "N",
+ "text": "In fifteen-ten, a Portuguese fleet seized Goa, on India's west coast.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 5.013,
+ "words": [
+  {
+   "w": "In",
+   "s": 0.084,
+   "e": 0.184
+  },
+  {
+   "w": "fifteen-ten,",
+   "s": 0.234,
+   "e": 1.084
+  },
+  {
+   "w": "a",
+   "s": 1.209,
+   "e": 1.259
+  },
+  {
+   "w": "Portuguese",
+   "s": 1.309,
+   "e": 1.884
+  },
+  {
+   "w": "fleet",
+   "s": 1.959,
+   "e": 2.209
+  },
+  {
+   "w": "seized",
+   "s": 2.284,
+   "e": 2.634
+  },
+  {
+   "w": "Goa,",
+   "s": 2.709,
+   "e": 3.209
+  },
+  {
+   "w": "on",
+   "s": 3.404,
+   "e": 3.479
+  },
+  {
+   "w": "India's",
+   "s": 3.604,
+   "e": 4.004
+  },
+  {
+   "w": "west",
+   "s": 4.079,
+   "e": 4.354
+  },
+  {
+   "w": "coast.",
+   "s": 4.404,
+   "e": 4.863
+  }
+ ]
+}

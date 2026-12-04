@@ -181,6 +181,62 @@ def flag_texture(key):
                     pts.append(skia.Point(x * T + rr * T * math.cos(a), y * T + rr * T * math.sin(a)))
                 path = skia.Path(); path.addPoly(pts, True)
                 c.drawPath(path, P(C("#FFFFFF")))
+    elif key == "india":
+        for i, h in enumerate(["#FF9933", "#FFFFFF", "#138808"]):
+            c.drawRect(R(0, i / 3, 1, 1 / 3 + 0.002), P(C(h)))
+        cx, cy, rr = 0.5 * T, 0.5 * T, 0.135 * T
+        navy = C("#000080")
+        ring = skia.Paint(AntiAlias=True, Color=navy, StrokeWidth=0.022 * T); ring.setStyle(skia.Paint.kStroke_Style)
+        c.drawCircle(cx, cy, rr, ring)
+        sp = skia.Paint(AntiAlias=True, Color=navy, StrokeWidth=0.007 * T); sp.setStyle(skia.Paint.kStroke_Style)
+        for k in range(24):
+            a = k * math.tau / 24
+            c.drawLine(cx, cy, cx + rr * math.cos(a), cy + rr * math.sin(a), sp)
+        c.drawCircle(cx, cy, 0.03 * T, P(navy))
+    elif key == "portugal":
+        c.drawRect(R(0, 0, 1, 1), P(C("#DA291C")))
+        c.drawRect(R(0, 0, 0.4, 1), P(C("#046A38")))
+        cx, cy, rr = 0.4 * T, 0.5 * T, 0.19 * T
+        gold = C("#FFE000")
+        ring = skia.Paint(AntiAlias=True, Color=gold, StrokeWidth=0.034 * T); ring.setStyle(skia.Paint.kStroke_Style)
+        c.drawCircle(cx, cy, rr, ring)
+        thin = skia.Paint(AntiAlias=True, Color=gold, StrokeWidth=0.014 * T); thin.setStyle(skia.Paint.kStroke_Style)
+        c.drawOval(skia.Rect.MakeLTRB(cx - rr, cy - rr * 0.32, cx + rr, cy + rr * 0.32), thin)
+        c.drawLine(cx - rr, cy, cx + rr, cy, thin)
+        # simplified shield: white with red border
+        w, h = 0.17 * T, 0.2 * T
+        sh = skia.Path()
+        sh.moveTo(cx - w / 2, cy - h / 2); sh.lineTo(cx + w / 2, cy - h / 2); sh.lineTo(cx + w / 2, cy + h * 0.12)
+        sh.quadTo(cx + w / 2, cy + h / 2, cx, cy + h / 2); sh.quadTo(cx - w / 2, cy + h / 2, cx - w / 2, cy + h * 0.12); sh.close()
+        c.drawPath(sh, P(C("#DA291C")))
+        inner = skia.Path()
+        k = 0.72
+        inner.moveTo(cx - w * k / 2, cy - h * k / 2); inner.lineTo(cx + w * k / 2, cy - h * k / 2); inner.lineTo(cx + w * k / 2, cy + h * k * 0.12)
+        inner.quadTo(cx + w * k / 2, cy + h * k / 2, cx, cy + h * k / 2); inner.quadTo(cx - w * k / 2, cy + h * k / 2, cx - w * k / 2, cy + h * k * 0.12); inner.close()
+        c.drawPath(inner, P(C("#FFFFFF")))
+        for dx, dy in [(0, -0.05), (-0.035, 0.0), (0.035, 0.0), (0, 0.05), (0, 0.0)]:
+            c.drawRect(skia.Rect.MakeXYWH(cx + dx * T - 0.012 * T, cy + dy * T - 0.016 * T, 0.024 * T, 0.032 * T), P(C("#003399")))
+    elif key == "france":
+        for i, h in enumerate(["#0055A4", "#FFFFFF", "#EF4135"]):
+            c.drawRect(R(i / 3, 0, 1 / 3 + 0.002, 1), P(C(h)))
+    elif key == "ussr":
+        c.drawRect(R(0, 0, 1, 1), P(C("#CC0000")))
+        gold = C("#FFD700")
+        # star
+        pts = []
+        for i in range(10):
+            rr = 0.05 if i % 2 == 0 else 0.02
+            a = -math.pi / 2 + i * math.pi / 5
+            pts.append(skia.Point((0.30 + rr * math.cos(a)) * T, (0.20 + rr * math.sin(a)) * T))
+        st = skia.Path(); st.addPoly(pts, True); c.drawPath(st, P(gold))
+        # hammer and sickle (simplified)
+        sk = skia.Paint(AntiAlias=True, Color=gold, StrokeWidth=0.035 * T); sk.setStyle(skia.Paint.kStroke_Style)
+        sk.setStrokeCap(skia.Paint.kRound_Cap)
+        c.drawArc(skia.Rect.MakeXYWH(0.20 * T, 0.27 * T, 0.2 * T, 0.2 * T), 200, 250, False, sk)
+        hm = skia.Paint(AntiAlias=True, Color=gold, StrokeWidth=0.03 * T); hm.setStyle(skia.Paint.kStroke_Style)
+        c.drawLine(0.24 * T, 0.46 * T, 0.37 * T, 0.31 * T, hm)
+        c.save(); c.translate(0.37 * T, 0.31 * T); c.rotate(-48)
+        c.drawRect(skia.Rect.MakeXYWH(-0.06 * T, -0.025 * T, 0.12 * T, 0.05 * T), P(gold)); c.restore()
     else:
         raise ValueError(key)
     img = s.makeImageSnapshot()

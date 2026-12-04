@@ -1,0 +1,55 @@
+{
+ "id": "e4",
+ "speaker": "N",
+ "text": "Britain left. France left. Portugal\u2026 had to be pushed.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 3.681,
+ "words": [
+  {
+   "w": "Britain",
+   "s": 0.059,
+   "e": 0.359
+  },
+  {
+   "w": "left.",
+   "s": 0.409,
+   "e": 0.734
+  },
+  {
+   "w": "France",
+   "s": 1.049,
+   "e": 1.374
+  },
+  {
+   "w": "left.",
+   "s": 1.424,
+   "e": 1.674
+  },
+  {
+   "w": "Portugal\u2026",
+   "s": 1.909,
+   "e": 2.584
+  },
+  {
+   "w": "had",
+   "s": 2.734,
+   "e": 2.834
+  },
+  {
+   "w": "to",
+   "s": 2.834,
+   "e": 2.934
+  },
+  {
+   "w": "be",
+   "s": 2.959,
+   "e": 3.034
+  },
+  {
+   "w": "pushed.",
+   "s": 3.109,
+   "e": 3.571
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "id": "c2",
+ "speaker": "N",
+ "text": "It became the capital of Portugal's empire in Asia.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 3.458,
+ "words": [
+  {
+   "w": "It",
+   "s": 0.084,
+   "e": 0.159
+  },
+  {
+   "w": "became",
+   "s": 0.184,
+   "e": 0.534
+  },
+  {
+   "w": "the",
+   "s": 0.559,
+   "e": 0.609
+  },
+  {
+   "w": "capital",
+   "s": 0.684,
+   "e": 1.284
+  },
+  {
+   "w": "of",
+   "s": 1.359,
+   "e": 1.459
+  },
+  {
+   "w": "Portugal's",
+   "s": 1.534,
+   "e": 2.084
+  },
+  {
+   "w": "empire",
+   "s": 2.184,
+   "e": 2.659
+  },
+  {
+   "w": "in",
+   "s": 2.709,
+   "e": 2.809
+  },
+  {
+   "w": "Asia.",
+   "s": 2.909,
+   "e": 3.328
+  }
+ ]
+}
