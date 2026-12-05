@@ -10,3 +10,4 @@ kw/data/raster/
 kw/data/ne/*.geojson
 kw/models/*.npz
 kw/out/*.png
+kw/data/terrain/
