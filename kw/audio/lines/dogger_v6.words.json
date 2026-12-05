@@ -1,0 +1,70 @@
+{
+ "id": "v6",
+ "speaker": "N",
+ "text": "More than four thousand Russian sailors died. Japan lost three torpedo boats.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 5.281,
+ "words": [
+  {
+   "w": "More",
+   "s": 0.084,
+   "e": 0.334
+  },
+  {
+   "w": "than",
+   "s": 0.384,
+   "e": 0.509
+  },
+  {
+   "w": "four",
+   "s": 0.609,
+   "e": 0.859
+  },
+  {
+   "w": "thousand",
+   "s": 0.934,
+   "e": 1.309
+  },
+  {
+   "w": "Russian",
+   "s": 1.359,
+   "e": 1.684
+  },
+  {
+   "w": "sailors",
+   "s": 1.759,
+   "e": 2.159
+  },
+  {
+   "w": "died.",
+   "s": 2.209,
+   "e": 2.884
+  },
+  {
+   "w": "Japan",
+   "s": 3.059,
+   "e": 3.509
+  },
+  {
+   "w": "lost",
+   "s": 3.559,
+   "e": 3.809
+  },
+  {
+   "w": "three",
+   "s": 3.884,
+   "e": 4.109
+  },
+  {
+   "w": "torpedo",
+   "s": 4.159,
+   "e": 4.634
+  },
+  {
+   "w": "boats.",
+   "s": 4.684,
+   "e": 5.141
+  }
+ ]
+}

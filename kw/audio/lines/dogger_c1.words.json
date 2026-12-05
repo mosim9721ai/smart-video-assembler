@@ -1,0 +1,65 @@
+{
+ "id": "c1",
+ "speaker": "N",
+ "text": "Nineteen-oh-four. Russia's Pacific fleet is trapped by Japan at Port Arthur.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 4.855,
+ "words": [
+  {
+   "w": "Nineteen-oh-four.",
+   "s": 0.084,
+   "e": 1.359
+  },
+  {
+   "w": "Russia's",
+   "s": 1.534,
+   "e": 1.909
+  },
+  {
+   "w": "Pacific",
+   "s": 1.959,
+   "e": 2.359
+  },
+  {
+   "w": "fleet",
+   "s": 2.434,
+   "e": 2.709
+  },
+  {
+   "w": "is",
+   "s": 2.759,
+   "e": 2.859
+  },
+  {
+   "w": "trapped",
+   "s": 2.909,
+   "e": 3.184
+  },
+  {
+   "w": "by",
+   "s": 3.234,
+   "e": 3.384
+  },
+  {
+   "w": "Japan",
+   "s": 3.434,
+   "e": 3.884
+  },
+  {
+   "w": "at",
+   "s": 3.934,
+   "e": 3.984
+  },
+  {
+   "w": "Port",
+   "s": 4.034,
+   "e": 4.234
+  },
+  {
+   "w": "Arthur.",
+   "s": 4.334,
+   "e": 4.715
+  }
+ ]
+}

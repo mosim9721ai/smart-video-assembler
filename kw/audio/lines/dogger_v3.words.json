@@ -1,0 +1,75 @@
+{
+ "id": "v3",
+ "speaker": "N",
+ "text": "They sailed on anyway. Seven months later, they met Japan's navy at Tsushima.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 5.153,
+ "words": [
+  {
+   "w": "They",
+   "s": 0.037,
+   "e": 0.162
+  },
+  {
+   "w": "sailed",
+   "s": 0.237,
+   "e": 0.537
+  },
+  {
+   "w": "on",
+   "s": 0.612,
+   "e": 0.687
+  },
+  {
+   "w": "anyway.",
+   "s": 0.812,
+   "e": 1.537
+  },
+  {
+   "w": "Seven",
+   "s": 1.737,
+   "e": 2.037
+  },
+  {
+   "w": "months",
+   "s": 2.087,
+   "e": 2.337
+  },
+  {
+   "w": "later,",
+   "s": 2.387,
+   "e": 2.787
+  },
+  {
+   "w": "they",
+   "s": 2.887,
+   "e": 2.987
+  },
+  {
+   "w": "met",
+   "s": 3.037,
+   "e": 3.187
+  },
+  {
+   "w": "Japan's",
+   "s": 3.237,
+   "e": 3.712
+  },
+  {
+   "w": "navy",
+   "s": 3.787,
+   "e": 4.137
+  },
+  {
+   "w": "at",
+   "s": 4.212,
+   "e": 4.287
+  },
+  {
+   "w": "Tsushima.",
+   "s": 4.337,
+   "e": 5.013
+  }
+ ]
+}

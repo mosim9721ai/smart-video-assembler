@@ -1,0 +1,50 @@
+{
+ "id": "e2",
+ "speaker": "kamchatka",
+ "text": "We're attacked on all sides by torpedo boats!",
+ "voice": "am_puck",
+ "speed": 1.18,
+ "duration": 2.363,
+ "words": [
+  {
+   "w": "We're",
+   "s": 0.029,
+   "e": 0.104
+  },
+  {
+   "w": "attacked",
+   "s": 0.129,
+   "e": 0.454
+  },
+  {
+   "w": "on",
+   "s": 0.504,
+   "e": 0.554
+  },
+  {
+   "w": "all",
+   "s": 0.654,
+   "e": 0.779
+  },
+  {
+   "w": "sides",
+   "s": 0.829,
+   "e": 1.129
+  },
+  {
+   "w": "by",
+   "s": 1.179,
+   "e": 1.304
+  },
+  {
+   "w": "torpedo",
+   "s": 1.354,
+   "e": 1.754
+  },
+  {
+   "w": "boats!",
+   "s": 1.804,
+   "e": 2.283
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "v4",
+ "speaker": "togo",
+ "text": "The Empire's fate depends on this battle.",
+ "voice": "am_onyx",
+ "speed": 0.9,
+ "duration": 3.311,
+ "words": [
+  {
+   "w": "The",
+   "s": 0.112,
+   "e": 0.212
+  },
+  {
+   "w": "Empire's",
+   "s": 0.312,
+   "e": 0.862
+  },
+  {
+   "w": "fate",
+   "s": 0.937,
+   "e": 1.262
+  },
+  {
+   "w": "depends",
+   "s": 1.312,
+   "e": 1.762
+  },
+  {
+   "w": "on",
+   "s": 1.837,
+   "e": 1.912
+  },
+  {
+   "w": "this",
+   "s": 1.937,
+   "e": 2.112
+  },
+  {
+   "w": "battle.",
+   "s": 2.187,
+   "e": 3.137
+  }
+ ]
+}

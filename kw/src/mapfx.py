@@ -57,6 +57,17 @@ def draw_flag(c, key, w, h):
         c.drawRect(R(w / 2 - h * 0.1, 0, h * 0.2, h), fill(rgb("#C8102E"))); c.drawRect(R(0, h / 2 - h * 0.1, w, h * 0.2), fill(rgb("#C8102E")))
     elif key == "white":
         c.drawRect(R(0, 0, w, h), fill(rgb("#fbfbf6")))
+    elif key == "russia":                       # 1883-1917 national flag
+        for i, col in enumerate(["#FFFFFF", "#0039A6", "#D52B1E"]):
+            c.drawRect(R(0, i * h / 3, w, h / 3 + 0.5), fill(rgb(col)))
+    elif key == "russia_navy":                  # St Andrew's ensign: blue saltire on white
+        c.drawRect(R(0, 0, w, h), fill(rgb("#FFFFFF")))
+        c.save(); c.clipRect(R(0, 0, w, h))
+        c.drawLine(0, 0, w, h, stroke(rgb("#1d4fa8"), h * 0.2, cap="butt")); c.drawLine(w, 0, 0, h, stroke(rgb("#1d4fa8"), h * 0.2, cap="butt"))
+        c.restore()
+    elif key == "japan":                        # Hinomaru (national flag)
+        c.drawRect(R(0, 0, w, h), fill(rgb("#FFFFFF")))
+        c.drawCircle(w / 2, h / 2, h * 0.3, fill(rgb("#BC002D")))
     else:
         c.drawRect(R(0, 0, w, h), fill(rgb("#999999")))
 
@@ -693,3 +704,326 @@ def ov_hatfly(mv, c, pr, t, cam, p):
     c.translate(0, r * 0.9)
     A.draw_hat(c, p.get("hat", "homburg"), r, 1, p.get("hat_opts"))
     c.restore(); c.restore()
+
+
+# ------------------------------------------------------------------ 1904 navies (top-down, period shapes)
+def draw_ship_1904(c, x, y, ang, s, kind="predread", t=0.0, moving=True, flag=None, hull=None, lamp=0.0, fire=0.0,
+                   sink=0.0, alpha=1.0):
+    """Top-down period warships and steam trawlers.
+    kind: predread (two funnels, fore/aft turrets), cruiser (three funnels), tboat (long, low, narrow),
+          trawler (small steam trawler: one tall funnel, mast, trailing net warp lines).
+    hull: colour override. lamp: masthead light glow (night). sink 0..1: lists, settles, fades in a ring of foam."""
+    spec = {"predread": (70, 15, "#1d1f24", "#d9b65a"), "cruiser": (64, 11, "#5c6670", "#c9b27a"),
+            "tboat": (44, 6, "#2a2d33", "#3a3d42"), "trawler": (26, 8, "#3b2a22", "#2b2b2f")}
+    L, Wd, hc, fc = spec.get(kind, spec["predread"])
+    hc = hull or hc
+    if alpha <= 0.01:
+        return
+    c.save(); c.translate(x, y); c.rotate(math.degrees(ang)); c.scale(s, s)
+    if alpha < 0.999:
+        c.saveLayerAlpha(None, int(255 * alpha))
+    if sink > 0:
+        k = sink
+        c.drawCircle(0, 0, (L * 0.9) * (0.6 + 0.6 * k), stroke(with_alpha(rgb("#e8f4f6"), 0.6 * (1 - k)), 3 + 4 * (1 - k)))
+        for i in range(8):
+            an = i / 8 * math.tau + t * 0.6
+            rr = L * (0.5 + 0.5 * k)
+            c.drawCircle(math.cos(an) * rr, math.sin(an) * rr * 0.6, 3 + 3 * hash01(i, "bb"), fill(with_alpha(rgb("#ffffff"), 0.55 * (1 - k))))
+        c.scale(1 - 0.35 * k, 1 - 0.55 * k)
+    if moving and sink <= 0:
+        for i in range(6):
+            ph = (t * 1.1 + i / 6) % 1
+            d = L * 0.85 + ph * 80
+            sp = Wd * 0.7 + ph * 30
+            al = 0.6 * (1 - ph)
+            c.drawLine(-d, -sp, -d + 12, -sp + 3, stroke(with_alpha(rgb("#ffffff"), al), 2.6))
+            c.drawLine(-d, sp, -d + 12, sp - 3, stroke(with_alpha(rgb("#ffffff"), al), 2.6))
+        c.drawPath(path_from([(L * 0.95, 0), (-L * 1.7, -Wd * 1.4), (-L * 1.7, Wd * 1.4)]), fill(with_alpha(rgb("#ffffff"), 0.14)))
+        c.drawPath(path_from([(L * 1.05, 0), (L * 0.75, -Wd * 0.9), (L * 0.75, Wd * 0.9)]), fill(with_alpha(rgb("#ffffff"), 0.25)))
+    hp = skia.Path()
+    if kind == "trawler":
+        hp.moveTo(L, 0); hp.quadTo(L * 0.7, -Wd, L * 0.1, -Wd); hp.quadTo(-L, -Wd, -L, 0)
+        hp.quadTo(-L, Wd, L * 0.1, Wd); hp.quadTo(L * 0.7, Wd, L, 0)
+    else:
+        hp.moveTo(L, 0); hp.quadTo(L * 0.6, -Wd, L * 0.15, -Wd); hp.lineTo(-L * 0.85, -Wd * 0.9)
+        hp.quadTo(-L, -Wd * 0.75, -L, 0); hp.quadTo(-L, Wd * 0.75, -L * 0.85, Wd * 0.9); hp.lineTo(L * 0.15, Wd)
+        hp.quadTo(L * 0.6, Wd, L, 0)
+    hp.close()
+    sh = fill(with_alpha(rgb("#000000"), 0.3)); blur(sh, 3)
+    c.save(); c.translate(3, 5); c.drawPath(hp, sh); c.restore()
+    hcol = rgb(hc)
+    c.drawPath(hp, lin_grad((0, -Wd), (0, Wd), [mix(hcol, rgb("#ffffff"), 0.22), hcol]))
+    c.drawPath(hp, stroke(INK, 2.0))
+    if kind == "trawler":
+        c.drawRRect(rrect(-L * 0.55, -Wd * 0.55, L * 0.75, Wd * 1.1, 3), fill(rgb("#a8743f")))
+        c.drawRRect(rrect(-L * 0.55, -Wd * 0.55, L * 0.75, Wd * 1.1, 3), stroke(INK, 1.2))
+        c.drawCircle(-L * 0.05, 0, Wd * 0.42, fill(rgb("#c23b22"))); c.drawCircle(-L * 0.05, 0, Wd * 0.42, stroke(INK, 1.2))
+        c.drawCircle(-L * 0.05, 0, Wd * 0.2, fill(INK))
+        c.drawCircle(L * 0.5, 0, 2.2, fill(rgb("#d8c9a0")))
+        if moving:                                       # trawl warps astern
+            for sgn in (-1, 1):
+                c.drawLine(-L, sgn * Wd * 0.5, -L * 3.2, sgn * Wd * 1.8, stroke(with_alpha(rgb("#f0e6c8"), 0.55), 1.3))
+    else:
+        deck = mix(hcol, rgb("#c9b48a"), 0.55)
+        c.drawRRect(rrect(-L * 0.62, -Wd * 0.62, L * 1.05, Wd * 1.24, 5), fill(deck))
+        c.drawRRect(rrect(-L * 0.62, -Wd * 0.62, L * 1.05, Wd * 1.24, 5), stroke(INK, 1.3))
+        if kind == "predread":
+            for gx, d in ((L * 0.58, 1), (-L * 0.74, -1)):
+                c.drawCircle(gx, 0, Wd * 0.62, fill(mix(hcol, rgb("#000000"), 0.1))); c.drawCircle(gx, 0, Wd * 0.62, stroke(INK, 1.4))
+                for o in (-Wd * 0.22, Wd * 0.22):
+                    c.drawLine(gx, o, gx + d * Wd * 1.5, o, stroke(INK, 2.6))
+            funnels = (-L * 0.12, L * 0.18)
+        elif kind == "cruiser":
+            for gx, d in ((L * 0.62, 1), (-L * 0.76, -1)):
+                c.drawCircle(gx, 0, Wd * 0.48, fill(mix(hcol, rgb("#000000"), 0.15))); c.drawCircle(gx, 0, Wd * 0.48, stroke(INK, 1.3))
+                c.drawLine(gx, 0, gx + d * Wd * 1.3, 0, stroke(INK, 2.4))
+            funnels = (-L * 0.25, 0.0, L * 0.25)
+        else:
+            funnels = (-L * 0.1, L * 0.15)
+        for fx in funnels:
+            fw = Wd * (0.36 if kind != "tboat" else 0.5)
+            c.drawOval(skia.Rect.MakeLTRB(fx - fw * 1.3, -fw, fx + fw * 1.3, fw), fill(rgb(fc)))
+            c.drawOval(skia.Rect.MakeLTRB(fx - fw * 1.3, -fw, fx + fw * 1.3, fw), stroke(INK, 1.2))
+            c.drawOval(skia.Rect.MakeLTRB(fx - fw * 0.8, -fw * 0.6, fx + fw * 0.8, fw * 0.6), fill(INK))
+    if flag:
+        waving_flag(c, flag, -L * 0.98 - 20, -6 - Wd * 0.3, 22, 14, t, amp=2, strips=6)
+    if alpha < 0.999:
+        c.restore()
+    c.restore()
+    if moving and kind != "trawler" and sink <= 0:          # funnel smoke drifting astern
+        for i in range(7):
+            ph = (t * 0.7 + i / 7) % 1.0
+            d = (10 + ph * 70) * s
+            c.drawCircle(x - math.cos(ang) * d + 6 * s * ph, y - math.sin(ang) * d - 10 * s * ph, (5 + 12 * ph) * s,
+                         fill(with_alpha(rgb("#3a3a40"), 0.32 * (1 - ph) * alpha)))
+    if lamp > 0:
+        r = 26 * s
+        c.drawCircle(x, y, r, rad_grad((x, y), r, [with_alpha(rgb("#fff4c2"), 0.95 * lamp * alpha), with_alpha(rgb("#ffcf6a"), 0.35 * lamp * alpha), with_alpha(rgb("#ffcf6a"), 0)], [0, 0.25, 1]))
+    if fire > 0:
+        for i in range(5):
+            fl = 0.6 + 0.4 * math.sin(t * 15 + i * 2.1)
+            fx = x + (hash01(i, "sf") - 0.5) * L * s
+            fy = y + (hash01(i, "sg") - 0.5) * Wd * s
+            r = (8 + 6 * hash01(i, "sr")) * s * fl * fire
+            c.drawCircle(fx, fy, r, rad_grad((fx, fy), r, [with_alpha(rgb("#fff3b0"), 0.95), with_alpha(rgb("#ff7a1a"), 0.85), with_alpha(rgb("#c62d17"), 0)], [0, 0.5, 1]))
+
+
+def ov_fleet(mv, c, pr, t, cam, p):
+    """Ships following a route in column. p: pts, n, kinds (list), travel, delay, spacing (px), ease, size, flag,
+    lag {index: extra seconds behind}, slow {index: speed factor}, lamp, fire {index: s}, sink {index: s},
+    static (stay at u0), u0 (start fraction), u1 (end fraction), side (px lateral offset per ship), label/label_i."""
+    a_in, a_out = _fade(pr, t, 0.3, 0.3)
+    if a_out <= 0:
+        return
+    P = _path_pts(mv, cam, p["pts"], p.get("curve", 0.0))
+    seg = [math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]) for i in range(len(P) - 1)]
+    tot = sum(seg) or 1.0
+    s = p.get("size", 1.0) * _zs(cam, p)
+    n = p.get("n", 4)
+    kinds = p.get("kinds", ["predread"])
+    te = t - pr["t0"] - p.get("delay", 0.0)
+    u0, u1 = p.get("u0", 0.0), p.get("u1", 1.0)
+    travel = p.get("travel", 3.0)
+    spacing = p.get("spacing", 90) * s
+    lag, slow = p.get("lag", {}), p.get("slow", {})
+    for k in range(n):
+        tk = te - lag.get(k, 0.0)
+        uu = clamp(tk / travel) * slow.get(k, 1.0) if not p.get("static") else 0.0
+        u = lerp(u0, u1, ease(p.get("ease", "lin"), clamp(uu)))
+        u -= k * spacing / tot
+        if u < -0.0001 and not p.get("show_behind", False):
+            u = max(u, 0.0)
+        _, pe, ang = mv._partial(P, clamp(u))
+        side = p.get("side", 0.0) * (k % 2 * 2 - 1) * s if p.get("side") else 0.0
+        x, y = pe[0] - math.sin(ang) * side, pe[1] + math.cos(ang) * side
+        sk = p.get("sink", {}).get(k)
+        sink = clamp((te - sk) / 1.6) if sk is not None and te > sk else 0.0
+        fk = p.get("fire", {}).get(k)
+        fire = clamp((te - fk) / 0.3) * (1 - sink) if fk is not None and te > fk else 0.0
+        moving = (not p.get("static")) and 0 < uu < 1
+        alpha = a_in * a_out * (1 - clamp((sink - 0.75) / 0.25))
+        draw_ship_1904(c, x, y, ang, s, kinds[k % len(kinds)], t + k * 0.37, moving, p.get("flag"), p.get("hull"),
+                       p.get("lamp", 0.0), fire, sink, alpha)
+        if p.get("labels") and k in p["labels"] and alpha > 0.05:
+            mv._label_box(c, p["labels"][k], x, y - 30 * s, p.get("side_label", "right"), alpha * a_out, p.get("label_size", 32),
+                          rgb(p.get("color", "#FFD45A")))
+
+
+def ov_night(mv, c, pr, t, cam, p):
+    """Night grade over the map: multiply toward moonlit navy, a dark wash and a vignette. p: a (0..1),
+    moon (sx, sy) for a soft moonlight bloom, or False."""
+    a_in, a_out = _fade(pr, t, p.get("tin", 0.5), p.get("tout", 0.5))
+    a = p.get("a", 0.7) * a_in * a_out
+    if a <= 0.01:
+        return
+    m = skia.Paint(Color=with_alpha(rgb(p.get("tone", "#3d5288")), min(1.0, a * 1.1)))
+    m.setBlendMode(skia.BlendMode.kMultiply)
+    c.drawRect(skia.Rect.MakeWH(W, H), m)
+    c.drawColor(with_alpha(rgb("#040916"), 0.42 * a))
+    v = skia.Paint(AntiAlias=True)
+    v.setShader(skia.GradientShader.MakeRadial(skia.Point(W / 2, H * 0.45), H * 0.75,
+                [with_alpha(rgb("#000510"), 0.0), with_alpha(rgb("#000510"), 0.0), with_alpha(rgb("#000510"), 0.55 * a)],
+                [0.0, 0.55, 1.0]))
+    c.drawRect(skia.Rect.MakeWH(W, H), v)
+    moon = p.get("moon", (820, 260))
+    if moon:
+        mx, my = moon
+        g = skia.Paint(AntiAlias=True)
+        g.setShader(skia.GradientShader.MakeRadial(skia.Point(mx, my), 760, [with_alpha(rgb("#b9c9ff"), 0.26 * a),
+                    with_alpha(rgb("#b9c9ff"), 0)], None))
+        g.setBlendMode(skia.BlendMode.kScreen)
+        c.drawRect(skia.Rect.MakeWH(W, H), g)
+
+
+def ov_searchlight(mv, c, pr, t, cam, p):
+    """Searchlight beams from map points, sweeping. p: srcs [(lon,lat)], a0, a1 (deg, screen; 0 = right, 90 = down),
+    speed, length (px), width (deg), on (s after t0 to switch on), lock (target (lon,lat): beams swing onto it)."""
+    a_in, a_out = _fade(pr, t, 0.08, 0.3)
+    if a_out <= 0:
+        return
+    te = t - pr["t0"]
+    on = p.get("on", 0.0)
+    if te < on:
+        return
+    flick = clamp((te - on) / 0.12) * (0.85 + 0.15 * (hash01(int(t * 30), "fl") > 0.15))
+    L = p.get("length", 700) * _zs(cam, p)
+    wdeg = p.get("width", 9)
+    tgt = p.get("lock")
+    for i, src in enumerate(p["srcs"]):
+        x, y = _P(mv, cam, src)
+        a0, a1 = p.get("a0", 200), p.get("a1", 340)
+        ph = hash01(i, "sl") * 6.28
+        ang = lerp(a0, a1, 0.5 + 0.5 * math.sin(te * p.get("speed", 1.1) + ph))
+        if tgt is not None and te > p.get("lock_at", 99):
+            tx, ty = _P(mv, cam, tgt)
+            ta = math.degrees(math.atan2(ty - y, tx - x))
+            k = smooth(clamp((te - p["lock_at"]) / 0.5))
+            ang = lerp(ang, ta, k)
+        r0, r1 = math.radians(ang - wdeg / 2), math.radians(ang + wdeg / 2)
+        beam = path_from([(x, y), (x + math.cos(r0) * L, y + math.sin(r0) * L), (x + math.cos(r1) * L, y + math.sin(r1) * L)])
+        g = skia.Paint(AntiAlias=True)
+        g.setShader(skia.GradientShader.MakeRadial(skia.Point(x, y), L, [with_alpha(rgb("#fffbe6"), 0.75 * flick * a_out),
+                    with_alpha(rgb("#e8f0ff"), 0.30 * flick * a_out), with_alpha(rgb("#e8f0ff"), 0)], [0, 0.45, 1]))
+        g.setBlendMode(skia.BlendMode.kScreen)
+        blur(g, 4)
+        c.drawPath(beam, g)
+        c.drawCircle(x, y, 14, rad_grad((x, y), 14, [with_alpha(rgb("#ffffff"), flick * a_out), with_alpha(rgb("#ffffff"), 0)]))
+        ex, ey = x + math.cos(math.radians(ang)) * L * 0.92, y + math.sin(math.radians(ang)) * L * 0.92
+        g2 = skia.Paint(AntiAlias=True)
+        g2.setShader(skia.GradientShader.MakeRadial(skia.Point(ex, ey), L * 0.16, [with_alpha(rgb("#fffbe6"), 0.35 * flick * a_out), with_alpha(rgb("#fffbe6"), 0)], None))
+        g2.setBlendMode(skia.BlendMode.kScreen)
+        c.drawCircle(ex, ey, L * 0.16, g2)
+
+
+def ov_gunfire(mv, c, pr, t, cam, p):
+    """Ships firing on targets: muzzle flash at a source, a glowing shell streak, a splash or hit at the target.
+    p: srcs, dsts (lon,lat lists), rate (per s), dur_each, spread (px), hit (fraction of shots that flash on hit)."""
+    a_in, a_out = _fade(pr, t, 0.05, 0.3)
+    if a_out <= 0:
+        return
+    te = t - pr["t0"]
+    rate = p.get("rate", 6)
+    dur = p.get("dur_each", 0.45)
+    spread = p.get("spread", 40) * _zs(cam, p)
+    S_ = [_P(mv, cam, q) for q in p["srcs"]]
+    D_ = [_P(mv, cam, q) for q in p["dsts"]]
+    k0, k1 = int(max(0.0, te - dur - 0.6) * rate), int(te * rate) + 1
+    for k in range(k0, k1):
+        tb = k / rate + hash01(k, "gj") / rate
+        age = te - tb
+        if age < 0 or age > dur + 0.6:
+            continue
+        sx, sy = S_[int(hash01(k, "gs") * len(S_)) % len(S_)]
+        dx, dy = D_[int(hash01(k, "gd") * len(D_)) % len(D_)]
+        dx += (hash01(k, "gx") - 0.5) * spread; dy += (hash01(k, "gy") - 0.5) * spread * 0.7
+        if age < 0.14:
+            fr = 34 * (1 - age / 0.14) * _zs(cam, p) + 8
+            g = skia.Paint(AntiAlias=True)
+            g.setShader(skia.GradientShader.MakeRadial(skia.Point(sx, sy), fr, [with_alpha(rgb("#fffbe0"), a_out), with_alpha(rgb("#ffb43a"), 0.8 * a_out), with_alpha(rgb("#ff6a1a"), 0)], [0, 0.4, 1]))
+            g.setBlendMode(skia.BlendMode.kScreen)
+            c.drawCircle(sx, sy, fr, g)
+        if age <= dur:
+            u = age / dur
+            hx, hy = lerp(sx, dx, u), lerp(sy, dy, u) - math.sin(u * math.pi) * 30
+            tu = max(0.0, u - 0.15)
+            tx, ty = lerp(sx, dx, tu), lerp(sy, dy, tu) - math.sin(tu * math.pi) * 30
+            c.drawLine(tx, ty, hx, hy, stroke(with_alpha(rgb("#ffcf5a"), 0.9 * a_out), 3.0))
+            c.drawLine(tx, ty, hx, hy, stroke(with_alpha(rgb("#ffffff"), 0.8 * a_out), 1.1))
+        else:
+            v = (age - dur) / 0.6
+            if hash01(k, "hit") < p.get("hit", 0.3):
+                fr = (14 + 26 * v) * _zs(cam, p)
+                c.drawCircle(dx, dy, fr, rad_grad((dx, dy), fr, [with_alpha(rgb("#fff3b0"), (1 - v) * a_out), with_alpha(rgb("#ff7a1a"), 0.7 * (1 - v) * a_out), with_alpha(rgb("#ff7a1a"), 0)], [0, 0.4, 1]))
+            else:
+                c.drawCircle(dx, dy, (6 + 22 * v) * _zs(cam, p), stroke(with_alpha(rgb("#eaf6ff"), 0.8 * (1 - v) * a_out), 3 * (1 - v) + 1))
+                c.drawCircle(dx, dy, 5 * (1 - v) * _zs(cam, p) + 1, fill(with_alpha(rgb("#ffffff"), 0.9 * (1 - v) * a_out)))
+
+
+def ov_radio(mv, c, pr, t, cam, p):
+    """Radio waves: arcs expanding from a point. p: lon, lat, color, n, speed, r (max px), urgent (red flashes)."""
+    a_in, a_out = _fade(pr, t, 0.15, 0.3)
+    if a_out <= 0:
+        return
+    x, y = mv.proj(cam, p["lon"], p["lat"])
+    col = rgb(p.get("color", "#ff5a5a" if p.get("urgent") else "#9fe3ff"))
+    R = p.get("r", 260) * _zs(cam, p)
+    for i in range(p.get("n", 4)):
+        ph = ((t - pr["t0"]) * p.get("speed", 1.4) + i / p.get("n", 4)) % 1.0
+        rr = 20 + ph * R
+        for a0 in (-60, 120):
+            arc = skia.Path(); arc.addArc(skia.Rect.MakeLTRB(x - rr, y - rr, x + rr, y + rr), a0, 120)
+            c.drawPath(arc, stroke(with_alpha(col, 0.85 * (1 - ph) * a_in * a_out), 6 * (1 - ph) + 2))
+    if p.get("urgent") and int(t * 6) % 2 == 0:
+        c.drawCircle(x, y, 16, fill(with_alpha(col, a_out)))
+
+
+def ov_phantoms(mv, c, pr, t, cam, p):
+    """Imagined torpedo boats: dashed red ghost outlines that flicker in around points. p: pts [(lon,lat)], size, stagger."""
+    a_in, a_out = _fade(pr, t, 0.1, 0.3)
+    if a_out <= 0:
+        return
+    s = p.get("size", 1.0) * _zs(cam, p)
+    for i, ll in enumerate(p["pts"]):
+        te = t - pr["t0"] - i * p.get("stagger", 0.12)
+        if te < 0:
+            continue
+        k = clamp(te / 0.2)
+        fl = 0.6 + 0.4 * (hash01(int(t * 14), i, "ph") > 0.25)
+        x, y = _P(mv, cam, ll)
+        ang = math.radians(p.get("angle", 0) + 40 * (hash01(i, "pa") - 0.5))
+        c.save(); c.translate(x, y); c.rotate(math.degrees(ang)); c.scale(s * ease_out_back(k, 2.0), s * ease_out_back(k, 2.0))
+        hp = path_from([(40, 0), (20, -7), (-36, -6), (-40, 0), (-36, 6), (20, 7)])
+        c.drawPath(hp, fill(with_alpha(rgb("#d7263d"), 0.25 * fl * a_out)))
+        pe = stroke(with_alpha(rgb("#ff4d5e"), 0.95 * fl * a_out), 3)
+        pe.setPathEffect(skia.DashPathEffect.Make([9, 6], -t * 40))
+        c.drawPath(hp, pe)
+        c.restore()
+        draw_text(c, "?", x + 34 * s, y - 26 * s, "comic", 44 * s, with_alpha(rgb("#ffffff"), fl * a_out * k), "center",
+                  outline=with_alpha(INK, a_out * k), outline_w=5 * s)
+
+
+def ov_icons28(mv, c, pr, t, cam, p):
+    """Many small battleship icons popping in around an area (a fleet raising steam). p: n, center (lon,lat), rx, ry
+    (deg), size, stagger, seed, flag."""
+    a_in, a_out = _fade(pr, t, 0.1, 0.3)
+    if a_out <= 0:
+        return
+    n = p.get("n", 28)
+    s = p.get("size", 0.6) * _zs(cam, p)
+    lon0, lat0 = p["center"]
+    pts = p.get("pts")
+    for i in range(n):
+        te = t - pr["t0"] - i * p.get("stagger", 0.035)
+        if te < 0:
+            continue
+        k = ease_out_back(clamp(te / 0.25), 2.2)
+        if pts:
+            lo, la = pts[i % len(pts)]
+            lo += (hash01(i, "jx") - 0.5) * p.get("jit", 0.6); la += (hash01(i, "jy") - 0.5) * p.get("jit", 0.6) * 0.6
+        else:
+            an = hash01(i, p.get("seed", 1), "a") * math.tau
+            rr = 0.45 + 0.55 * hash01(i, "r")
+            lo, la = lon0 + math.cos(an) * p.get("rx", 4) * rr, lat0 + math.sin(an) * p.get("ry", 3) * rr
+        x, y = mv.proj(cam, lo, la)
+        draw_ship_1904(c, x, y, math.radians(p.get("angle", 0) + 20 * (hash01(i, "an") - 0.5)), s * k, "predread",
+                       t + i, True, p.get("flag"), p.get("hull", "#4d555e"), 0.0, 0.0, 0.0, a_out)

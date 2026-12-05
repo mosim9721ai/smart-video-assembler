@@ -1,0 +1,45 @@
+{
+ "id": "e4",
+ "speaker": "N",
+ "text": "They were British fishing trawlers from Hull.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 2.261,
+ "words": [
+  {
+   "w": "They",
+   "s": 0.08,
+   "e": 0.18
+  },
+  {
+   "w": "were",
+   "s": 0.205,
+   "e": 0.28
+  },
+  {
+   "w": "British",
+   "s": 0.33,
+   "e": 0.605
+  },
+  {
+   "w": "fishing",
+   "s": 0.68,
+   "e": 1.005
+  },
+  {
+   "w": "trawlers",
+   "s": 1.055,
+   "e": 1.455
+  },
+  {
+   "w": "from",
+   "s": 1.505,
+   "e": 1.655
+  },
+  {
+   "w": "Hull.",
+   "s": 1.73,
+   "e": 2.261
+  }
+ ]
+}

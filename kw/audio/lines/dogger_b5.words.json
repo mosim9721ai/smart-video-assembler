@@ -1,0 +1,65 @@
+{
+ "id": "b5",
+ "speaker": "N",
+ "text": "An inquiry found no torpedo boats at all. Russia paid compensation.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 4.631,
+ "words": [
+  {
+   "w": "An",
+   "s": 0.08,
+   "e": 0.18
+  },
+  {
+   "w": "inquiry",
+   "s": 0.255,
+   "e": 0.655
+  },
+  {
+   "w": "found",
+   "s": 0.73,
+   "e": 0.955
+  },
+  {
+   "w": "no",
+   "s": 1.005,
+   "e": 1.18
+  },
+  {
+   "w": "torpedo",
+   "s": 1.23,
+   "e": 1.705
+  },
+  {
+   "w": "boats",
+   "s": 1.755,
+   "e": 2.005
+  },
+  {
+   "w": "at",
+   "s": 2.055,
+   "e": 2.105
+  },
+  {
+   "w": "all.",
+   "s": 2.255,
+   "e": 2.705
+  },
+  {
+   "w": "Russia",
+   "s": 2.88,
+   "e": 3.18
+  },
+  {
+   "w": "paid",
+   "s": 3.255,
+   "e": 3.555
+  },
+  {
+   "w": "compensation.",
+   "s": 3.605,
+   "e": 4.501
+  }
+ ]
+}

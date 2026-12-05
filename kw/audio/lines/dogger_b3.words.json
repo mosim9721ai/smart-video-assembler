@@ -1,0 +1,45 @@
+{
+ "id": "b3",
+ "speaker": "russia",
+ "text": "Torpedo boats were hiding among your fishermen!",
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "duration": 2.615,
+ "words": [
+  {
+   "w": "Torpedo",
+   "s": 0.058,
+   "e": 0.508
+  },
+  {
+   "w": "boats",
+   "s": 0.558,
+   "e": 0.883
+  },
+  {
+   "w": "were",
+   "s": 0.933,
+   "e": 1.008
+  },
+  {
+   "w": "hiding",
+   "s": 1.083,
+   "e": 1.458
+  },
+  {
+   "w": "among",
+   "s": 1.508,
+   "e": 1.708
+  },
+  {
+   "w": "your",
+   "s": 1.733,
+   "e": 1.833
+  },
+  {
+   "w": "fishermen!",
+   "s": 1.908,
+   "e": 2.475
+  }
+ ]
+}

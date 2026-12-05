@@ -1,0 +1,20 @@
+{
+ "id": "b2",
+ "speaker": "uk",
+ "text": "Explain yourself!",
+ "voice": "bm_george",
+ "speed": 1.06,
+ "duration": 1.783,
+ "words": [
+  {
+   "w": "Explain",
+   "s": 0.087,
+   "e": 0.737
+  },
+  {
+   "w": "yourself!",
+   "s": 0.837,
+   "e": 1.643
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "b4",
+ "speaker": "N",
+ "text": "British cruisers shadowed the Russian fleet across the Bay of Biscay.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 3.916,
+ "words": [
+  {
+   "w": "British",
+   "s": 0.037,
+   "e": 0.312
+  },
+  {
+   "w": "cruisers",
+   "s": 0.387,
+   "e": 1.037
+  },
+  {
+   "w": "shadowed",
+   "s": 1.137,
+   "e": 1.487
+  },
+  {
+   "w": "the",
+   "s": 1.512,
+   "e": 1.587
+  },
+  {
+   "w": "Russian",
+   "s": 1.662,
+   "e": 2.012
+  },
+  {
+   "w": "fleet",
+   "s": 2.087,
+   "e": 2.362
+  },
+  {
+   "w": "across",
+   "s": 2.412,
+   "e": 2.712
+  },
+  {
+   "w": "the",
+   "s": 2.762,
+   "e": 2.812
+  },
+  {
+   "w": "Bay",
+   "s": 2.862,
+   "e": 3.087
+  },
+  {
+   "w": "of",
+   "s": 3.112,
+   "e": 3.187
+  },
+  {
+   "w": "Biscay.",
+   "s": 3.237,
+   "e": 3.776
+  }
+ ]
+}

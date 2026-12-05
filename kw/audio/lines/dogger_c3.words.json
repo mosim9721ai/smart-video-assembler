@@ -1,0 +1,65 @@
+{
+ "id": "c3",
+ "speaker": "N",
+ "text": "Its admiral, Rozhestvensky, fears Japanese torpedo boats everywhere. Even in Europe.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 6.092,
+ "words": [
+  {
+   "w": "Its",
+   "s": 0.105,
+   "e": 0.255
+  },
+  {
+   "w": "admiral,",
+   "s": 0.405,
+   "e": 0.88
+  },
+  {
+   "w": "Rozhestvensky,",
+   "s": 0.98,
+   "e": 1.955
+  },
+  {
+   "w": "fears",
+   "s": 2.105,
+   "e": 2.43
+  },
+  {
+   "w": "Japanese",
+   "s": 2.48,
+   "e": 3.055
+  },
+  {
+   "w": "torpedo",
+   "s": 3.105,
+   "e": 3.605
+  },
+  {
+   "w": "boats",
+   "s": 3.655,
+   "e": 3.93
+  },
+  {
+   "w": "everywhere.",
+   "s": 4.03,
+   "e": 4.78
+  },
+  {
+   "w": "Even",
+   "s": 5.03,
+   "e": 5.28
+  },
+  {
+   "w": "in",
+   "s": 5.33,
+   "e": 5.43
+  },
+  {
+   "w": "Europe.",
+   "s": 5.48,
+   "e": 5.952
+  }
+ ]
+}

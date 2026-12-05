@@ -1,0 +1,75 @@
+{
+ "id": "e5",
+ "speaker": "N",
+ "text": "The trawler Crane sank. Two fishermen were killed. A third died months later.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 4.823,
+ "words": [
+  {
+   "w": "The",
+   "s": 0.059,
+   "e": 0.109
+  },
+  {
+   "w": "trawler",
+   "s": 0.159,
+   "e": 0.484
+  },
+  {
+   "w": "Crane",
+   "s": 0.534,
+   "e": 0.809
+  },
+  {
+   "w": "sank.",
+   "s": 0.909,
+   "e": 1.409
+  },
+  {
+   "w": "Two",
+   "s": 1.559,
+   "e": 1.709
+  },
+  {
+   "w": "fishermen",
+   "s": 1.784,
+   "e": 2.159
+  },
+  {
+   "w": "were",
+   "s": 2.184,
+   "e": 2.259
+  },
+  {
+   "w": "killed.",
+   "s": 2.334,
+   "e": 2.884
+  },
+  {
+   "w": "A",
+   "s": 3.034,
+   "e": 3.084
+  },
+  {
+   "w": "third",
+   "s": 3.184,
+   "e": 3.559
+  },
+  {
+   "w": "died",
+   "s": 3.634,
+   "e": 3.959
+  },
+  {
+   "w": "months",
+   "s": 4.009,
+   "e": 4.259
+  },
+  {
+   "w": "later.",
+   "s": 4.309,
+   "e": 4.693
+  }
+ ]
+}

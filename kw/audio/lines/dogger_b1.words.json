@@ -1,0 +1,50 @@
+{
+ "id": "b1",
+ "speaker": "N",
+ "text": "Britain exploded. Twenty-eight battleships got ready for war.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 3.927,
+ "words": [
+  {
+   "w": "Britain",
+   "s": 0.037,
+   "e": 0.337
+  },
+  {
+   "w": "exploded.",
+   "s": 0.412,
+   "e": 1.312
+  },
+  {
+   "w": "Twenty-eight",
+   "s": 1.487,
+   "e": 2.037
+  },
+  {
+   "w": "battleships",
+   "s": 2.087,
+   "e": 2.687
+  },
+  {
+   "w": "got",
+   "s": 2.737,
+   "e": 2.887
+  },
+  {
+   "w": "ready",
+   "s": 2.937,
+   "e": 3.137
+  },
+  {
+   "w": "for",
+   "s": 3.187,
+   "e": 3.312
+  },
+  {
+   "w": "war.",
+   "s": 3.387,
+   "e": 3.797
+  }
+ ]
+}

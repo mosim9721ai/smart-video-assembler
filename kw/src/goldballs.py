@@ -237,6 +237,12 @@ def flag_texture(key):
         c.drawLine(0.24 * T, 0.46 * T, 0.37 * T, 0.31 * T, hm)
         c.save(); c.translate(0.37 * T, 0.31 * T); c.rotate(-48)
         c.drawRect(skia.Rect.MakeXYWH(-0.06 * T, -0.025 * T, 0.12 * T, 0.05 * T), P(gold)); c.restore()
+    elif key == "russia":                              # 1883-1917 national flag: white, blue, red
+        for i, h in enumerate(["#FFFFFF", "#0039A6", "#D52B1E"]):
+            c.drawRect(R(0, i / 3, 1, 1 / 3 + 0.002), P(C(h)))
+    elif key == "japan":                               # Hinomaru (national flag), disc 3/5 of the hoist
+        c.drawRect(R(0, 0, 1, 1), P(C("#FFFFFF")))
+        c.drawCircle(0.5 * T, 0.5 * T, 0.30 * T, P(C("#BC002D")))
     else:
         raise ValueError(key)
     img = s.makeImageSnapshot()

@@ -1,0 +1,70 @@
+{
+ "id": "v1",
+ "speaker": "N",
+ "text": "The big ships crawled around Africa, then waited two months in Madagascar.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 4.483,
+ "words": [
+  {
+   "w": "The",
+   "s": 0.059,
+   "e": 0.134
+  },
+  {
+   "w": "big",
+   "s": 0.184,
+   "e": 0.359
+  },
+  {
+   "w": "ships",
+   "s": 0.434,
+   "e": 0.684
+  },
+  {
+   "w": "crawled",
+   "s": 0.759,
+   "e": 1.059
+  },
+  {
+   "w": "around",
+   "s": 1.084,
+   "e": 1.309
+  },
+  {
+   "w": "Africa,",
+   "s": 1.459,
+   "e": 2.084
+  },
+  {
+   "w": "then",
+   "s": 2.259,
+   "e": 2.434
+  },
+  {
+   "w": "waited",
+   "s": 2.484,
+   "e": 2.784
+  },
+  {
+   "w": "two",
+   "s": 2.859,
+   "e": 3.034
+  },
+  {
+   "w": "months",
+   "s": 3.084,
+   "e": 3.359
+  },
+  {
+   "w": "in",
+   "s": 3.409,
+   "e": 3.484
+  },
+  {
+   "w": "Madagascar.",
+   "s": 3.534,
+   "e": 4.373
+  }
+ ]
+}

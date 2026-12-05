@@ -164,7 +164,7 @@ def speech_bubble(c, t, cue, words, ax, ay, r, name, color="#FFD45A", side="auto
     """Reference-style speech bubble over a countryball: dark rounded box, uppercase line, the spoken word gold,
     a coloured speaker tag on top, a tail to the speaker."""
     t0, t1 = cue["start"] - 0.12, cue["end"] + 0.45
-    a_in = clamp((t - t0) / 0.22)
+    a_in = 1.0 if t0 <= 0.02 else clamp((t - t0) / 0.22)     # a hook bubble is fully visible in frame 0
     a_out = clamp((t1 - t) / 0.2)
     a = min(a_in, a_out)
     if a <= 0 or not words:

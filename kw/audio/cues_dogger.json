@@ -1,0 +1,202 @@
+{
+ "id": "dogger",
+ "total": 117.247,
+ "cues": [
+  {
+   "id": "h1",
+   "speaker": "uk",
+   "start": 0.12,
+   "end": 2.298,
+   "pause": 0.08
+  },
+  {
+   "id": "h2",
+   "speaker": "russia",
+   "start": 2.378,
+   "end": 4.341,
+   "pause": 0.08
+  },
+  {
+   "id": "h3",
+   "speaker": "uk",
+   "start": 4.421,
+   "end": 6.085,
+   "pause": 0.25
+  },
+  {
+   "id": "h4",
+   "speaker": "N",
+   "start": 6.335,
+   "end": 11.093,
+   "pause": 0.3
+  },
+  {
+   "id": "c1",
+   "speaker": "N",
+   "start": 11.393,
+   "end": 16.248,
+   "pause": 0.12
+  },
+  {
+   "id": "c2",
+   "speaker": "N",
+   "start": 16.368,
+   "end": 21.127,
+   "pause": 0.15
+  },
+  {
+   "id": "c3",
+   "speaker": "N",
+   "start": 21.277,
+   "end": 27.369,
+   "pause": 0.25
+  },
+  {
+   "id": "e1",
+   "speaker": "N",
+   "start": 27.619,
+   "end": 34.365,
+   "pause": 0.08
+  },
+  {
+   "id": "e2",
+   "speaker": "kamchatka",
+   "start": 34.445,
+   "end": 36.808,
+   "pause": 0.25
+  },
+  {
+   "id": "e3",
+   "speaker": "N",
+   "start": 37.058,
+   "end": 42.283,
+   "pause": 0.25
+  },
+  {
+   "id": "e4",
+   "speaker": "N",
+   "start": 42.533,
+   "end": 44.794,
+   "pause": 0.35
+  },
+  {
+   "id": "e5",
+   "speaker": "N",
+   "start": 45.144,
+   "end": 49.967,
+   "pause": 0.35
+  },
+  {
+   "id": "e6",
+   "speaker": "N",
+   "start": 50.317,
+   "end": 54.105,
+   "pause": 0.35
+  },
+  {
+   "id": "b1",
+   "speaker": "N",
+   "start": 54.455,
+   "end": 58.383,
+   "pause": 0.1
+  },
+  {
+   "id": "b2",
+   "speaker": "uk",
+   "start": 58.483,
+   "end": 60.265,
+   "pause": 0.08
+  },
+  {
+   "id": "b3",
+   "speaker": "russia",
+   "start": 60.345,
+   "end": 62.96,
+   "pause": 0.2
+  },
+  {
+   "id": "b4",
+   "speaker": "N",
+   "start": 63.16,
+   "end": 67.076,
+   "pause": 0.12
+  },
+  {
+   "id": "b5",
+   "speaker": "N",
+   "start": 67.196,
+   "end": 71.827,
+   "pause": 0.25
+  },
+  {
+   "id": "v1",
+   "speaker": "N",
+   "start": 72.077,
+   "end": 76.561,
+   "pause": 0.12
+  },
+  {
+   "id": "v2",
+   "speaker": "N",
+   "start": 76.681,
+   "end": 81.49,
+   "pause": 0.25
+  },
+  {
+   "id": "v3",
+   "speaker": "N",
+   "start": 81.74,
+   "end": 86.893,
+   "pause": 0.12
+  },
+  {
+   "id": "v4",
+   "speaker": "togo",
+   "start": 87.013,
+   "end": 90.325,
+   "pause": 0.25
+  },
+  {
+   "id": "v5",
+   "speaker": "N",
+   "start": 90.575,
+   "end": 93.753,
+   "pause": 0.2
+  },
+  {
+   "id": "v6",
+   "speaker": "N",
+   "start": 93.953,
+   "end": 99.235,
+   "pause": 0.3
+  },
+  {
+   "id": "v7",
+   "speaker": "N",
+   "start": 99.535,
+   "end": 103.176,
+   "pause": 0.25
+  },
+  {
+   "id": "x1",
+   "speaker": "N",
+   "start": 103.426,
+   "end": 106.535,
+   "pause": 0.3
+  },
+  {
+   "id": "x2",
+   "speaker": "N",
+   "start": 106.835,
+   "end": 112.141,
+   "pause": 0.3
+  },
+  {
+   "id": "cta",
+   "speaker": "N",
+   "start": 112.441,
+   "end": 116.547,
+   "pause": 0.7
+  }
+ ]
+}

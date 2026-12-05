@@ -1,0 +1,75 @@
+{
+ "id": "e3",
+ "speaker": "N",
+ "text": "That night, the battleships spot small boats in the dark. Searchlights. Open fire!",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 5.225,
+ "words": [
+  {
+   "w": "That",
+   "s": 0.059,
+   "e": 0.209
+  },
+  {
+   "w": "night,",
+   "s": 0.234,
+   "e": 0.434
+  },
+  {
+   "w": "the",
+   "s": 0.554,
+   "e": 0.604
+  },
+  {
+   "w": "battleships",
+   "s": 0.654,
+   "e": 1.129
+  },
+  {
+   "w": "spot",
+   "s": 1.179,
+   "e": 1.504
+  },
+  {
+   "w": "small",
+   "s": 1.554,
+   "e": 1.829
+  },
+  {
+   "w": "boats",
+   "s": 1.904,
+   "e": 2.204
+  },
+  {
+   "w": "in",
+   "s": 2.229,
+   "e": 2.329
+  },
+  {
+   "w": "the",
+   "s": 2.329,
+   "e": 2.379
+  },
+  {
+   "w": "dark.",
+   "s": 2.429,
+   "e": 3.029
+  },
+  {
+   "w": "Searchlights.",
+   "s": 3.229,
+   "e": 4.054
+  },
+  {
+   "w": "Open",
+   "s": 4.229,
+   "e": 4.504
+  },
+  {
+   "w": "fire!",
+   "s": 4.604,
+   "e": 5.105
+  }
+ ]
+}

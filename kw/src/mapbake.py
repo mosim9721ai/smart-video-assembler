@@ -305,6 +305,9 @@ def main(ep):
         if cfg.get("style") == "flat":
             from .flatbake import bake_flat
             metas.append(bake_flat(L, dict(cfg, **extra.get(L.name, {}))))
+        elif cfg.get("style") == "real":
+            from .terrain import bake_real
+            metas.append(bake_real(L, dict(cfg, **extra.get(L.name, {}))))
         else:
             metas.append(bake_level(L, cfg))
     (out / "atlas.json").write_text(json.dumps(dict(levels=metas), indent=1))

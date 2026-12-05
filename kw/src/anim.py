@@ -28,7 +28,8 @@ def actor_state(entry, t, tl):
     name = a["name"]
     st = dict(x=a["x"], y=a["y"], facing=a["facing"], expr=a["expr"], pose=a["pose"], hold=a["hold"],
               alpha=1.0, scale=1.0, squash=0.0, rot=0.0, look=(0.35, 0.0), tint=0.0, sweat=0.0, anger=0.0,
-              bang=0.0, question=0.0, hearts=0.0, zz=0.0, blush=0.0, tremble=0.0, hat_rot=0.0, hat_lift=0.0)
+              bang=0.0, question=0.0, hearts=0.0, zz=0.0, blush=0.0, tremble=0.0, hat_rot=0.0, hat_lift=0.0,
+              lean=0.0, steam=0.0, tears=0.0, flush=0.0, gloom=0.0)
     ground_y = a.get("ground")
     t_spawn = a["t_spawn"]
     # ---- entrance
@@ -51,6 +52,8 @@ def actor_state(entry, t, tl):
                 st["alpha"] = clamp(u)
     prev_pose, pose_t = a["pose"], -10.0
     expr_t = -10.0
+    prev_expr = a["expr"]
+    hand_ovr = None
     revert = []
     look_target = None
     for e in ev:
@@ -94,6 +97,8 @@ def actor_state(entry, t, tl):
                 st["x"] += math.sin(t * 70 + hash01(name) * 9) * amp
                 st["tremble"] = 1.0
         elif act == "expr":
+            if st["expr"] != e["e"]:
+                prev_expr = st["expr"]
             st["expr"] = e["e"]; expr_t = te
             if d:
                 revert.append((te + d, "expr", e.get("back", a["expr"])))
@@ -187,9 +192,53 @@ def actor_state(entry, t, tl):
             d = d or 0.3
             if t <= te + d:
                 st["squash"] += e.get("v", 0.2) * (1 - (t - te) / d)
+        elif act == "lean":                       # persistent body lean (deg, + = toward facing)
+            d = d or 0.3
+            uu = ease(e.get("ease", "out"), clamp((t - te) / d))
+            st["lean"] = lerp(st["lean"], e.get("a", 0.0), uu)
+        elif act == "recoil":                     # jolt back: lean away, stretch, settle
+            d = d or 0.6
+            if t <= te + d:
+                uu = (t - te) / d
+                k = math.sin(min(1.0, uu * 1.6) * math.pi) * (1 - uu) ** 0.5
+                st["lean"] -= e.get("a", 16.0) * k
+                st["squash"] -= 0.14 * math.sin(min(1.0, uu * 4) * math.pi) * (1 - uu)
+                st["x"] -= st["facing"] * a["size"] * 0.10 * k
+        elif act == "slam":                       # fists up, then crash down (shake the camera in the timeline)
+            d = d or 0.42
+            if t <= te + d + 0.25:
+                uu = clamp((t - te) / d)
+                up = ((0.95, -0.95, "fist", 0.0), (-0.95, -0.95, "fist", 0.0))
+                dn = ((1.08, 0.86, "fist", 0.0), (-0.72, 0.86, "fist", 0.0))
+                if uu < 0.6:
+                    k = smooth(uu / 0.6); src = POSES.get(st["pose"], POSES["idle"])
+                    hand_ovr = [(lerp(src[i][0], up[i][0], k), lerp(src[i][1], up[i][1], k), "fist", 0.0) for i in range(2)]
+                    st["squash"] -= 0.10 * k
+                    st["lean"] -= 5 * k
+                else:
+                    k = ease("inq", min(1.0, (uu - 0.6) / 0.4)) if uu < 1 else 1.0
+                    hand_ovr = [(lerp(up[i][0], dn[i][0], k), lerp(up[i][1], dn[i][1], k), "fist", 0.0) for i in range(2)]
+                    st["lean"] += 9 * k
+                    if t > te + d:
+                        st["squash"] += 0.22 * (1 - (t - te - d) / 0.25)
+        elif act == "nod":
+            d = d or 0.5
+            if t <= te + d:
+                uu = (t - te) / d
+                st["y"] += a["size"] * 0.05 * math.sin(uu * math.pi * 2 * e.get("n", 2)) * (1 - uu)
+                st["squash"] += 0.05 * math.sin(uu * math.pi * 2 * e.get("n", 2)) * (1 - uu)
+        elif act == "headshake":
+            d = d or 0.6
+            if t <= te + d:
+                uu = (t - te) / d
+                w = math.sin(uu * math.pi * 2 * e.get("n", 2.5)) * (1 - uu)
+                st["rot"] += 6 * w
+                st["look_shake"] = 0.6 * w
         # apply reverts whose time has passed (in order)
         for rv in sorted([r for r in revert if r[0] <= t]):
             if rv[1] == "expr":
+                if st["expr"] != rv[2]:
+                    prev_expr = st["expr"]
                 st["expr"] = rv[2]; expr_t = rv[0]
             else:
                 if st["pose"] != rv[2]:
@@ -198,6 +247,8 @@ def actor_state(entry, t, tl):
             revert.remove(rv)
     for rv in sorted([r for r in revert if r[0] <= t]):
         if rv[1] == "expr":
+            if st["expr"] != rv[2]:
+                prev_expr = st["expr"]
             st["expr"] = rv[2]; expr_t = rv[0]
         else:
             if st["pose"] != rv[2]:
@@ -205,6 +256,7 @@ def actor_state(entry, t, tl):
             st["pose"] = rv[2]
     st["_look_target"] = look_target
     st["_prev_pose"], st["_pose_t"], st["_expr_t"] = prev_pose, pose_t, expr_t
+    st["_prev_expr"], st["_hand_ovr"] = prev_expr, hand_ovr
     return _finish(st, a, t, tl)
 
 
@@ -218,10 +270,38 @@ def _finish(st, a, t, tl):
         beat = 60.0 / bpm
         f = ((t - tl.get("beat0", 0.0)) / beat + hash01(name, "bb") * 0.08) % 1.0
         st["squash"] += 0.045 * math.exp(-f * beat * 9) * a.get("bounce_amt", 1.0)
-    m = st.get("mouth_force", _mouth(a, t, tl))
+    if "mouth_force" in st:
+        m = st["mouth_force"]; onset = 0.0
+    else:
+        m = _mouth(a, t, tl)
+        onset = clamp((m - _mouth(a, t - 0.07, tl)) * 2.5)
     st["mouth"] = m
-    st["squash"] += 0.035 * m
-    st["brow_kick"] = clamp((m - 0.55) * 2.0)
+    loud = st["expr"] in ("furious", "shout", "panic", "angry")
+    gain = (1.7 if loud else 1.0) * a.get("talk", 1.0)
+    st["squash"] += 0.035 * m - 0.075 * onset * gain        # stretch up on each syllable: bouncy talking
+    st["y"] -= a["size"] * 0.022 * onset * gain
+    st["onset"] = onset
+    st["brow_kick"] = clamp((m - 0.55) * 2.0 + onset * 0.6)
+    # body language: lean into shouting, tremble in panic
+    if a.get("body", True):
+        if st["expr"] in ("furious", "shout", "angry", "defiant"):
+            st["lean"] += (5.0 + 6.0 * m) * (1.0 if st["expr"] != "angry" else 0.6)
+        elif st["expr"] in ("scared", "panic", "shock"):
+            st["lean"] -= 4.0
+        if st["expr"] == "panic":
+            st["x"] += math.sin(t * 61 + ph) * a["size"] * 0.012
+        if st["expr"] in ("solemn", "sad", "cry"):
+            st["lean"] += 3.0
+    # saccades: small eye darts every ~1 s (fast and wide in panic)
+    panic = st["expr"] in ("panic", "scared")
+    per = 0.22 if panic else 0.9 + 0.5 * hash01(name, "sp")
+    k = math.floor((t + hash01(name, "so") * per) / per)
+    fr = ((t + hash01(name, "so") * per) / per) % 1.0
+    amp = 0.38 if panic else 0.12
+    s0 = (hash01(name, k, "x") * 2 - 1, hash01(name, k, "y") * 2 - 1)
+    s1 = (hash01(name, k - 1, "x") * 2 - 1, hash01(name, k - 1, "y") * 2 - 1)
+    q = smooth(clamp(fr / (0.08 if not panic else 0.25)))
+    st["sacc"] = (amp * lerp(s1[0], s0[0], q) + st.get("look_shake", 0.0), amp * 0.6 * lerp(s1[1], s0[1], q))
     # blinks
     period = 2.4 + 2.0 * hash01(name, "blink")
     bt = (t + hash01(name, "bph") * period) % period
@@ -259,7 +339,24 @@ def _finish(st, a, t, tl):
         elif pose == "throw" and i == 0:
             rot += 0.6 * math.sin(t * 14)
             y += 0.12 * math.sin(t * 14)
+        elif pose == "accuse" and i == 0:
+            x += 0.16 * onset + 0.03 * math.sin(t * 9)
+            y -= 0.05 * onset
+        elif pose == "arms_wide":
+            y += 0.05 * math.sin(t * 5 + i) - 0.06 * onset
+        elif pose == "head_hold":
+            x += 0.025 * math.sin(t * 31 + i * 2)
+        elif pose == "wag" and i == 0:
+            rot += 0.45 * math.sin(t * 14)
+        elif pose == "telegraph" and i == 0:
+            y += 0.07 * max(0.0, math.sin(t * 24))
+        elif pose == "fists_up":
+            y += 0.05 * math.sin(t * 20 + i * 2)
+        elif pose == "fist" and i == 0:
+            y += 0.10 * onset
         hands.append((x, y, shape, rot))
+    if st.get("_hand_ovr"):
+        hands = list(st["_hand_ovr"])
     st["hands"] = hands
     return st
 

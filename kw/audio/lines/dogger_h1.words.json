@@ -1,0 +1,40 @@
+{
+ "id": "h1",
+ "speaker": "uk",
+ "text": "You fired on our fishing boats!",
+ "voice": "bm_george",
+ "speed": 1.06,
+ "duration": 2.178,
+ "words": [
+  {
+   "w": "You",
+   "s": 0.065,
+   "e": 0.19
+  },
+  {
+   "w": "fired",
+   "s": 0.265,
+   "e": 0.715
+  },
+  {
+   "w": "on",
+   "s": 0.79,
+   "e": 0.84
+  },
+  {
+   "w": "our",
+   "s": 0.89,
+   "e": 0.99
+  },
+  {
+   "w": "fishing",
+   "s": 1.09,
+   "e": 1.465
+  },
+  {
+   "w": "boats!",
+   "s": 1.515,
+   "e": 2.048
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "h2",
+ "speaker": "russia",
+ "text": "They were Japanese torpedo boats!",
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "duration": 1.963,
+ "words": [
+  {
+   "w": "They",
+   "s": 0.058,
+   "e": 0.158
+  },
+  {
+   "w": "were",
+   "s": 0.183,
+   "e": 0.258
+  },
+  {
+   "w": "Japanese",
+   "s": 0.283,
+   "e": 0.833
+  },
+  {
+   "w": "torpedo",
+   "s": 0.883,
+   "e": 1.333
+  },
+  {
+   "w": "boats!",
+   "s": 1.383,
+   "e": 1.813
+  }
+ ]
+}

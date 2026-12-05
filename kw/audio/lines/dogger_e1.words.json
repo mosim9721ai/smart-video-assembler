@@ -1,0 +1,80 @@
+{
+ "id": "e1",
+ "speaker": "N",
+ "text": "October twenty-first, North Sea. A slow repair ship, Kamchatka, falls behind. Then it radios:",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 6.746,
+ "words": [
+  {
+   "w": "October",
+   "s": 0.148,
+   "e": 0.548
+  },
+  {
+   "w": "twenty-first,",
+   "s": 0.598,
+   "e": 1.223
+  },
+  {
+   "w": "North",
+   "s": 1.338,
+   "e": 1.588
+  },
+  {
+   "w": "Sea.",
+   "s": 1.663,
+   "e": 2.238
+  },
+  {
+   "w": "A",
+   "s": 2.413,
+   "e": 2.463
+  },
+  {
+   "w": "slow",
+   "s": 2.538,
+   "e": 2.813
+  },
+  {
+   "w": "repair",
+   "s": 2.863,
+   "e": 3.188
+  },
+  {
+   "w": "ship,",
+   "s": 3.263,
+   "e": 3.463
+  },
+  {
+   "w": "Kamchatka,",
+   "s": 3.578,
+   "e": 4.253
+  },
+  {
+   "w": "falls",
+   "s": 4.378,
+   "e": 4.678
+  },
+  {
+   "w": "behind.",
+   "s": 4.728,
+   "e": 5.503
+  },
+  {
+   "w": "Then",
+   "s": 5.653,
+   "e": 5.803
+  },
+  {
+   "w": "it",
+   "s": 5.853,
+   "e": 5.953
+  },
+  {
+   "w": "radios:",
+   "s": 6.003,
+   "e": 6.736
+  }
+ ]
+}

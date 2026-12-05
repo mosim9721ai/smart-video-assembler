@@ -1,0 +1,75 @@
+{
+ "id": "c2",
+ "speaker": "N",
+ "text": "So Russia sends its Baltic Fleet to the rescue, eighteen thousand miles away.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 4.759,
+ "words": [
+  {
+   "w": "So",
+   "s": 0.105,
+   "e": 0.23
+  },
+  {
+   "w": "Russia",
+   "s": 0.305,
+   "e": 0.605
+  },
+  {
+   "w": "sends",
+   "s": 0.68,
+   "e": 0.955
+  },
+  {
+   "w": "its",
+   "s": 0.98,
+   "e": 1.105
+  },
+  {
+   "w": "Baltic",
+   "s": 1.18,
+   "e": 1.555
+  },
+  {
+   "w": "Fleet",
+   "s": 1.63,
+   "e": 1.855
+  },
+  {
+   "w": "to",
+   "s": 1.905,
+   "e": 1.955
+  },
+  {
+   "w": "the",
+   "s": 1.98,
+   "e": 2.03
+  },
+  {
+   "w": "rescue,",
+   "s": 2.08,
+   "e": 2.78
+  },
+  {
+   "w": "eighteen",
+   "s": 2.98,
+   "e": 3.33
+  },
+  {
+   "w": "thousand",
+   "s": 3.405,
+   "e": 3.78
+  },
+  {
+   "w": "miles",
+   "s": 3.83,
+   "e": 4.155
+  },
+  {
+   "w": "away.",
+   "s": 4.205,
+   "e": 4.629
+  }
+ ]
+}

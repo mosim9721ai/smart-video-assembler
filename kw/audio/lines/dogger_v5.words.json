@@ -1,0 +1,55 @@
+{
+ "id": "v5",
+ "speaker": "N",
+ "text": "Almost the entire Russian fleet was sunk or captured.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 3.179,
+ "words": [
+  {
+   "w": "Almost",
+   "s": 0.173,
+   "e": 0.448
+  },
+  {
+   "w": "the",
+   "s": 0.473,
+   "e": 0.523
+  },
+  {
+   "w": "entire",
+   "s": 0.573,
+   "e": 1.023
+  },
+  {
+   "w": "Russian",
+   "s": 1.073,
+   "e": 1.398
+  },
+  {
+   "w": "fleet",
+   "s": 1.473,
+   "e": 1.748
+  },
+  {
+   "w": "was",
+   "s": 1.773,
+   "e": 1.848
+  },
+  {
+   "w": "sunk",
+   "s": 1.948,
+   "e": 2.248
+  },
+  {
+   "w": "or",
+   "s": 2.298,
+   "e": 2.398
+  },
+  {
+   "w": "captured.",
+   "s": 2.473,
+   "e": 3.179
+  }
+ ]
+}
