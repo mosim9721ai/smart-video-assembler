@@ -1,0 +1,30 @@
+{
+ "id": "b2",
+ "speaker": "pickett",
+ "text": "We are not leaving!",
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "duration": 1.143,
+ "words": [
+  {
+   "w": "We",
+   "s": 0.058,
+   "e": 0.133
+  },
+  {
+   "w": "are",
+   "s": 0.158,
+   "e": 0.233
+  },
+  {
+   "w": "not",
+   "s": 0.258,
+   "e": 0.433
+  },
+  {
+   "w": "leaving!",
+   "s": 0.483,
+   "e": 1.003
+  }
+ ]
+}

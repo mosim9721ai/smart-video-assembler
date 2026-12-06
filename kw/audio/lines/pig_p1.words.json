@@ -1,0 +1,45 @@
+{
+ "id": "p1",
+ "speaker": "pickett",
+ "text": "This island belongs to the United States!",
+ "voice": "am_fenrir",
+ "speed": 1.0,
+ "duration": 2.315,
+ "words": [
+  {
+   "w": "This",
+   "s": 0.058,
+   "e": 0.208
+  },
+  {
+   "w": "island",
+   "s": 0.333,
+   "e": 0.608
+  },
+  {
+   "w": "belongs",
+   "s": 0.658,
+   "e": 1.083
+  },
+  {
+   "w": "to",
+   "s": 1.133,
+   "e": 1.183
+  },
+  {
+   "w": "the",
+   "s": 1.208,
+   "e": 1.258
+  },
+  {
+   "w": "United",
+   "s": 1.308,
+   "e": 1.658
+  },
+  {
+   "w": "States!",
+   "s": 1.708,
+   "e": 2.155
+  }
+ ]
+}

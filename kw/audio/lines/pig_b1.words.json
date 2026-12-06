@@ -1,0 +1,60 @@
+{
+ "id": "b1",
+ "speaker": "N",
+ "text": "Britain sent warships. Their guns pointed straight at his camp.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 3.862,
+ "words": [
+  {
+   "w": "Britain",
+   "s": 0.037,
+   "e": 0.337
+  },
+  {
+   "w": "sent",
+   "s": 0.412,
+   "e": 0.637
+  },
+  {
+   "w": "warships.",
+   "s": 0.712,
+   "e": 1.512
+  },
+  {
+   "w": "Their",
+   "s": 1.637,
+   "e": 1.787
+  },
+  {
+   "w": "guns",
+   "s": 1.862,
+   "e": 2.187
+  },
+  {
+   "w": "pointed",
+   "s": 2.237,
+   "e": 2.587
+  },
+  {
+   "w": "straight",
+   "s": 2.662,
+   "e": 2.987
+  },
+  {
+   "w": "at",
+   "s": 3.012,
+   "e": 3.062
+  },
+  {
+   "w": "his",
+   "s": 3.087,
+   "e": 3.212
+  },
+  {
+   "w": "camp.",
+   "s": 3.287,
+   "e": 3.712
+  }
+ ]
+}

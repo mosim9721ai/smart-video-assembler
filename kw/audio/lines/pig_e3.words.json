@@ -1,0 +1,35 @@
+{
+ "id": "e3",
+ "speaker": "official",
+ "text": "Pay, or we arrest you!",
+ "voice": "bm_daniel",
+ "speed": 1.0,
+ "duration": 1.741,
+ "words": [
+  {
+   "w": "Pay,",
+   "s": 0.087,
+   "e": 0.412
+  },
+  {
+   "w": "or",
+   "s": 0.487,
+   "e": 0.587
+  },
+  {
+   "w": "we",
+   "s": 0.637,
+   "e": 0.737
+  },
+  {
+   "w": "arrest",
+   "s": 0.787,
+   "e": 1.162
+  },
+  {
+   "w": "you!",
+   "s": 1.212,
+   "e": 1.621
+  }
+ ]
+}

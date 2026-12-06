@@ -1,0 +1,55 @@
+{
+ "id": "t1",
+ "speaker": "N",
+ "text": "But the British admiral, Robert Baynes, refused to attack.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 3.543,
+ "words": [
+  {
+   "w": "But",
+   "s": 0.034,
+   "e": 0.134
+  },
+  {
+   "w": "the",
+   "s": 0.159,
+   "e": 0.209
+  },
+  {
+   "w": "British",
+   "s": 0.259,
+   "e": 0.559
+  },
+  {
+   "w": "admiral,",
+   "s": 0.709,
+   "e": 1.084
+  },
+  {
+   "w": "Robert",
+   "s": 1.159,
+   "e": 1.484
+  },
+  {
+   "w": "Baynes,",
+   "s": 1.534,
+   "e": 2.134
+  },
+  {
+   "w": "refused",
+   "s": 2.259,
+   "e": 2.709
+  },
+  {
+   "w": "to",
+   "s": 2.759,
+   "e": 2.859
+  },
+  {
+   "w": "attack.",
+   "s": 2.909,
+   "e": 3.413
+  }
+ ]
+}

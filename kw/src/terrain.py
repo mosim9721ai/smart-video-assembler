@@ -324,7 +324,12 @@ def bake_real(level, cfg):
     col = col + lit * np.array([0.10, 0.07, 0.02], np.float32) * strength - dark * np.array([0.03, 0.02, -0.03], np.float32) * strength
     col = col * (1 + 0.18 * ao[..., None])
     # --- water
-    depth = np.where(land, 0.0, np.maximum(-elev, 0.0))
+    elev_w = elev
+    if cfg.get("water_zmax") is not None:
+        # bathymetry from a coarse, seamless zoom (fine zooms mix national DEMs: steps at borders, zero-filled tiles)
+        ew = dem(level, 400, cfg["water_zmax"])
+        elev_w = ndimage.gaussian_filter(ew, cfg.get("water_sigma", 2.0))
+    depth = np.where(land, 0.0, np.maximum(-elev_w, 0.0))
     dist_px = ndimage.distance_transform_edt(~land)
     dist_km = dist_px * px_m / 1000.0
     depth = np.maximum(depth, np.minimum(dist_km * 8.0, 12.0) * (depth < 2))   # DEM coarse at shore

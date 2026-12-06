@@ -24,6 +24,13 @@ def _surface(n):
     return skia.Surface(n, n)
 
 
+USA_ROWS = {
+    "usa32": [8, 8, 8, 8],          # 4 Jul 1858 - 3 Jul 1859
+    "usa33": [6, 5, 6, 5, 6, 5],    # 4 Jul 1859 - 3 Jul 1861
+    "usa37": [7, 8, 7, 8, 7],       # 4 Jul 1867 - 3 Jul 1877
+}
+
+
 def flag_texture(key):
     s = _surface(T)
     c = s.getCanvas()
@@ -156,6 +163,26 @@ def flag_texture(key):
                 x = (k + 0.5) / 6 * cw
                 y = (r + 0.5) / 5 * ch
                 rad = 0.021
+                pts = []
+                for i in range(10):
+                    rr = rad if i % 2 == 0 else rad * 0.4
+                    a = -math.pi / 2 + i * math.pi / 5
+                    pts.append(skia.Point(x * T + rr * T * math.cos(a), y * T + rr * T * math.sin(a)))
+                path = skia.Path(); path.addPoly(pts, True)
+                c.drawPath(path, P(C("#FFFFFF")))
+    elif key in USA_ROWS:
+        # period flags with a common star arrangement (rows of stars; no official pattern before 1912)
+        for i in range(13):
+            c.drawRect(R(0, i / 13, 1, 1 / 13 + 0.002), P(C("#B22234") if i % 2 == 0 else C("#FFFFFF")))
+        cw, ch = 0.52, 7 / 13
+        c.drawRect(R(0, 0, cw, ch), P(C("#3C3B6E")))
+        rows = USA_ROWS[key]
+        mx = max(rows)
+        for r, n in enumerate(rows):
+            for k in range(n):
+                x = (k + 0.5 + (mx - n) / 2) / mx * cw
+                y = (r + 0.5) / len(rows) * ch
+                rad = 0.020
                 pts = []
                 for i in range(10):
                     rr = rad if i % 2 == 0 else rad * 0.4

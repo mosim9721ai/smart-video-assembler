@@ -1,0 +1,65 @@
+{
+ "id": "e4",
+ "speaker": "N",
+ "text": "Then the US Army sent Captain George Pickett, with sixty-four soldiers.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 4.63,
+ "words": [
+  {
+   "w": "Then",
+   "s": 0.084,
+   "e": 0.234
+  },
+  {
+   "w": "the",
+   "s": 0.284,
+   "e": 0.359
+  },
+  {
+   "w": "US",
+   "s": 0.434,
+   "e": 0.809
+  },
+  {
+   "w": "Army",
+   "s": 0.959,
+   "e": 1.209
+  },
+  {
+   "w": "sent",
+   "s": 1.284,
+   "e": 1.459
+  },
+  {
+   "w": "Captain",
+   "s": 1.509,
+   "e": 1.834
+  },
+  {
+   "w": "George",
+   "s": 1.884,
+   "e": 2.209
+  },
+  {
+   "w": "Pickett,",
+   "s": 2.259,
+   "e": 2.859
+  },
+  {
+   "w": "with",
+   "s": 2.984,
+   "e": 3.134
+  },
+  {
+   "w": "sixty-four",
+   "s": 3.209,
+   "e": 3.734
+  },
+  {
+   "w": "soldiers.",
+   "s": 3.809,
+   "e": 4.48
+  }
+ ]
+}

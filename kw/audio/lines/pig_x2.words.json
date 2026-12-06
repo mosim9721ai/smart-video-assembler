@@ -1,0 +1,90 @@
+{
+ "id": "x2",
+ "speaker": "N",
+ "text": "And today, American park rangers still raise the British flag at English Camp. Every single day.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 6.317,
+ "words": [
+  {
+   "w": "And",
+   "s": 0.126,
+   "e": 0.201
+  },
+  {
+   "w": "today,",
+   "s": 0.251,
+   "e": 0.751
+  },
+  {
+   "w": "American",
+   "s": 0.851,
+   "e": 1.326
+  },
+  {
+   "w": "park",
+   "s": 1.376,
+   "e": 1.651
+  },
+  {
+   "w": "rangers",
+   "s": 1.701,
+   "e": 2.176
+  },
+  {
+   "w": "still",
+   "s": 2.251,
+   "e": 2.476
+  },
+  {
+   "w": "raise",
+   "s": 2.551,
+   "e": 2.876
+  },
+  {
+   "w": "the",
+   "s": 2.901,
+   "e": 2.951
+  },
+  {
+   "w": "British",
+   "s": 3.001,
+   "e": 3.276
+  },
+  {
+   "w": "flag",
+   "s": 3.351,
+   "e": 3.701
+  },
+  {
+   "w": "at",
+   "s": 3.726,
+   "e": 3.801
+  },
+  {
+   "w": "English",
+   "s": 3.901,
+   "e": 4.201
+  },
+  {
+   "w": "Camp.",
+   "s": 4.276,
+   "e": 4.901
+  },
+  {
+   "w": "Every",
+   "s": 5.126,
+   "e": 5.351
+  },
+  {
+   "w": "single",
+   "s": 5.451,
+   "e": 5.801
+  },
+  {
+   "w": "day.",
+   "s": 5.851,
+   "e": 6.187
+  }
+ ]
+}

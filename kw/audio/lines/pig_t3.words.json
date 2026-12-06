@@ -1,0 +1,95 @@
+{
+ "id": "t3",
+ "speaker": "N",
+ "text": "America sent General Winfield Scott. Both sides agreed to share the island, about a hundred soldiers each.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 7.274,
+ "words": [
+  {
+   "w": "America",
+   "s": 0.084,
+   "e": 0.559
+  },
+  {
+   "w": "sent",
+   "s": 0.634,
+   "e": 0.859
+  },
+  {
+   "w": "General",
+   "s": 0.934,
+   "e": 1.384
+  },
+  {
+   "w": "Winfield",
+   "s": 1.459,
+   "e": 1.934
+  },
+  {
+   "w": "Scott.",
+   "s": 2.009,
+   "e": 2.734
+  },
+  {
+   "w": "Both",
+   "s": 2.909,
+   "e": 3.159
+  },
+  {
+   "w": "sides",
+   "s": 3.234,
+   "e": 3.584
+  },
+  {
+   "w": "agreed",
+   "s": 3.634,
+   "e": 3.934
+  },
+  {
+   "w": "to",
+   "s": 3.984,
+   "e": 4.059
+  },
+  {
+   "w": "share",
+   "s": 4.159,
+   "e": 4.359
+  },
+  {
+   "w": "the",
+   "s": 4.384,
+   "e": 4.484
+  },
+  {
+   "w": "island,",
+   "s": 4.634,
+   "e": 5.209
+  },
+  {
+   "w": "about",
+   "s": 5.359,
+   "e": 5.584
+  },
+  {
+   "w": "a",
+   "s": 5.609,
+   "e": 5.634
+  },
+  {
+   "w": "hundred",
+   "s": 5.684,
+   "e": 6.059
+  },
+  {
+   "w": "soldiers",
+   "s": 6.134,
+   "e": 6.659
+  },
+  {
+   "w": "each.",
+   "s": 6.809,
+   "e": 7.104
+  }
+ ]
+}

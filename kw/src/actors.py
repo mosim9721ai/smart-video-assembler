@@ -212,6 +212,38 @@ def draw_hat(c, kind, r, facing, opts=None):
         c.drawRect(skia.Rect.MakeLTRB(-0.55 * r, -0.86 * r, 0.55 * r, -0.76 * r), fill(rgb(o.get("band", "#b8443c"))))
         for i in range(6):
             c.drawLine(-0.9 * r + i * 0.36 * r, -0.70 * r, -0.8 * r + i * 0.36 * r, -0.66 * r, stroke(with_alpha(INK, 0.4), 0.02 * r))
+    elif kind == "bicorne":            # fore-and-aft cocked hat (1850s admirals / generals), gold lace, cockade
+        col = rgb(o.get("color", "#15161c"))
+        lace = rgb(o.get("lace", "#e3b23c"))
+        body = skia.Path()
+        body.moveTo(-1.02 * r, -0.70 * r)
+        body.cubicTo(-0.80 * r, -1.10 * r, -0.40 * r, -1.40 * r, 0.0, -1.42 * r)
+        body.cubicTo(0.40 * r, -1.40 * r, 0.80 * r, -1.10 * r, 1.02 * r, -0.70 * r)
+        body.quadTo(0.0, -0.82 * r, -1.02 * r, -0.70 * r)
+        body.close()
+        c.drawPath(body, lin_grad((0, -1.42 * r), (0, -0.7 * r), [mix(col, rgb("#ffffff"), 0.18), col]))
+        edge = skia.Path()
+        edge.moveTo(-1.02 * r, -0.70 * r)
+        edge.cubicTo(-0.80 * r, -1.10 * r, -0.40 * r, -1.40 * r, 0.0, -1.42 * r)
+        edge.cubicTo(0.40 * r, -1.40 * r, 0.80 * r, -1.10 * r, 1.02 * r, -0.70 * r)
+        c.drawPath(edge, stroke(lace, 0.07 * r))
+        c.drawPath(body, stroke(INK, 0.045 * r))
+        c.drawLine(0.18 * r, -1.30 * r, 0.30 * r, -0.86 * r, stroke(lace, 0.06 * r))
+        c.drawCircle(0.24 * r, -1.06 * r, 0.12 * r, fill(rgb(o.get("cockade", "#1a1a20"))))
+        c.drawCircle(0.24 * r, -1.06 * r, 0.12 * r, stroke(lace, 0.03 * r))
+        if o.get("plume"):
+            pl = smooth_path([(0.0, -1.40 * r), (-0.30 * r, -1.62 * r), (0.10 * r, -1.72 * r), (0.38 * r, -1.52 * r)], close=True)
+            c.drawPath(pl, fill(rgb(o.get("plume_col", "#f4f1ea")))); c.drawPath(pl, stroke(INK, 0.03 * r))
+    elif kind == "ranger":             # park ranger's flat-brim campaign hat (pinched "Montana peak")
+        col = rgb(o.get("color", "#8a6f45"))
+        brim = skia.Rect.MakeLTRB(-1.12 * r, -0.78 * r, 1.12 * r, -0.56 * r)
+        c.drawOval(brim, fill(mix(col, rgb("#000000"), 0.12))); c.drawOval(brim, stroke(INK, 0.045 * r))
+        crown = path_from([(-0.52 * r, -0.70 * r), (-0.34 * r, -1.32 * r), (0.0, -1.48 * r), (0.34 * r, -1.32 * r), (0.52 * r, -0.70 * r)])
+        c.drawPath(crown, lin_grad((0, -1.48 * r), (0, -0.7 * r), [mix(col, rgb("#ffffff"), 0.2), col]))
+        c.drawPath(crown, stroke(INK, 0.045 * r))
+        for dx in (-0.17, 0.17):
+            c.drawLine(dx * r, -1.36 * r, dx * 1.7 * r, -0.86 * r, stroke(with_alpha(INK, 0.45), 0.03 * r))
+        c.drawRect(skia.Rect.MakeLTRB(-0.53 * r, -0.86 * r, 0.53 * r, -0.74 * r), fill(rgb(o.get("band", "#3b2a18"))))
     elif kind == "coonskin":
         col = rgb("#7a5634")
         cap = skia.Path(); cap.addArc(skia.Rect.MakeLTRB(-0.72 * r, -1.30 * r, 0.72 * r, -0.30 * r), 180, 180); cap.close()
@@ -384,6 +416,41 @@ def draw_held(c, kind, s, t):
         c.drawPath(bag, lin_grad((0, -1.6 * k), (0, 1.3 * k), [rgb("#d8b98a"), rgb("#a07a46")])); c.drawPath(bag, stroke(INK, 0.15 * k))
         c.drawLine(-0.4 * k, -1.25 * k, 0.4 * k, -1.25 * k, stroke(rgb("#6b4a2b"), 0.22 * k))
         draw_text(c, "£", 0, 0.75 * k, "cap", 1.5 * k, rgb("#5a3d1c"), "center")
+    elif kind == "handcuffs":
+        for dx in (-0.9 * k, 0.9 * k):
+            c.drawCircle(dx, 0.6 * k, 0.75 * k, stroke(rgb("#9aa3ad"), 0.32 * k))
+            c.drawCircle(dx, 0.6 * k, 0.75 * k, stroke(INK, 0.08 * k))
+        sw = 0.3 * math.sin(t * 9)
+        c.drawLine(-0.2 * k, 0.0 + sw, 0.2 * k, 0.0 - sw, stroke(rgb("#c3cad2"), 0.25 * k))
+    elif kind == "telescope":
+        c.save(); c.rotate(-20)
+        for i, (x0, x1, w) in enumerate(((-3.2, -0.8, 0.55), (-0.9, 1.4, 0.68), (1.3, 3.4, 0.82))):
+            rr = skia.Rect.MakeLTRB(x0 * k, -w * k, x1 * k, w * k)
+            c.drawRect(rr, lin_grad((0, -w * k), (0, w * k), [rgb("#e9c46a"), rgb("#9c6f1f")]))
+            c.drawRect(rr, stroke(INK, 0.12 * k))
+        c.drawRect(skia.Rect.MakeLTRB(-0.6 * k, -0.72 * k, 0.4 * k, 0.72 * k), fill(rgb("#3a2414")))
+        c.drawOval(skia.Rect.MakeLTRB(3.2 * k, -0.82 * k, 3.6 * k, 0.82 * k), fill(rgb("#9fd0ea")))
+        c.restore()
+    elif kind == "gavel":
+        c.save(); c.rotate(-30 + 25 * max(0.0, math.sin(t * 6)) * 0)
+        c.drawRect(skia.Rect.MakeLTRB(-0.25 * k, -0.5 * k, 0.25 * k, 3.6 * k), fill(rgb("#7a4b26")))
+        c.drawRect(skia.Rect.MakeLTRB(-0.25 * k, -0.5 * k, 0.25 * k, 3.6 * k), stroke(INK, 0.12 * k))
+        hd = skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-1.5 * k, -1.6 * k, 1.5 * k, -0.4 * k), 0.3 * k, 0.3 * k)
+        c.drawRRect(hd, lin_grad((0, -1.6 * k), (0, -0.4 * k), [rgb("#a26a36"), rgb("#5e3818")]))
+        c.drawRRect(hd, stroke(INK, 0.14 * k))
+        c.restore()
+    elif kind == "potato":
+        pp = smooth_path([(-1.0 * k, 0.1 * k), (-0.5 * k, -0.7 * k), (0.6 * k, -0.6 * k), (1.1 * k, 0.1 * k), (0.4 * k, 0.75 * k), (-0.6 * k, 0.6 * k)], close=True)
+        c.drawPath(pp, lin_grad((0, -0.7 * k), (0, 0.75 * k), [rgb("#d9b47a"), rgb("#a77b45")])); c.drawPath(pp, stroke(INK, 0.12 * k))
+        for i in range(4):
+            c.drawCircle((-0.5 + i * 0.35) * k, (-0.1 + 0.25 * (i % 2)) * k, 0.07 * k, fill(rgb("#7a5530")))
+    elif kind == "flag_usa_small":
+        c.drawLine(0, 0.6 * k, 0, -4.4 * k, stroke(rgb("#6b4a2b"), 0.22 * k))
+        for i in range(7):
+            yy = -4.4 * k + i * 0.32 * k
+            c.drawRect(skia.Rect.MakeXYWH(0, yy, 3.2 * k, 0.32 * k), fill(rgb("#B22234" if i % 2 == 0 else "#FFFFFF")))
+        c.drawRect(skia.Rect.MakeXYWH(0, -4.4 * k, 1.4 * k, 1.28 * k), fill(rgb("#3C3B6E")))
+        c.drawRect(skia.Rect.MakeXYWH(0, -4.4 * k, 3.2 * k, 2.24 * k), stroke(INK, 0.1 * k))
     elif kind == "pitchfork_free":
         pass
     elif kind == "flag_uk_small":

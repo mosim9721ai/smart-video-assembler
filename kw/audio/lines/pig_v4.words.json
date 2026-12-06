@@ -1,0 +1,25 @@
+{
+ "id": "v4",
+ "speaker": "uk",
+ "text": "Fine. We accept.",
+ "voice": "bm_george",
+ "speed": 0.96,
+ "duration": 1.655,
+ "words": [
+  {
+   "w": "Fine.",
+   "s": 0.112,
+   "e": 0.562
+  },
+  {
+   "w": "We",
+   "s": 0.662,
+   "e": 0.762
+  },
+  {
+   "w": "accept.",
+   "s": 0.812,
+   "e": 1.515
+  }
+ ]
+}

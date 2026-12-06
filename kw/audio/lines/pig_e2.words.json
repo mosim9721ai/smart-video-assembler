@@ -1,0 +1,90 @@
+{
+ "id": "e2",
+ "speaker": "N",
+ "text": "The pig belonged to the British Hudson's Bay Company. Soon, British officials came to his farm.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 6.123,
+ "words": [
+  {
+   "w": "The",
+   "s": 0.059,
+   "e": 0.134
+  },
+  {
+   "w": "pig",
+   "s": 0.209,
+   "e": 0.459
+  },
+  {
+   "w": "belonged",
+   "s": 0.509,
+   "e": 0.934
+  },
+  {
+   "w": "to",
+   "s": 0.984,
+   "e": 1.034
+  },
+  {
+   "w": "the",
+   "s": 1.059,
+   "e": 1.109
+  },
+  {
+   "w": "British",
+   "s": 1.159,
+   "e": 1.434
+  },
+  {
+   "w": "Hudson's",
+   "s": 1.484,
+   "e": 1.909
+  },
+  {
+   "w": "Bay",
+   "s": 1.984,
+   "e": 2.234
+  },
+  {
+   "w": "Company.",
+   "s": 2.284,
+   "e": 3.084
+  },
+  {
+   "w": "Soon,",
+   "s": 3.309,
+   "e": 3.859
+  },
+  {
+   "w": "British",
+   "s": 4.034,
+   "e": 4.309
+  },
+  {
+   "w": "officials",
+   "s": 4.359,
+   "e": 4.859
+  },
+  {
+   "w": "came",
+   "s": 4.909,
+   "e": 5.159
+  },
+  {
+   "w": "to",
+   "s": 5.209,
+   "e": 5.284
+  },
+  {
+   "w": "his",
+   "s": 5.309,
+   "e": 5.434
+  },
+  {
+   "w": "farm.",
+   "s": 5.509,
+   "e": 5.973
+  }
+ ]
+}

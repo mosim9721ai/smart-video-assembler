@@ -68,6 +68,18 @@ def draw_flag(c, key, w, h):
     elif key == "japan":                        # Hinomaru (national flag)
         c.drawRect(R(0, 0, w, h), fill(rgb("#FFFFFF")))
         c.drawCircle(w / 2, h / 2, h * 0.3, fill(rgb("#BC002D")))
+    elif key in ("usa", "usa32", "usa33", "usa37", "usa50"):
+        for i in range(13):
+            c.drawRect(R(0, i * h / 13, w, h / 13 + 0.5), fill(rgb("#B22234" if i % 2 == 0 else "#FFFFFF")))
+        cw, ch = w * 0.42, h * 7 / 13
+        c.drawRect(R(0, 0, cw, ch), fill(rgb("#3C3B6E")))
+        if h > 14:
+            rows = [7, 8, 7, 8, 7] if key == "usa37" else [6, 5, 6, 5, 6, 5]
+            mx = max(rows)
+            for r_, n in enumerate(rows):
+                for k_ in range(n):
+                    c.drawCircle((k_ + 0.5 + (mx - n) / 2) / mx * cw, (r_ + 0.5) / len(rows) * ch, max(0.5, h * 0.022),
+                                 fill(rgb("#ffffff")))
     else:
         c.drawRect(R(0, 0, w, h), fill(rgb("#999999")))
 
@@ -714,7 +726,8 @@ def draw_ship_1904(c, x, y, ang, s, kind="predread", t=0.0, moving=True, flag=No
           trawler (small steam trawler: one tall funnel, mast, trailing net warp lines).
     hull: colour override. lamp: masthead light glow (night). sink 0..1: lists, settles, fades in a ring of foam."""
     spec = {"predread": (70, 15, "#1d1f24", "#d9b65a"), "cruiser": (64, 11, "#5c6670", "#c9b27a"),
-            "tboat": (44, 6, "#2a2d33", "#3a3d42"), "trawler": (26, 8, "#3b2a22", "#2b2b2f")}
+            "tboat": (44, 6, "#2a2d33", "#3a3d42"), "trawler": (26, 8, "#3b2a22", "#2b2b2f"),
+            "frigate": (64, 12, "#1c1a18", "#2b2b2f"), "corvette": (52, 10, "#221f1c", "#2b2b2f")}
     L, Wd, hc, fc = spec.get(kind, spec["predread"])
     hc = hull or hc
     if alpha <= 0.01:
@@ -754,7 +767,9 @@ def draw_ship_1904(c, x, y, ang, s, kind="predread", t=0.0, moving=True, flag=No
     hcol = rgb(hc)
     c.drawPath(hp, lin_grad((0, -Wd), (0, Wd), [mix(hcol, rgb("#ffffff"), 0.22), hcol]))
     c.drawPath(hp, stroke(INK, 2.0))
-    if kind == "trawler":
+    if kind in ("frigate", "corvette"):
+        _sail_deck(c, L, Wd, hcol, t, moving, sink)
+    elif kind == "trawler":
         c.drawRRect(rrect(-L * 0.55, -Wd * 0.55, L * 0.75, Wd * 1.1, 3), fill(rgb("#a8743f")))
         c.drawRRect(rrect(-L * 0.55, -Wd * 0.55, L * 0.75, Wd * 1.1, 3), stroke(INK, 1.2))
         c.drawCircle(-L * 0.05, 0, Wd * 0.42, fill(rgb("#c23b22"))); c.drawCircle(-L * 0.05, 0, Wd * 0.42, stroke(INK, 1.2))
@@ -806,6 +821,55 @@ def draw_ship_1904(c, x, y, ang, s, kind="predread", t=0.0, moving=True, flag=No
             fy = y + (hash01(i, "sg") - 0.5) * Wd * s
             r = (8 + 6 * hash01(i, "sr")) * s * fl * fire
             c.drawCircle(fx, fy, r, rad_grad((fx, fy), r, [with_alpha(rgb("#fff3b0"), 0.95), with_alpha(rgb("#ff7a1a"), 0.85), with_alpha(rgb("#c62d17"), 0)], [0, 0.5, 1]))
+
+
+def _sail_deck(c, L, Wd, hcol, t, moving, sink):
+    """1850s steam frigate seen from above: white gun strake with ports, planked deck, funnel, three masts with yards
+    and sails (set and bellied while under way, furled when at anchor), bowsprit."""
+    strake = skia.Path()
+    strake.moveTo(L * 0.92, 0); strake.quadTo(L * 0.58, -Wd * 0.86, L * 0.12, -Wd * 0.86); strake.lineTo(-L * 0.84, -Wd * 0.78)
+    strake.quadTo(-L * 0.95, -Wd * 0.64, -L * 0.95, 0); strake.quadTo(-L * 0.95, Wd * 0.64, -L * 0.84, Wd * 0.78)
+    strake.lineTo(L * 0.12, Wd * 0.86); strake.quadTo(L * 0.58, Wd * 0.86, L * 0.92, 0); strake.close()
+    c.drawPath(strake, fill(rgb("#ece6d6")))
+    for i in range(11):                                   # gun ports along both sides
+        gx = -L * 0.72 + i * L * 0.13
+        for sg in (-1, 1):
+            c.drawRect(skia.Rect.MakeXYWH(gx - 1.6, sg * Wd * 0.80 - 1.3, 3.2, 2.6), fill(INK))
+    deck = skia.Path()
+    deck.moveTo(L * 0.80, 0); deck.quadTo(L * 0.52, -Wd * 0.66, L * 0.10, -Wd * 0.66); deck.lineTo(-L * 0.80, -Wd * 0.58)
+    deck.quadTo(-L * 0.88, -Wd * 0.45, -L * 0.88, 0); deck.quadTo(-L * 0.88, Wd * 0.45, -L * 0.80, Wd * 0.58)
+    deck.lineTo(L * 0.10, Wd * 0.66); deck.quadTo(L * 0.52, Wd * 0.66, L * 0.80, 0); deck.close()
+    c.drawPath(deck, lin_grad((0, -Wd), (0, Wd), [rgb("#c9a774"), rgb("#9f7d4c")]))
+    for j in range(-2, 3):                                # planking
+        c.drawLine(-L * 0.82, j * Wd * 0.2, L * 0.62, j * Wd * 0.2, stroke(with_alpha(rgb("#6b4c2a"), 0.45), 0.8))
+    c.drawPath(deck, stroke(INK, 1.1))
+    c.drawLine(L * 0.92, 0, L * 1.42, 0, stroke(rgb("#5a3d22"), 2.2))          # bowsprit + jib boom
+    c.drawLine(L * 1.42, 0, L * 0.30, 0, stroke(with_alpha(rgb("#2a1d12"), 0.6), 0.8))
+    if moving:
+        jib = path_from([(L * 1.40, 0), (L * 0.70, -Wd * 0.25), (L * 0.70, Wd * 0.85)])
+        c.drawPath(jib, fill(with_alpha(rgb("#f6f1e2"), 0.92))); c.drawPath(jib, stroke(with_alpha(INK, 0.7), 0.9))
+    fx = -L * 0.02                                        # funnel between fore and main mast
+    c.drawOval(skia.Rect.MakeLTRB(fx - Wd * 0.34, -Wd * 0.30, fx + Wd * 0.34, Wd * 0.30), fill(rgb("#2b2b2f")))
+    c.drawOval(skia.Rect.MakeLTRB(fx - Wd * 0.34, -Wd * 0.30, fx + Wd * 0.34, Wd * 0.30), stroke(INK, 1.0))
+    c.drawOval(skia.Rect.MakeLTRB(fx - Wd * 0.20, -Wd * 0.17, fx + Wd * 0.20, Wd * 0.17), fill(INK))
+    billow = 0.5 + 0.5 * math.sin(t * 1.7)
+    for mx, span in ((L * 0.42, 1.55), (-L * 0.25, 1.75), (-L * 0.66, 1.35)):
+        half = Wd * span
+        if moving:                                        # square sails set, bellied forward
+            for k_, off in enumerate((-2.6, 2.4)):
+                sp = skia.Path()
+                y0, y1 = -half * (1 - 0.08 * k_), half * (1 - 0.08 * k_)
+                bx = mx + off + (5.5 + 1.5 * billow)
+                sp.moveTo(mx + off, y0); sp.quadTo(bx, 0, mx + off, y1)
+                sp.lineTo(mx + off - 3.0, y1 * 0.96); sp.quadTo(bx - 3.0, 0, mx + off - 3.0, y0 * 0.96); sp.close()
+                c.drawPath(sp, lin_grad((mx, y0), (mx, y1), [rgb("#fbf8ee"), rgb("#ddd5c0"), rgb("#fbf8ee")], [0, 0.5, 1]))
+                c.drawPath(sp, stroke(with_alpha(INK, 0.65), 0.8))
+        else:                                             # yards squared, sails furled
+            c.drawLine(mx, -half, mx, half, stroke(rgb("#4a3420"), 2.2))
+            c.drawLine(mx + 1.3, -half * 0.92, mx + 1.3, half * 0.92, stroke(rgb("#efe7d2"), 1.6))
+        c.drawCircle(mx, 0, 2.4, fill(rgb("#3a2716"))); c.drawCircle(mx, 0, 2.4, stroke(INK, 0.8))
+    for i in range(3):                                    # stays fore and aft
+        c.drawLine(L * 0.42 - i * L * 0.5, 0, L * 0.42 - i * L * 0.5 - L * 0.3, 0, stroke(with_alpha(INK, 0.4), 0.6))
 
 
 def ov_fleet(mv, c, pr, t, cam, p):
@@ -1027,3 +1091,76 @@ def ov_icons28(mv, c, pr, t, cam, p):
         x, y = mv.proj(cam, lo, la)
         draw_ship_1904(c, x, y, math.radians(p.get("angle", 0) + 20 * (hash01(i, "an") - 0.5)), s * k, "predread",
                        t + i, True, p.get("flag"), p.get("hull", "#4d555e"), 0.0, 0.0, 0.0, a_out)
+
+
+
+def ov_aim(mv, c, pr, t, cam, p):
+    """Guns trained on a target: dashed lines grow from each source to dst, a pulsing reticle locks on.
+    p: srcs [(lon,lat)], dst (lon,lat), color, grow (s), r (reticle px)."""
+    a_in, a_out = _fade(pr, t, 0.15, 0.3)
+    if a_out <= 0:
+        return
+    te = t - pr["t0"]
+    col = rgb(p.get("color", "#ff3b3b"))
+    dx, dy = _P(mv, cam, p["dst"])
+    for i, sll in enumerate(p["srcs"]):
+        sx, sy = _P(mv, cam, sll)
+        u = ease("out", clamp((te - i * p.get("stagger", 0.08)) / p.get("grow", 0.5)))
+        if u <= 0:
+            continue
+        ex, ey = lerp(sx, dx, u), lerp(sy, dy, u)
+        pe = stroke(with_alpha(col, 0.9 * a_out), 4)
+        pe.setPathEffect(skia.DashPathEffect.Make([16, 10], -te * 60))
+        c.drawLine(sx, sy, ex, ey, stroke(with_alpha(rgb("#000000"), 0.35 * a_out), 7))
+        c.drawLine(sx, sy, ex, ey, pe)
+        c.drawCircle(sx, sy, 7, fill(with_alpha(col, a_out)))
+    lock = clamp((te - p.get("grow", 0.5)) / 0.25)
+    if lock > 0:
+        r = p.get("r", 70) * (1.6 - 0.6 * ease("out", lock)) * (1 + 0.06 * math.sin(t * 10))
+        a = a_out * lock
+        c.drawCircle(dx, dy, r, stroke(with_alpha(rgb("#000000"), 0.35 * a), 9))
+        c.drawCircle(dx, dy, r, stroke(with_alpha(col, a), 5))
+        c.drawCircle(dx, dy, r * 0.45, stroke(with_alpha(col, a), 3))
+        for k_ in range(4):
+            an = k_ * math.pi / 2 + t * 0.8
+            c.drawLine(dx + math.cos(an) * r * 0.7, dy + math.sin(an) * r * 0.7, dx + math.cos(an) * r * 1.3,
+                       dy + math.sin(an) * r * 1.3, stroke(with_alpha(col, a), 5))
+
+
+def draw_fieldgun(c, x, y, ang, s, alpha=1.0, fire=0.0):
+    """Top-down 1850s field gun: two wheels, trail, bronze barrel pointing along ang."""
+    c.save(); c.translate(x, y); c.rotate(math.degrees(ang)); c.scale(s, s)
+    if alpha < 0.999:
+        c.saveLayerAlpha(None, int(255 * alpha))
+    sh = fill(with_alpha(rgb("#000000"), 0.3)); blur(sh, 2.5)
+    c.drawRect(skia.Rect.MakeLTRB(-22, -12, 22, 12), sh)
+    c.drawLine(-24, 0, 0, 0, stroke(rgb("#5b3d22"), 7))                       # trail
+    c.drawLine(-24, 0, 0, 0, stroke(INK, 1.2))
+    for sg in (-1, 1):                                                          # wheels
+        c.drawRRect(rrect(-6, sg * 11 - 2.5, 12, 5, 2), fill(rgb("#3a2716")))
+        c.drawRRect(rrect(-6, sg * 11 - 2.5, 12, 5, 2), stroke(INK, 1.0))
+    c.drawLine(-2, -11, -2, 11, stroke(rgb("#4a3420"), 3))                      # axle
+    barrel = path_from([(-8, -3.6), (20, -2.6), (20, 2.6), (-8, 3.6)])
+    c.drawPath(barrel, lin_grad((0, -3.6), (0, 3.6), [rgb("#e0b25a"), rgb("#8f6420")]))
+    c.drawPath(barrel, stroke(INK, 1.1))
+    if fire > 0:
+        c.drawCircle(26, 0, 9 * fire, fill(with_alpha(rgb("#fff3b0"), fire)))
+    if alpha < 0.999:
+        c.restore()
+    c.restore()
+
+
+def ov_fieldguns(mv, c, pr, t, cam, p):
+    """Field guns standing at map points, aimed at `aim` (lon,lat). p: pts, aim, size, stagger."""
+    a_in, a_out = _fade(pr, t, 0.2, 0.3)
+    if a_out <= 0:
+        return
+    s = p.get("size", 1.0) * _zs(cam, p)
+    ax, ay = _P(mv, cam, p["aim"]) if p.get("aim") else (None, None)
+    for i, ll in enumerate(p["pts"]):
+        pop = 1.0 if pr["instant"] else ease_out_back(clamp((t - pr["t0"] - i * p.get("stagger", 0.06)) / 0.3), 2.0)
+        if pop <= 0:
+            continue
+        x, y = _P(mv, cam, ll)
+        ang = math.atan2(ay - y, ax - x) if ax is not None else math.radians(p.get("angle", 0))
+        draw_fieldgun(c, x, y, ang, s * pop, a_out)

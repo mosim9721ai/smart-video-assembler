@@ -1,0 +1,80 @@
+{
+ "id": "v2",
+ "speaker": "N",
+ "text": "October, eighteen seventy-two. The border would run through Haro Strait. The islands were American.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 6.337,
+ "words": [
+  {
+   "w": "October,",
+   "s": 0.148,
+   "e": 0.673
+  },
+  {
+   "w": "eighteen",
+   "s": 0.823,
+   "e": 1.148
+  },
+  {
+   "w": "seventy-two.",
+   "s": 1.198,
+   "e": 2.173
+  },
+  {
+   "w": "The",
+   "s": 2.398,
+   "e": 2.448
+  },
+  {
+   "w": "border",
+   "s": 2.523,
+   "e": 2.773
+  },
+  {
+   "w": "would",
+   "s": 2.823,
+   "e": 2.948
+  },
+  {
+   "w": "run",
+   "s": 3.023,
+   "e": 3.273
+  },
+  {
+   "w": "through",
+   "s": 3.348,
+   "e": 3.548
+  },
+  {
+   "w": "Haro",
+   "s": 3.598,
+   "e": 3.923
+  },
+  {
+   "w": "Strait.",
+   "s": 3.998,
+   "e": 4.623
+  },
+  {
+   "w": "The",
+   "s": 4.748,
+   "e": 4.848
+  },
+  {
+   "w": "islands",
+   "s": 4.998,
+   "e": 5.373
+  },
+  {
+   "w": "were",
+   "s": 5.423,
+   "e": 5.523
+  },
+  {
+   "w": "American.",
+   "s": 5.573,
+   "e": 6.187
+  }
+ ]
+}

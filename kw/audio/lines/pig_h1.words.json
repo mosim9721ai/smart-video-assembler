@@ -1,0 +1,40 @@
+{
+ "id": "h1",
+ "speaker": "cutlar",
+ "text": "Your pig was eating my potatoes!",
+ "voice": "am_puck",
+ "speed": 1.08,
+ "duration": 1.714,
+ "words": [
+  {
+   "w": "Your",
+   "s": 0.033,
+   "e": 0.133
+  },
+  {
+   "w": "pig",
+   "s": 0.183,
+   "e": 0.358
+  },
+  {
+   "w": "was",
+   "s": 0.383,
+   "e": 0.458
+  },
+  {
+   "w": "eating",
+   "s": 0.533,
+   "e": 0.683
+  },
+  {
+   "w": "my",
+   "s": 0.708,
+   "e": 0.833
+  },
+  {
+   "w": "potatoes!",
+   "s": 0.883,
+   "e": 1.664
+  }
+ ]
+}

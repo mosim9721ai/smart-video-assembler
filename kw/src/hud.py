@@ -398,6 +398,8 @@ def draw_icon(c, icon, x, y, r, col, t):
         for k in (1, 2):
             arc = skia.Path(); arc.addArc(skia.Rect.MakeXYWH(x - r * 0.5 * k - r * 0.2, y - r * 0.5 * k - r * 0.4, r * (1 * k + 0.4), r * (1 * k + 0.4)), -60, 120)
             c.drawPath(arc, stroke(col, r * 0.15))
+    elif len(icon) == 1:                      # a single letter, e.g. poll options "A" / "B"
+        draw_text(c, icon, x, y + r * 0.62, "cap", r * 1.75, col, "center")
     else:
         c.drawCircle(x, y, r * 0.6, fill(col))
 

@@ -1,0 +1,105 @@
+{
+ "id": "b3",
+ "speaker": "N",
+ "text": "By late August: four hundred sixty-one Americans and fourteen cannons, against five British warships and over two thousand men.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 8.096,
+ "words": [
+  {
+   "w": "By",
+   "s": 0.034,
+   "e": 0.184
+  },
+  {
+   "w": "late",
+   "s": 0.234,
+   "e": 0.459
+  },
+  {
+   "w": "August:",
+   "s": 0.584,
+   "e": 1.234
+  },
+  {
+   "w": "four",
+   "s": 1.409,
+   "e": 1.584
+  },
+  {
+   "w": "hundred",
+   "s": 1.634,
+   "e": 1.959
+  },
+  {
+   "w": "sixty-one",
+   "s": 2.034,
+   "e": 2.509
+  },
+  {
+   "w": "Americans",
+   "s": 2.559,
+   "e": 3.184
+  },
+  {
+   "w": "and",
+   "s": 3.234,
+   "e": 3.309
+  },
+  {
+   "w": "fourteen",
+   "s": 3.384,
+   "e": 3.809
+  },
+  {
+   "w": "cannons,",
+   "s": 3.884,
+   "e": 4.634
+  },
+  {
+   "w": "against",
+   "s": 4.804,
+   "e": 5.129
+  },
+  {
+   "w": "five",
+   "s": 5.229,
+   "e": 5.579
+  },
+  {
+   "w": "British",
+   "s": 5.629,
+   "e": 5.879
+  },
+  {
+   "w": "warships",
+   "s": 5.954,
+   "e": 6.479
+  },
+  {
+   "w": "and",
+   "s": 6.529,
+   "e": 6.604
+  },
+  {
+   "w": "over",
+   "s": 6.654,
+   "e": 6.829
+  },
+  {
+   "w": "two",
+   "s": 6.929,
+   "e": 7.104
+  },
+  {
+   "w": "thousand",
+   "s": 7.154,
+   "e": 7.554
+  },
+  {
+   "w": "men.",
+   "s": 7.604,
+   "e": 7.956
+  }
+ ]
+}

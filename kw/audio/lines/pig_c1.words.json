@@ -1,0 +1,70 @@
+{
+ "id": "c1",
+ "speaker": "N",
+ "text": "Eighteen fifty-nine. San Juan Island, right between America and British Vancouver Island.",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "duration": 5.974,
+ "words": [
+  {
+   "w": "Eighteen",
+   "s": 0.173,
+   "e": 0.523
+  },
+  {
+   "w": "fifty-nine.",
+   "s": 0.598,
+   "e": 1.598
+  },
+  {
+   "w": "San",
+   "s": 1.773,
+   "e": 1.898
+  },
+  {
+   "w": "Juan",
+   "s": 1.948,
+   "e": 2.273
+  },
+  {
+   "w": "Island,",
+   "s": 2.423,
+   "e": 2.873
+  },
+  {
+   "w": "right",
+   "s": 2.998,
+   "e": 3.248
+  },
+  {
+   "w": "between",
+   "s": 3.298,
+   "e": 3.573
+  },
+  {
+   "w": "America",
+   "s": 3.623,
+   "e": 4.148
+  },
+  {
+   "w": "and",
+   "s": 4.223,
+   "e": 4.298
+  },
+  {
+   "w": "British",
+   "s": 4.348,
+   "e": 4.623
+  },
+  {
+   "w": "Vancouver",
+   "s": 4.673,
+   "e": 5.248
+  },
+  {
+   "w": "Island.",
+   "s": 5.398,
+   "e": 5.824
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "v3",
+ "speaker": "usa",
+ "text": "Told you so!",
+ "voice": "am_puck",
+ "speed": 1.04,
+ "duration": 1.023,
+ "words": [
+  {
+   "w": "Told",
+   "s": 0.033,
+   "e": 0.208
+  },
+  {
+   "w": "you",
+   "s": 0.233,
+   "e": 0.308
+  },
+  {
+   "w": "so!",
+   "s": 0.358,
+   "e": 0.853
+  }
+ ]
+}
