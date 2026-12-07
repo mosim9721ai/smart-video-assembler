@@ -264,6 +264,7 @@ def build(ep_id):
               sfx=sfx, shakes=shakes, fx=fxs, music=music, captions=caps, speakers=speakers,
               cues=list(ctx.cues.values()), env=env, words=ctx.words, bubble_lines=bubble_lines,
               speaker_names=speaker_names, caption_size=getattr(tl_mod, "CAPTION_SIZE", 78),
+              caption_accent=tuple(w.upper() for w in getattr(tl_mod, "CAPTION_ACCENT", ())),
               lines={l[0]: dict(speaker=l[1], text=l[2]) for l in ctx.ep.LINES})
     out = ROOT / f"build/{ep_id}_timeline.pkl"
     out.parent.mkdir(parents=True, exist_ok=True)

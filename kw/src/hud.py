@@ -245,7 +245,48 @@ def speech_bubble(c, t, cue, words, ax, ay, r, name, color="#FFD45A", side="auto
     c.restore()
 
 
+def draw_captions_word(c, tl, t):
+    """One big word at a time (short-form story style): heavy white caps, thick dark outline, a quick pop on each
+    word; numbers and words listed in tl["caption_accent"] turn gold. Bubble lines are not captioned twice."""
+    skip = tl.get("bubble_lines", ())
+    if any(pr["t0"] <= t <= pr["t1"] and pr["p"].get("nocap") for pr in tl["hud"]):
+        return
+    accent = set(tl.get("caption_accent", ()))
+    for ch in tl["captions"]:
+        if ch["line"] in skip or not (ch["t0"] <= t < ch["t1"] + 0.25):
+            continue
+        cur = None
+        for i, w in enumerate(ch["words"]):
+            nxt = ch["words"][i + 1]["s"] if i + 1 < len(ch["words"]) else w["e"] + 0.25
+            if w["s"] - 0.04 <= t < nxt - 0.04:
+                cur = w
+                break
+        if cur is None:
+            continue
+        txt = cur["w"].upper()
+        size = tl.get("caption_size", 118)
+        while text_width(txt, "cap", size) + 2.0 * len(txt) > 900 and size > 60:
+            size -= 4
+        k = clamp((t - (cur["s"] - 0.04)) / 0.12)
+        sc = 0.72 + 0.28 * ease_out_back(k, 2.6)
+        bare = "".join(ch_ for ch_ in txt if ch_.isalnum() or ch_ in "$,'-")
+        gold = any(ch_.isdigit() for ch_ in bare) or bare.strip(",'") in accent
+        col = PREMIUM_ACCENT if gold else rgb("#FFFFFF")
+        tw = text_width(txt, "cap", size) + 2.0 * (len(txt) - 1)
+        cx = CAP_CX + 40
+        c.save()
+        c.translate(cx, CAP_Y - size * 0.32)
+        c.scale(sc, sc)
+        c.rotate(-2.0)
+        draw_text(c, txt, -tw / 2, size * 0.32, "cap", size, col, spacing=2.0, outline=PREMIUM_INK,
+                  outline_w=size * 0.11, shadow=(with_alpha(rgb("#000000"), 0.6), 0, size * 0.08, 8))
+        c.restore()
+        return
+
+
 def draw_captions(c, tl, t):
+    if tl.get("caption_style") == "word":
+        return draw_captions_word(c, tl, t)
     if tl.get("caption_style") == "premium":
         return draw_captions_premium(c, tl, t)
     if tl.get("caption_style") == "box":

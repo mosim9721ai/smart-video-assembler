@@ -1,0 +1,45 @@
+{
+ "id": "h2",
+ "speaker": "official",
+ "text": "Your ideas are too strange, General. Retire.",
+ "voice": "bm_daniel",
+ "speed": 1.02,
+ "duration": 3.258,
+ "words": [
+  {
+   "w": "Your",
+   "s": 0.087,
+   "e": 0.212
+  },
+  {
+   "w": "ideas",
+   "s": 0.262,
+   "e": 0.687
+  },
+  {
+   "w": "are",
+   "s": 0.737,
+   "e": 0.837
+  },
+  {
+   "w": "too",
+   "s": 0.912,
+   "e": 1.087
+  },
+  {
+   "w": "strange,",
+   "s": 1.137,
+   "e": 1.637
+  },
+  {
+   "w": "General.",
+   "s": 1.732,
+   "e": 2.232
+  },
+  {
+   "w": "Retire.",
+   "s": 2.442,
+   "e": 3.138
+  }
+ ]
+}

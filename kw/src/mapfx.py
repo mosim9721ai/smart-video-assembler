@@ -80,6 +80,32 @@ def draw_flag(c, key, w, h):
                 for k_ in range(n):
                     c.drawCircle((k_ + 0.5 + (mx - n) / 2) / mx * cw, (r_ + 0.5) / len(rows) * ch, max(0.5, h * 0.022),
                                  fill(rgb("#ffffff")))
+    elif key == "usa48":                        # 1912-1959: 48 stars in 6 rows of 8
+        for i in range(13):
+            c.drawRect(R(0, i * h / 13, w, h / 13 + 0.5), fill(rgb("#B22234" if i % 2 == 0 else "#FFFFFF")))
+        cw, ch = w * 0.42, h * 7 / 13
+        c.drawRect(R(0, 0, cw, ch), fill(rgb("#3C3B6E")))
+        if h > 14:
+            for r_ in range(6):
+                for k_ in range(8):
+                    c.drawCircle((k_ + 0.5) / 8 * cw, (r_ + 0.5) / 6 * ch, max(0.5, h * 0.02), fill(rgb("#ffffff")))
+    elif key == "canada44":                     # Canadian Red Ensign (1921-57), simplified shield of arms
+        c.drawRect(R(0, 0, w, h), fill(rgb("#D52B1E")))
+        c.save(); c.translate(0, 0)
+        draw_flag(c, "uk", w * 0.5, h * 0.5)
+        c.restore()
+        sx, sy, sw, sh = w * 0.66, h * 0.28, w * 0.2, h * 0.46
+        shield = skia.Path()
+        shield.moveTo(sx, sy); shield.lineTo(sx + sw, sy); shield.lineTo(sx + sw, sy + sh * 0.6)
+        shield.quadTo(sx + sw, sy + sh, sx + sw / 2, sy + sh); shield.quadTo(sx, sy + sh, sx, sy + sh * 0.6); shield.close()
+        c.drawPath(shield, fill(rgb("#f4f1e6")))
+        c.save(); c.clipPath(shield, doAntiAlias=True)
+        c.drawRect(R(sx, sy, sw / 2, sh * 0.32), fill(rgb("#C8102E"))); c.drawRect(R(sx + sw / 2, sy, sw / 2, sh * 0.32), fill(rgb("#E8B923")))
+        c.drawRect(R(sx, sy + sh * 0.32, sw / 2, sh * 0.3), fill(rgb("#1d4fa8"))); c.drawRect(R(sx + sw / 2, sy + sh * 0.32, sw / 2, sh * 0.3), fill(rgb("#2a62c9")))
+        for k_ in range(3):
+            c.drawCircle(sx + sw * (0.25 + 0.25 * k_), sy + sh * 0.8, sw * 0.1, fill(rgb("#2f8a3a")))
+        c.restore()
+        c.drawPath(shield, stroke(rgb("#7a1a14"), max(0.6, h * 0.015)))
     else:
         c.drawRect(R(0, 0, w, h), fill(rgb("#999999")))
 

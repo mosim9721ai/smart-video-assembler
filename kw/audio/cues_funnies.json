@@ -1,0 +1,153 @@
+{
+ "id": "funnies",
+ "total": 82.399,
+ "cues": [
+  {
+   "id": "h1",
+   "speaker": "N",
+   "start": 0.12,
+   "end": 5.795,
+   "pause": 0.1
+  },
+  {
+   "id": "h2",
+   "speaker": "official",
+   "start": 5.895,
+   "end": 9.153,
+   "pause": 0.12
+  },
+  {
+   "id": "h3",
+   "speaker": "N",
+   "start": 9.273,
+   "end": 13.326,
+   "pause": 0.06
+  },
+  {
+   "id": "h4",
+   "speaker": "N",
+   "start": 13.386,
+   "end": 15.669,
+   "pause": 0.04
+  },
+  {
+   "id": "h5",
+   "speaker": "churchill",
+   "start": 15.709,
+   "end": 17.321,
+   "pause": 0.2
+  },
+  {
+   "id": "w1",
+   "speaker": "N",
+   "start": 17.521,
+   "end": 22.64,
+   "pause": 0.08
+  },
+  {
+   "id": "w2",
+   "speaker": "N",
+   "start": 22.72,
+   "end": 24.663,
+   "pause": 0.12
+  },
+  {
+   "id": "w3",
+   "speaker": "N",
+   "start": 24.783,
+   "end": 31.77,
+   "pause": 0.1
+  },
+  {
+   "id": "w4",
+   "speaker": "N",
+   "start": 31.87,
+   "end": 35.913,
+   "pause": 0.06
+  },
+  {
+   "id": "w5",
+   "speaker": "N",
+   "start": 35.973,
+   "end": 40.349,
+   "pause": 0.14
+  },
+  {
+   "id": "w6",
+   "speaker": "N",
+   "start": 40.489,
+   "end": 42.772,
+   "pause": 0.12
+  },
+  {
+   "id": "a1",
+   "speaker": "N",
+   "start": 42.892,
+   "end": 45.671,
+   "pause": 0.04
+  },
+  {
+   "id": "a2",
+   "speaker": "usa",
+   "start": 45.711,
+   "end": 47.413,
+   "pause": 0.22
+  },
+  {
+   "id": "d1",
+   "speaker": "N",
+   "start": 47.633,
+   "end": 52.661,
+   "pause": 0.06
+  },
+  {
+   "id": "d2",
+   "speaker": "german",
+   "start": 52.721,
+   "end": 53.941,
+   "pause": 0.1
+  },
+  {
+   "id": "d3",
+   "speaker": "N",
+   "start": 54.041,
+   "end": 58.549,
+   "pause": 0.18
+  },
+  {
+   "id": "k1",
+   "speaker": "N",
+   "start": 58.729,
+   "end": 65.276,
+   "pause": 0.12
+  },
+  {
+   "id": "k2",
+   "speaker": "N",
+   "start": 65.396,
+   "end": 71.189,
+   "pause": 0.18
+  },
+  {
+   "id": "k3",
+   "speaker": "N",
+   "start": 71.369,
+   "end": 75.031,
+   "pause": 0.14
+  },
+  {
+   "id": "x1",
+   "speaker": "N",
+   "start": 75.171,
+   "end": 79.479,
+   "pause": 0.3
+  },
+  {
+   "id": "x2",
+   "speaker": "N",
+   "start": 79.779,
+   "end": 81.699,
+   "pause": 0.7
+  }
+ ]
+}

@@ -50,6 +50,9 @@ def flag_texture(key):
             vx, hy, ww = 0.40, 0.50, 0.15
             c.drawRect(R(vx - ww / 2, 0, ww, 1), P(C("#FFFFFF")))
             c.drawRect(R(0, hy - ww / 2, 1, ww), P(C("#FFFFFF")))
+    elif key == "fieldgrey":                           # WW2 German soldier: plain field-grey, deliberately no symbol
+        c.drawRect(R(0, 0, 1, 1), P(C("#7c8072")))
+        c.drawRect(R(0, 0.47, 1, 0.06), P(C("#6a6e61")))
     elif key == "germany":
         for i, h in enumerate(["#000000", "#DD0000", "#FFCE00"]):
             c.drawRect(R(0, i / 3, 1, 1 / 3 + 0.002), P(C(h)))

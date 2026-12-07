@@ -1,0 +1,75 @@
+{
+ "id": "x1",
+ "speaker": "N",
+ "text": "Today, the British Army still has tanks that lay bridges and clear mines.",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "duration": 4.309,
+ "words": [
+  {
+   "w": "Today,",
+   "s": 0.055,
+   "e": 0.53
+  },
+  {
+   "w": "the",
+   "s": 0.63,
+   "e": 0.68
+  },
+  {
+   "w": "British",
+   "s": 0.73,
+   "e": 0.98
+  },
+  {
+   "w": "Army",
+   "s": 1.13,
+   "e": 1.38
+  },
+  {
+   "w": "still",
+   "s": 1.43,
+   "e": 1.655
+  },
+  {
+   "w": "has",
+   "s": 1.705,
+   "e": 1.855
+  },
+  {
+   "w": "tanks",
+   "s": 1.93,
+   "e": 2.255
+  },
+  {
+   "w": "that",
+   "s": 2.28,
+   "e": 2.38
+  },
+  {
+   "w": "lay",
+   "s": 2.43,
+   "e": 2.58
+  },
+  {
+   "w": "bridges",
+   "s": 2.655,
+   "e": 3.155
+  },
+  {
+   "w": "and",
+   "s": 3.205,
+   "e": 3.28
+  },
+  {
+   "w": "clear",
+   "s": 3.33,
+   "e": 3.555
+  },
+  {
+   "w": "mines.",
+   "s": 3.605,
+   "e": 4.139
+  }
+ ]
+}

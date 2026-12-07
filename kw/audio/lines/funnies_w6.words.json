@@ -1,0 +1,35 @@
+{
+ "id": "w6",
+ "speaker": "N",
+ "text": "Soldiers called them Hobart's Funnies.",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "duration": 2.283,
+ "words": [
+  {
+   "w": "Soldiers",
+   "s": 0.105,
+   "e": 0.58
+  },
+  {
+   "w": "called",
+   "s": 0.63,
+   "e": 0.88
+  },
+  {
+   "w": "them",
+   "s": 0.905,
+   "e": 1.055
+  },
+  {
+   "w": "Hobart's",
+   "s": 1.105,
+   "e": 1.58
+  },
+  {
+   "w": "Funnies.",
+   "s": 1.655,
+   "e": 2.283
+  }
+ ]
+}

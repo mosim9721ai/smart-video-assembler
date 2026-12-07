@@ -1,0 +1,40 @@
+{
+ "id": "x2",
+ "speaker": "N",
+ "text": "Not bad for a lance corporal.",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "duration": 1.92,
+ "words": [
+  {
+   "w": "Not",
+   "s": 0.08,
+   "e": 0.33
+  },
+  {
+   "w": "bad",
+   "s": 0.38,
+   "e": 0.655
+  },
+  {
+   "w": "for",
+   "s": 0.705,
+   "e": 0.83
+  },
+  {
+   "w": "a",
+   "s": 0.83,
+   "e": 0.88
+  },
+  {
+   "w": "lance",
+   "s": 0.93,
+   "e": 1.205
+  },
+  {
+   "w": "corporal.",
+   "s": 1.255,
+   "e": 1.92
+  }
+ ]
+}

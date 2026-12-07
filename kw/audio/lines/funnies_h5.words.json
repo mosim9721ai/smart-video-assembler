@@ -1,0 +1,30 @@
+{
+ "id": "h5",
+ "speaker": "churchill",
+ "text": "Bring that man back!",
+ "voice": "bm_lewis",
+ "speed": 0.92,
+ "duration": 1.612,
+ "words": [
+  {
+   "w": "Bring",
+   "s": 0.091,
+   "e": 0.366
+  },
+  {
+   "w": "that",
+   "s": 0.416,
+   "e": 0.666
+  },
+  {
+   "w": "man",
+   "s": 0.741,
+   "e": 1.041
+  },
+  {
+   "w": "back!",
+   "s": 1.091,
+   "e": 1.472
+  }
+ ]
+}

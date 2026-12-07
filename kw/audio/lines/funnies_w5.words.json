@@ -1,0 +1,65 @@
+{
+ "id": "w5",
+ "speaker": "N",
+ "text": "And one that fires a forty-pound bomb, nicknamed the flying dustbin.",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "duration": 4.377,
+ "words": [
+  {
+   "w": "And",
+   "s": 0.148,
+   "e": 0.223
+  },
+  {
+   "w": "one",
+   "s": 0.273,
+   "e": 0.448
+  },
+  {
+   "w": "that",
+   "s": 0.498,
+   "e": 0.648
+  },
+  {
+   "w": "fires",
+   "s": 0.723,
+   "e": 1.048
+  },
+  {
+   "w": "a",
+   "s": 1.073,
+   "e": 1.123
+  },
+  {
+   "w": "forty-pound",
+   "s": 1.223,
+   "e": 1.898
+  },
+  {
+   "w": "bomb,",
+   "s": 1.973,
+   "e": 2.548
+  },
+  {
+   "w": "nicknamed",
+   "s": 2.698,
+   "e": 3.098
+  },
+  {
+   "w": "the",
+   "s": 3.123,
+   "e": 3.173
+  },
+  {
+   "w": "flying",
+   "s": 3.248,
+   "e": 3.673
+  },
+  {
+   "w": "dustbin.",
+   "s": 3.723,
+   "e": 4.267
+  }
+ ]
+}

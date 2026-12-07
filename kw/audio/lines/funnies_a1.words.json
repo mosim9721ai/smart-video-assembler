@@ -1,0 +1,55 @@
+{
+ "id": "a1",
+ "speaker": "N",
+ "text": "The Americans looked at them, and took just one.",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "duration": 2.779,
+ "words": [
+  {
+   "w": "The",
+   "s": 0.055,
+   "e": 0.155
+  },
+  {
+   "w": "Americans",
+   "s": 0.205,
+   "e": 0.78
+  },
+  {
+   "w": "looked",
+   "s": 0.83,
+   "e": 1.005
+  },
+  {
+   "w": "at",
+   "s": 1.055,
+   "e": 1.13
+  },
+  {
+   "w": "them,",
+   "s": 1.18,
+   "e": 1.505
+  },
+  {
+   "w": "and",
+   "s": 1.63,
+   "e": 1.705
+  },
+  {
+   "w": "took",
+   "s": 1.755,
+   "e": 1.955
+  },
+  {
+   "w": "just",
+   "s": 2.005,
+   "e": 2.28
+  },
+  {
+   "w": "one.",
+   "s": 2.33,
+   "e": 2.709
+  }
+ ]
+}

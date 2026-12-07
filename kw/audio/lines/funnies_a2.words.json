@@ -1,0 +1,40 @@
+{
+ "id": "a2",
+ "speaker": "usa",
+ "text": "We'll take the swimming one. Thanks.",
+ "voice": "am_puck",
+ "speed": 1.06,
+ "duration": 1.701,
+ "words": [
+  {
+   "w": "We'll",
+   "s": 0.054,
+   "e": 0.154
+  },
+  {
+   "w": "take",
+   "s": 0.204,
+   "e": 0.379
+  },
+  {
+   "w": "the",
+   "s": 0.404,
+   "e": 0.454
+  },
+  {
+   "w": "swimming",
+   "s": 0.504,
+   "e": 0.779
+  },
+  {
+   "w": "one.",
+   "s": 0.829,
+   "e": 1.004
+  },
+  {
+   "w": "Thanks.",
+   "s": 1.104,
+   "e": 1.621
+  }
+ ]
+}

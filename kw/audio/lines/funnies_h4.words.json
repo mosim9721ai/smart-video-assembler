@@ -1,0 +1,40 @@
+{
+ "id": "h4",
+ "speaker": "N",
+ "text": "Until Winston Churchill heard about it.",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "duration": 2.283,
+ "words": [
+  {
+   "w": "Until",
+   "s": 0.144,
+   "e": 0.419
+  },
+  {
+   "w": "Winston",
+   "s": 0.494,
+   "e": 0.869
+  },
+  {
+   "w": "Churchill",
+   "s": 0.919,
+   "e": 1.344
+  },
+  {
+   "w": "heard",
+   "s": 1.419,
+   "e": 1.594
+  },
+  {
+   "w": "about",
+   "s": 1.619,
+   "e": 1.894
+  },
+  {
+   "w": "it.",
+   "s": 1.944,
+   "e": 2.283
+  }
+ ]
+}

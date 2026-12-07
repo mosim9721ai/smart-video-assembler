@@ -119,6 +119,35 @@ def draw_hat(c, kind, r, facing, opts=None):
         c.drawPath(dome, stroke(INK, 0.045 * r))
         c.drawOval(brim, stroke(INK, 0.045 * r))
         c.drawLine(-0.72 * r, -0.66 * r, -0.62 * r, 0.10 * r, stroke(rgb("#4a3a22"), 0.05 * r))   # chin strap hint
+    elif kind == "stahlhelm":         # WW2 German steel helmet (plain, no decals)
+        col = rgb(o.get("color", "#5b6152"))
+        shell = smooth_path([(-0.92 * r, -0.50 * r), (-0.86 * r, -0.86 * r), (-0.55 * r, -1.22 * r), (0.0, -1.32 * r),
+                             (0.55 * r, -1.22 * r), (0.86 * r, -0.86 * r), (0.98 * r, -0.62 * r), (1.04 * r, -0.50 * r),
+                             (0.70 * r, -0.62 * r), (-0.60 * r, -0.62 * r)], close=True)
+        c.drawPath(shell, lin_grad((-0.8 * r, -1.3 * r), (0.8 * r, -0.5 * r), [mix(col, rgb("#ffffff"), 0.25), col, mix(col, rgb("#000000"), 0.2)]))
+        c.drawPath(shell, stroke(INK, 0.05 * r))
+        c.drawLine(-0.86 * r, -0.74 * r, 0.92 * r, -0.70 * r, stroke(mix(col, rgb("#000000"), 0.35), 0.035 * r))
+        c.drawLine(-0.80 * r, -0.62 * r, -0.70 * r, 0.12 * r, stroke(rgb("#3a3324"), 0.05 * r))
+    elif kind == "m1":                # WW2 US M1 steel helmet
+        col = rgb(o.get("color", "#5e6440"))
+        dome = skia.Path()
+        dome.addArc(skia.Rect.MakeLTRB(-0.82 * r, -1.34 * r, 0.82 * r, -0.20 * r), 180, 180)
+        dome.lineTo(0.86 * r, -0.70 * r); dome.lineTo(-0.86 * r, -0.70 * r); dome.close()
+        c.drawPath(dome, lin_grad((-0.8 * r, -1.3 * r), (0.8 * r, -0.7 * r), [mix(col, rgb("#ffffff"), 0.22), col]))
+        c.drawPath(dome, stroke(INK, 0.05 * r))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-0.96 * r, -0.78 * r, 0.96 * r, -0.64 * r), 0.07 * r, 0.07 * r), fill(mix(col, rgb("#000000"), 0.2)))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(-0.96 * r, -0.78 * r, 0.96 * r, -0.64 * r), 0.07 * r, 0.07 * r), stroke(INK, 0.04 * r))
+        for i in range(7):                     # netting
+            xx = -0.6 * r + i * 0.2 * r
+            c.drawLine(xx, -1.18 * r + abs(xx) * 0.35, xx + 0.12 * r, -0.80 * r, stroke(with_alpha(rgb("#2f321f"), 0.6), 0.025 * r))
+    elif kind == "sidecap":           # British field-service side cap (Home Guard)
+        col = rgb(o.get("color", "#6e6a3e"))
+        cap = smooth_path([(-0.70 * r, -0.70 * r), (-0.62 * r, -0.96 * r), (-0.10 * r, -1.10 * r),
+                           (0.55 * r, -1.02 * r), (0.72 * r, -0.70 * r)], close=True)
+        c.drawPath(cap, lin_grad((0, -1.1 * r), (0, -0.7 * r), [mix(col, rgb("#ffffff"), 0.18), col]))
+        c.drawPath(cap, stroke(INK, 0.045 * r))
+        c.drawLine(-0.64 * r, -0.80 * r, 0.68 * r, -0.80 * r, stroke(mix(col, rgb("#000000"), 0.35), 0.03 * r))
+        c.drawCircle(0.36 * r, -0.88 * r, 0.07 * r, fill(rgb("#c9a548"))); c.drawCircle(0.36 * r, -0.88 * r, 0.07 * r, stroke(INK, 0.02 * r))
     elif kind == "gandhi":            # white cotton side cap (worn by many in India's freedom movement)
         col = rgb(o.get("color", "#f7f5ee"))
         cap = smooth_path([(-0.66 * r, -0.70 * r), (-0.58 * r, -0.98 * r), (0.0, -1.06 * r),
@@ -356,6 +385,22 @@ def draw_held(c, kind, s, t):
             c.drawLine(0.0, -1.6 * k + j * 0.45 * k, 1.6 * k, -1.6 * k + j * 0.45 * k, stroke(rgb("#9a9180"), 0.1 * k))
         if kind == "letter":
             c.drawCircle(0.9 * k, 0.3 * k, 0.38 * k, fill(rgb("#b3202a")))
+        c.restore()
+    elif kind == "cigar":
+        c.save(); c.rotate(-20)
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-0.3 * k, -0.28 * k, 2.6 * k, 0.56 * k), 0.26 * k, 0.26 * k), fill(rgb("#6b3f1f")))
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-0.3 * k, -0.28 * k, 2.6 * k, 0.56 * k), 0.26 * k, 0.26 * k), stroke(INK, 0.12 * k))
+        c.drawRect(skia.Rect.MakeXYWH(0.5 * k, -0.29 * k, 0.4 * k, 0.58 * k), fill(rgb("#c9a548")))
+        c.drawCircle(2.3 * k, 0, 0.24 * k, fill(rgb("#ff7a2a")))
+        for i in range(3):
+            ph = (t * 0.6 + i / 3) % 1
+            c.drawCircle(2.5 * k + ph * 0.8 * k, -0.5 * k - ph * 3.0 * k, (0.25 + 0.5 * ph) * k, fill(with_alpha(rgb("#d8d8dc"), 0.5 * (1 - ph))))
+        c.restore()
+    elif kind == "broom":
+        c.save(); c.rotate(-60)
+        c.drawRect(skia.Rect.MakeLTRB(-5.0 * k, -0.14 * k, 3.0 * k, 0.14 * k), fill(rgb("#a7773f"))); c.drawRect(skia.Rect.MakeLTRB(-5.0 * k, -0.14 * k, 3.0 * k, 0.14 * k), stroke(INK, 0.1 * k))
+        head = path_from([(-5.0 * k, -0.4 * k), (-5.0 * k, 0.4 * k), (-6.6 * k, 1.1 * k), (-6.6 * k, -1.1 * k)])
+        c.drawPath(head, fill(rgb("#d8b25c"))); c.drawPath(head, stroke(INK, 0.12 * k))
         c.restore()
     elif kind == "binoculars":
         for dx in (-0.55 * k, 0.55 * k):
@@ -944,7 +989,9 @@ def draw_actor(c, a, st, t):
     c.save()
     c.scale(facing, 1)
     draw_face(c, r, st, t, facing)
-    hat = a.get("hat")
+    hat = st.get("hat_swap") or a.get("hat")
+    if hat == "none":
+        hat = None
     if hat:
         kind, opts = (hat, None) if isinstance(hat, str) else hat
         c.save()

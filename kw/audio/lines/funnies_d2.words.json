@@ -1,0 +1,20 @@
+{
+ "id": "d2",
+ "speaker": "german",
+ "text": "Tanks? Swimming?!",
+ "voice": "am_fenrir",
+ "speed": 1.04,
+ "duration": 1.22,
+ "words": [
+  {
+   "w": "Tanks?",
+   "s": 0.058,
+   "e": 0.358
+  },
+  {
+   "w": "Swimming?!",
+   "s": 0.433,
+   "e": 0.96
+  }
+ ]
+}

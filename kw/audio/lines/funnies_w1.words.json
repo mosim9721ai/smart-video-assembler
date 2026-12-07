@@ -1,0 +1,70 @@
+{
+ "id": "w1",
+ "speaker": "N",
+ "text": "In nineteen forty-three, he got a strange job: crack Hitler's beach defences.",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "duration": 5.119,
+ "words": [
+  {
+   "w": "In",
+   "s": 0.084,
+   "e": 0.159
+  },
+  {
+   "w": "nineteen",
+   "s": 0.209,
+   "e": 0.584
+  },
+  {
+   "w": "forty-three,",
+   "s": 0.659,
+   "e": 1.359
+  },
+  {
+   "w": "he",
+   "s": 1.459,
+   "e": 1.534
+  },
+  {
+   "w": "got",
+   "s": 1.559,
+   "e": 1.684
+  },
+  {
+   "w": "a",
+   "s": 1.709,
+   "e": 1.734
+  },
+  {
+   "w": "strange",
+   "s": 1.809,
+   "e": 2.284
+  },
+  {
+   "w": "job:",
+   "s": 2.359,
+   "e": 3.034
+  },
+  {
+   "w": "crack",
+   "s": 3.209,
+   "e": 3.459
+  },
+  {
+   "w": "Hitler's",
+   "s": 3.509,
+   "e": 3.909
+  },
+  {
+   "w": "beach",
+   "s": 3.984,
+   "e": 4.234
+  },
+  {
+   "w": "defences.",
+   "s": 4.284,
+   "e": 4.949
+  }
+ ]
+}

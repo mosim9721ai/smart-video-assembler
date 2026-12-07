@@ -179,6 +179,8 @@ def actor_state(entry, t, tl):
             pop = math.sin(uu * math.pi)
             st["hat_lift"] = pop * e.get("lift", 0.5)
             st["hat_rot"] = pop * e.get("rot", -15)
+            if e.get("swap") is not None and uu >= 0.5:      # hat changes at the top of the lift
+                st["hat_swap"] = e["swap"]
         elif act == "take":
             d = d or 0.55
             if t <= te + d:

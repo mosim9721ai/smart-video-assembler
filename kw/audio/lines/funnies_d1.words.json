@@ -1,0 +1,70 @@
+{
+ "id": "d1",
+ "speaker": "N",
+ "text": "June sixth, nineteen forty-four. A German gunner looks out of his bunker.",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "duration": 5.029,
+ "words": [
+  {
+   "w": "June",
+   "s": 0.084,
+   "e": 0.384
+  },
+  {
+   "w": "sixth,",
+   "s": 0.484,
+   "e": 0.959
+  },
+  {
+   "w": "nineteen",
+   "s": 1.109,
+   "e": 1.509
+  },
+  {
+   "w": "forty-four.",
+   "s": 1.584,
+   "e": 2.534
+  },
+  {
+   "w": "A",
+   "s": 2.849,
+   "e": 2.899
+  },
+  {
+   "w": "German",
+   "s": 2.974,
+   "e": 3.374
+  },
+  {
+   "w": "gunner",
+   "s": 3.449,
+   "e": 3.749
+  },
+  {
+   "w": "looks",
+   "s": 3.799,
+   "e": 3.999
+  },
+  {
+   "w": "out",
+   "s": 4.074,
+   "e": 4.149
+  },
+  {
+   "w": "of",
+   "s": 4.149,
+   "e": 4.199
+  },
+  {
+   "w": "his",
+   "s": 4.224,
+   "e": 4.349
+  },
+  {
+   "w": "bunker.",
+   "s": 4.424,
+   "e": 4.919
+  }
+ ]
+}
