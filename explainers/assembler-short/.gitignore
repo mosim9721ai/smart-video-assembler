@@ -1,0 +1,6 @@
+audio/
+*.mp4
+*.srt
+layout_report.txt
+sync_report.txt
+__pycache__/
