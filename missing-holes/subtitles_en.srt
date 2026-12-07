@@ -1,0 +1,103 @@
+1
+00:00:00,160 --> 00:00:02,260
+He told the army to armor its planes
+
+2
+00:00:02,260 --> 00:00:04,107
+where the bullet holes weren't.
+
+3
+00:00:04,127 --> 00:00:05,267
+World War II.
+
+4
+00:00:05,267 --> 00:00:08,273
+The planes come home full of bullet holes.
+
+5
+00:00:08,293 --> 00:00:10,773
+Holes in the wings, the tail, the body.
+
+6
+00:00:10,793 --> 00:00:12,613
+So the officers say: easy!
+
+7
+00:00:12,613 --> 00:00:14,107
+Armor the holes!
+
+8
+00:00:14,127 --> 00:00:15,387
+But armor is heavy.
+
+9
+00:00:15,387 --> 00:00:17,440
+You can't cover everything.
+
+10
+00:00:17,460 --> 00:00:19,640
+Then mathematician Abraham Wald
+
+11
+00:00:19,640 --> 00:00:22,857
+looks at the very same holes, and says:
+
+12
+00:00:22,877 --> 00:00:25,773
+No. The armor goes where the holes aren't.
+
+13
+00:00:25,793 --> 00:00:26,973
+The officers laugh.
+
+14
+00:00:26,973 --> 00:00:29,523
+The engines barely have a scratch!
+
+15
+00:00:29,543 --> 00:00:30,323
+Exactly.
+
+16
+00:00:30,323 --> 00:00:34,070
+So where are the planes that got hit in the engine?
+
+17
+00:00:34,543 --> 00:00:36,607
+They never came home.
+
+18
+00:00:36,627 --> 00:00:39,127
+The holes don't show where a plane is weak.
+
+19
+00:00:39,127 --> 00:00:42,440
+They show where it can get hit, and still make it home.
+
+20
+00:00:42,460 --> 00:00:45,000
+It's like asking a room of lottery winners:
+
+21
+00:00:45,000 --> 00:00:46,640
+is the lottery worth it?
+
+22
+00:00:46,640 --> 00:00:48,273
+Everyone says yes!
+
+23
+00:00:48,293 --> 00:00:50,773
+The losers just aren't in the room.
+
+24
+00:00:50,793 --> 00:00:54,041
+Today, we call it survivorship bias.
+
+25
+00:00:54,127 --> 00:00:55,787
+The holes that matter most
+
+26
+00:00:55,787 --> 00:00:58,230
+are the ones you never see.

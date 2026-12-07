@@ -1,0 +1,92 @@
+[
+ {
+  "id": "v01",
+  "text": "He told the army to armor its planes where the bullet holes weren't.",
+  "voice": "am_michael",
+  "speed": 1.12
+ },
+ {
+  "id": "v02",
+  "text": "World War Two. The planes come home full of bullet holes.",
+  "voice": "am_michael",
+  "speed": 1.06
+ },
+ {
+  "id": "v03",
+  "text": "Holes in the wings, the tail, the body.",
+  "voice": "am_michael",
+  "speed": 1.06
+ },
+ {
+  "id": "v04",
+  "text": "So the officers say: easy! Armor the holes!",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "v05",
+  "text": "But armor is heavy. You can't cover everything.",
+  "voice": "am_michael",
+  "speed": 1.06
+ },
+ {
+  "id": "v06",
+  "text": "Then mathematician Abraham Wald looks at the very same holes, and says:",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "v07",
+  "text": "No. The armor goes where the holes aren't.",
+  "voice": "am_michael",
+  "speed": 0.96
+ },
+ {
+  "id": "v08",
+  "text": "The officers laugh. The engines barely have a scratch!",
+  "voice": "am_michael",
+  "speed": 1.08
+ },
+ {
+  "id": "v09",
+  "text": "Exactly. So where are the planes that got hit in the engine?",
+  "voice": "am_michael",
+  "speed": 0.96
+ },
+ {
+  "id": "v10",
+  "text": "They never came home.",
+  "voice": "am_michael",
+  "speed": 0.92
+ },
+ {
+  "id": "v11",
+  "text": "The holes don't show where a plane is weak. They show where it can get hit, and still make it home.",
+  "voice": "am_michael",
+  "speed": 1.04
+ },
+ {
+  "id": "v12",
+  "text": "It's like asking a room of lottery winners: is the lottery worth it? Everyone says yes!",
+  "voice": "am_michael",
+  "speed": 1.06
+ },
+ {
+  "id": "v13",
+  "text": "The losers just aren't in the room.",
+  "voice": "am_michael",
+  "speed": 1.02
+ },
+ {
+  "id": "v14",
+  "text": "Today, we call it survivorship bias.",
+  "voice": "am_michael",
+  "speed": 1.0
+ },
+ {
+  "id": "v15",
+  "text": "The holes that matter most are the ones you never see.",
+  "voice": "am_michael",
+  "speed": 0.98
+ }
+]

@@ -1,0 +1,57 @@
+The Missing Holes — Farend · 60 s vertical film (1080×1920, 24 fps), 1930s rubber-hose cartoon style
+
+No AI-generated images, no stock footage and no outside pictures: the characters, planes, sets, chalkboards, film damage,
+title cards and captions are drawn by the code in this folder (Canvas2D). The score was written for this film (music/score.py)
+and every sound effect is synthesised (mix.py).
+
+FONTS (SIL Open Font License 1.1; licence texts in fonts/OFL-*.txt; fetched from github.com/google/fonts by tools/fonts.sh)
+- Shrikhand — Jonny Pinhorn → fonts/Shrikhand-Regular.ttf (title)
+- Limelight — Sorkin Type Co. (designer Nicole Fally) → fonts/Limelight-Regular.ttf ("1943" tag, sub-title)
+- IM Fell English SC — Igino Marini → fonts/IMFeENsc28P.ttf (caption cards)
+
+VOICE
+- Kokoro-82M text-to-speech model (Apache License 2.0), run through kokoro-onnx (MIT), voice am_michael,
+  generated locally from voice/lines.json by the Lemo-Opuscar library's core/tts/tts.py.
+
+MUSIC (original composition, played by the Lemo-Opuscar library's core/audio/sampler.py; see music/score.json)
+- VS Chamber Orchestra: Community Edition — Versilian Studios — CC0 1.0
+  (upright piano, trumpet, muted trumpet, trombone, clarinet, tuba, snare, bass drum, cymbals)
+- Versilian Community Sample Library (VCSL) — Versilian Studios — CC0 1.0
+  (xylophone, glockenspiel, woodblock, brush snare, choked cymbal)
+- Banjo: physically modelled by the library's core/audio/pluck.py (no samples). Kazoo: synthesised in music/score.py.
+
+SOUND EFFECTS AND AMBIENCE
+- All synthesised in code (mix.py, with helpers from the library's core/audio/sfx.py): chalk, rubber stretches, boings,
+  flak, engines, tyres, metal plates and hammers, slide whistles, the crowd's "YES!", the chandelier, the door, rain,
+  room tone, wind, the ballroom murmur, and the film hiss, crackle and projector clatter.
+
+TOOLS (used to make or check the film; none of them is in the picture or the sound)
+- Lemo-Opuscar film library (renderer, sampler, synthesis); Chromium via Playwright; FFmpeg.
+- Speech-to-text check of the voice (tools/asr_sherpa.py): sherpa-onnx (Apache 2.0) with the Whisper base.en
+  model (OpenAI, MIT) and the k2-fsa Zipformer English transducer (Apache 2.0).
+
+FACTS
+- See FACTS.md for the sources behind the story, and which parts are simplified or dramatised.
+
+CODE NOTICE (applies to the source files only; nothing here appears in the film)
+Some source files in this folder are copied or adapted from the Lemo-Opuscar library's rubber-hose demo and tools
+(toon.js; parts of chars.js, film.js, bg.js and ui.js; the voice chain, optical pass and film-noise floor in mix.py;
+the helpers in music/score.py; tools/mux.sh, tools/fonts.sh). Each file's header says so. Those parts are under the
+MIT License:
+
+  Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab (https://github.com/lemomo-ai/lemo-opuscar)
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+  associated documentation files (the "Software"), to deal in the Software without restriction, including
+  without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+  following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial
+  portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+  LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+  EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+  IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+  USE OR OTHER DEALINGS IN THE SOFTWARE.
