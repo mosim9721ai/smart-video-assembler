@@ -1,0 +1,235 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-yellow, #ffc83d);
+      color: var(--color-ink, #121214);
+    }
+    #s2-head {
+      position: absolute;
+      left: 120px;
+      top: 330px;
+    }
+    #s2-head-in {
+      transform-origin: 0% 50%;
+    }
+    #s2-big {
+      font-family: "League Gothic";
+      font-size: 228px;
+      line-height: 0.86;
+      white-space: nowrap;
+    }
+    #s2-sub {
+      font-family: "Archivo Black";
+      font-size: 42px;
+      line-height: 1;
+      margin-top: 8px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    #s2-pad {
+      position: absolute;
+      left: 120px;
+      top: 612px;
+      width: 560px;
+      height: 1120px;
+    }
+    #s2-pad-in {
+      position: absolute;
+      inset: 0;
+    }
+    .s2-bind {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 560px;
+      height: 92px;
+      background: var(--color-tomato, #ff5533);
+      border-radius: 20px 20px 0 0;
+      z-index: 40;
+    }
+    .s2-ring {
+      position: absolute;
+      top: -34px;
+      width: 30px;
+      height: 74px;
+      border: 9px solid var(--color-ink, #121214);
+      border-radius: 15px;
+      z-index: 41;
+    }
+    .s2-page {
+      position: absolute;
+      left: 0;
+      top: 92px;
+      width: 560px;
+      height: 1028px;
+      background: #fbf8f1;
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 18px 0 rgba(18, 18, 20, 0.18);
+      transform-origin: 0% 0%;
+    }
+    .s2-din {
+      position: absolute;
+      left: 40px;
+      top: 30px;
+      font-family: "Archivo Black";
+      font-size: 40px;
+      line-height: 1;
+      letter-spacing: 0.04em;
+    }
+    .s2-n {
+      position: absolute;
+      left: 0;
+      top: 34px;
+      width: 560px;
+      text-align: center;
+      font-family: "League Gothic";
+      font-size: 400px;
+      line-height: 0.9;
+    }
+    #s2-n-11 {
+      transform-origin: 50% 60%;
+    }
+    #s2-note {
+      position: absolute;
+      left: 40px;
+      top: 372px;
+      width: 480px;
+    }
+    #s2-extra {
+      font-family: "Archivo Black";
+      font-size: 34px;
+      line-height: 1;
+      color: #c2341b;
+    }
+    #s2-punch {
+      margin-top: 12px;
+      font-family: "Archivo Black";
+      font-size: 46px;
+      line-height: 1.1;
+    }
+    #s2-punch span {
+      display: inline-block;
+    }
+    #s2-iris {
+      position: absolute;
+      inset: 0;
+      background: var(--color-tomato, #ff5533);
+      z-index: 60;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s2-million"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"million-local","type":"string","label":"Million in local units","default":"10 LAKH"},
+      {"id":"million-sub","type":"string","label":"Million subline","default":"SECONDS = 1 MILLION"},
+      {"id":"million-extra","type":"string","label":"Remainder note","default":"+13 ghante"}
+    ]'
+  >
+    <div id="s2-head" class="clip" data-start="0" data-duration="6.2" data-track-index="0">
+      <div id="s2-head-in">
+        <div id="s2-big" data-var-text="million-local">10 LAKH</div>
+        <div id="s2-sub" data-var-text="million-sub">SECONDS = 1 MILLION</div>
+      </div>
+    </div>
+
+    <div id="s2-pad" class="clip" data-start="0" data-duration="6.2" data-track-index="1" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow>
+      <div id="s2-pad-in">
+        <div class="s2-bind"></div>
+        <div class="s2-ring" style="left: 130px"></div>
+        <div class="s2-ring" style="left: 400px"></div>
+
+        <!-- The pad: page 1 on top, page 11 at the bottom of the stack. -->
+        <div class="s2-page" id="s2-p11" style="z-index: 10">
+          <div class="s2-din">DIN</div>
+          <div class="s2-n" id="s2-n-11">11</div>
+          <div id="s2-note">
+            <div id="s2-extra" data-var-text="million-extra">+13 ghante</div>
+            <div id="s2-punch"><span>Bas</span> <span>ek</span> <span>lambi</span> <span>chhutti.</span></div>
+          </div>
+        </div>
+        <div class="s2-page" id="s2-p10" style="z-index: 11"><div class="s2-din">DIN</div><div class="s2-n">10</div></div>
+        <div class="s2-page" id="s2-p9" style="z-index: 12"><div class="s2-din">DIN</div><div class="s2-n">9</div></div>
+        <div class="s2-page" id="s2-p8" style="z-index: 13"><div class="s2-din">DIN</div><div class="s2-n">8</div></div>
+        <div class="s2-page" id="s2-p7" style="z-index: 14"><div class="s2-din">DIN</div><div class="s2-n">7</div></div>
+        <div class="s2-page" id="s2-p6" style="z-index: 15"><div class="s2-din">DIN</div><div class="s2-n">6</div></div>
+        <div class="s2-page" id="s2-p5" style="z-index: 16"><div class="s2-din">DIN</div><div class="s2-n">5</div></div>
+        <div class="s2-page" id="s2-p4" style="z-index: 17"><div class="s2-din">DIN</div><div class="s2-n">4</div></div>
+        <div class="s2-page" id="s2-p3" style="z-index: 18"><div class="s2-din">DIN</div><div class="s2-n">3</div></div>
+        <div class="s2-page" id="s2-p2" style="z-index: 19"><div class="s2-din">DIN</div><div class="s2-n">2</div></div>
+        <div class="s2-page" id="s2-p1" style="z-index: 20"><div class="s2-din">DIN</div><div class="s2-n">1</div></div>
+      </div>
+    </div>
+
+    <div id="s2-iris" class="clip" data-start="5.76" data-duration="0.44" data-track-index="2"></div>
+  </div>
+
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Arrival from the zoom-through: lands slightly large and blurred, then settles.
+      tl.fromTo(
+        "#s2-head-in",
+        { scale: 1.22, opacity: 0, filter: "blur(10px)" },
+        { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" },
+        0,
+      );
+
+      // The pad rises into frame.
+      tl.fromTo("#s2-pad-in", { y: 1350 }, { y: 0, duration: 0.7, ease: "expo.out" }, 0.28);
+
+      // Ten pages tear off, faster and faster: one day each.
+      const tears = [1.05, 1.36, 1.64, 1.89, 2.11, 2.31, 2.49, 2.65, 2.8, 2.94];
+      tears.forEach(function (t, i) {
+        const k = i + 1;
+        const drift = i % 2 === 0 ? 1 : -1;
+        tl.fromTo(
+          "#s2-p" + k,
+          { rotation: 0, x: 0, y: 0, opacity: 1 },
+          {
+            rotation: 9 * drift,
+            x: 70 * drift,
+            y: 560,
+            opacity: 0,
+            duration: 0.3,
+            ease: "power2.in",
+          },
+          t,
+        );
+      });
+
+      // Day 11 lands.
+      tl.fromTo("#s2-n-11", { scale: 1.12 }, { scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 3.05);
+      tl.fromTo(
+        "#s2-extra",
+        { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" },
+        3.32,
+      );
+      tl.fromTo(
+        "#s2-punch span",
+        { opacity: 0.16 },
+        { opacity: 1, duration: 0.12, ease: "none", stagger: 0.085 },
+        3.58,
+      );
+
+      // Iris in tomato from the centre of the "11": the next world opens out of the number.
+      tl.fromTo(
+        "#s2-iris",
+        { clipPath: "circle(0px at 400px 905px)" },
+        { clipPath: "circle(2250px at 400px 905px)", duration: 0.42, ease: "power3.in" },
+        5.77,
+      );
+
+      window.__timelines["s2-million"] = tl;
+    })();
+  </script>
+</template>

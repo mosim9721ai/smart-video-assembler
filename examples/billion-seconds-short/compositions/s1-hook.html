@@ -1,0 +1,172 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-yellow, #ffc83d);
+      color: var(--color-ink, #121214);
+    }
+    #s1-ghost {
+      position: absolute;
+      left: 40px;
+      top: 1270px;
+      font-family: "League Gothic";
+      font-size: 820px;
+      line-height: 0.8;
+      color: #f1b02a;
+      white-space: nowrap;
+    }
+    #s1-stack {
+      position: absolute;
+      left: 120px;
+      top: 296px;
+      width: 840px;
+    }
+    .s1-label {
+      font-family: "Archivo Black";
+      font-size: 44px;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .s1-num {
+      position: relative;
+      font-family: "League Gothic";
+      line-height: 0.9;
+      white-space: nowrap;
+    }
+    #s1-num-m {
+      font-size: 236px;
+      margin-top: 10px;
+    }
+    #s1-lab-b {
+      margin-top: 40px;
+    }
+    #s1-num-b {
+      font-size: 168px;
+      margin-top: 10px;
+    }
+    #s1-extra {
+      position: relative;
+      display: inline-block;
+      isolation: isolate;
+    }
+    #s1-mark {
+      position: absolute;
+      left: -4px;
+      right: -12px;
+      top: 10%;
+      bottom: 4%;
+      background: var(--color-tomato, #ff5533);
+      z-index: -1;
+      transform-origin: 0% 50%;
+    }
+    .s1-q {
+      position: absolute;
+      left: 120px;
+      top: 980px;
+    }
+    .s1-qt {
+      font-family: "Archivo Black";
+      line-height: 1.04;
+      white-space: pre-line;
+    }
+    #s1-q1-t {
+      font-size: 96px;
+    }
+    #s1-q2-t {
+      font-size: 90px;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="s1-hook"
+    data-width="1080"
+    data-height="1920"
+    data-composition-variables='[
+      {"id":"label-million","type":"string","label":"Label above the million","default":"1 MILLION"},
+      {"id":"label-billion","type":"string","label":"Label above the billion","default":"1 BILLION"},
+      {"id":"hook-question","type":"string","label":"Hook question","default":"Farak sirf\n3 zero ka?"},
+      {"id":"hook-instruction","type":"string","label":"Second line","default":"Seconds\nmein gino."}
+    ]'
+  >
+    <div id="s1-ghost" aria-hidden="true" data-layout-ignore>000</div>
+
+    <div id="s1-stack" class="clip" data-start="0" data-duration="3.6" data-track-index="0" data-layout-allow-overflow>
+      <div class="s1-label" id="s1-lab-m" data-var-text="label-million">1 MILLION</div>
+      <div class="s1-num" id="s1-num-m">1,000,0<span id="s1-zero">0</span>0</div>
+      <div class="s1-label" id="s1-lab-b" data-var-text="label-billion">1 BILLION</div>
+      <div class="s1-num" id="s1-num-b">1,000,000<span id="s1-extra"><span id="s1-mark"></span>,000</span></div>
+    </div>
+
+    <div id="s1-q1" class="s1-q clip" data-start="0" data-duration="1.8" data-track-index="1" data-layout-allow-overlap>
+      <div class="s1-qt" id="s1-q1-t" data-var-text="hook-question">Farak sirf
+3 zero ka?</div>
+    </div>
+    <div id="s1-q2" class="s1-q clip" data-start="1.7" data-duration="1.9" data-track-index="2" data-layout-allow-overlap>
+      <div class="s1-qt" id="s1-q2-t" data-var-text="hook-instruction">Seconds
+mein gino.</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      function build() {
+        // Zoom THROUGH the hole of one "0": put the transform origin on the glyph's own centre.
+        // Measured once from the laid-out text and the font's metrics; never per frame.
+        const num = document.getElementById("s1-num-m");
+        const zero = document.getElementById("s1-zero");
+        const cs = getComputedStyle(num);
+        const fs = parseFloat(cs.fontSize);
+        const lh = parseFloat(cs.lineHeight) || fs * 0.9;
+        const ctx = document.createElement("canvas").getContext("2d");
+        ctx.font = fs + 'px "League Gothic"';
+        const m = ctx.measureText("0");
+        const fA = m.fontBoundingBoxAscent;
+        const fD = m.fontBoundingBoxDescent;
+        const baseline = (lh - (fA + fD)) / 2 + fA;
+        const cy = baseline - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+        const cx = zero.offsetLeft + zero.offsetWidth / 2;
+        gsap.set(num, { transformOrigin: cx.toFixed(2) + "px " + cy.toFixed(2) + "px" });
+
+        // 0.30 the extra three zeros get stamped
+        tl.fromTo("#s1-mark", { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "expo.out" }, 0.3);
+
+        // 1.62 blur swap on one stage: the question gives way to the instruction
+        tl.fromTo(
+          "#s1-q1-t",
+          { opacity: 1, filter: "blur(0px)" },
+          { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" },
+          1.6,
+        );
+        tl.fromTo(
+          "#s1-q2-t",
+          { opacity: 0, filter: "blur(8px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power2.out" },
+          1.72,
+        );
+
+        // 3.10 everything but the million clears, then the camera dives through its "0"
+        tl.fromTo(
+          ["#s1-lab-m", "#s1-lab-b", "#s1-num-b", "#s1-q2-t", "#s1-ghost"],
+          { opacity: 1, filter: "blur(0px)" },
+          { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" },
+          3.08,
+        );
+        tl.fromTo(num, { scale: 1 }, { scale: 110, duration: 0.45, ease: "power3.in" }, 3.15);
+
+        window.__timelines["s1-hook"] = tl;
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(build);
+      } else {
+        build();
+      }
+    })();
+  </script>
+</template>
