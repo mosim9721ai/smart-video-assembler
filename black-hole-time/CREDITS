@@ -1,0 +1,26 @@
+How a Black Hole Bends Time — Farend · 60 s vertical film (1080×1920, 60 fps), stick-figure explainer style
+
+No AI-generated images, no stock footage and no outside pictures: the paper, the figures, the well and all the type
+are drawn by the code in this folder (index.html, timeline.js, film.js). The score was written for this film (mix.py).
+
+FONT (SIL Open Font License 1.1; licence text in fonts/OFL-Jost.txt)
+- Jost — The Jost Project Authors — https://github.com/indestructible-type/Jost
+  (file from https://github.com/google/fonts/tree/main/ofl/jost) → fonts/Jost-VF.ttf
+
+VOICE
+- Kokoro-82M text-to-speech model (Apache License 2.0), run through kokoro-onnx (MIT), voice am_puck,
+  generated locally from voice/lines.json by the Lemo-Opuscar library's core/tts/tts.py.
+
+MUSIC AND SOUND (played by the library's core/audio/sampler.py; out/instruments.txt is written by sampler.credits())
+- contrabass_pizz, contrabass, violins, violas, cellos: VS Chamber Orchestra: Community Edition (Versilian Studios), CC0 1.0
+- marimba, glockenspiel, vibraphone, harp, claps: Versilian Community Sample Library (Versilian Studios), CC0 1.0
+- kalimba and music box: physically modelled by the library's core/audio/pluck.py (no samples)
+- Foley (taps, pops, whooshes, thumps, the drone, room tone) is synthesised by core/audio/sfx.py and mix.py.
+
+TOOLS (used to make or check the film; none of them is in the picture or the sound)
+- Lemo-Opuscar film library (renderer, sampler, synthesis); Chromium via Playwright; FFmpeg.
+- Speech-to-text check of the voice (tools/asr_sherpa.py): sherpa-onnx (Apache 2.0) with the Whisper base.en
+  model (OpenAI, MIT) and the k2-fsa Zipformer English transducer (Apache 2.0).
+
+FACTS
+- See FACTS.md for the source and the calculation behind every number in the film, and what is illustrative.
