@@ -1,0 +1,1624 @@
+{
+ "duration": 69.601,
+ "words": [
+  {
+   "w": "In",
+   "s": 0.15,
+   "e": 0.243,
+   "line": 0
+  },
+  {
+   "w": "1858,",
+   "s": 0.243,
+   "e": 1.349,
+   "line": 0
+  },
+  {
+   "w": "the",
+   "s": 1.349,
+   "e": 1.534,
+   "line": 0
+  },
+  {
+   "w": "worst",
+   "s": 1.534,
+   "e": 1.841,
+   "line": 0
+  },
+  {
+   "w": "smell",
+   "s": 1.841,
+   "e": 2.148,
+   "line": 0
+  },
+  {
+   "w": "in",
+   "s": 2.148,
+   "e": 2.271,
+   "line": 0
+  },
+  {
+   "w": "London's",
+   "s": 2.271,
+   "e": 2.763,
+   "line": 0
+  },
+  {
+   "w": "history",
+   "s": 2.763,
+   "e": 3.193,
+   "line": 0
+  },
+  {
+   "w": "ended",
+   "s": 3.193,
+   "e": 3.501,
+   "line": 0
+  },
+  {
+   "w": "up",
+   "s": 3.501,
+   "e": 3.624,
+   "line": 0
+  },
+  {
+   "w": "saving",
+   "s": 3.624,
+   "e": 3.992,
+   "line": 0
+  },
+  {
+   "w": "thousands",
+   "s": 3.992,
+   "e": 4.546,
+   "line": 0
+  },
+  {
+   "w": "of",
+   "s": 4.546,
+   "e": 4.668,
+   "line": 0
+  },
+  {
+   "w": "lives.",
+   "s": 4.668,
+   "e": 5.006,
+   "line": 0
+  },
+  {
+   "w": "It's",
+   "s": 5.066,
+   "e": 5.285,
+   "line": 1
+  },
+  {
+   "w": "a",
+   "s": 5.285,
+   "e": 5.41,
+   "line": 1
+  },
+  {
+   "w": "scorching",
+   "s": 5.41,
+   "e": 5.971,
+   "line": 1
+  },
+  {
+   "w": "summer,",
+   "s": 5.971,
+   "e": 6.345,
+   "line": 1
+  },
+  {
+   "w": "and",
+   "s": 6.345,
+   "e": 6.532,
+   "line": 1
+  },
+  {
+   "w": "the",
+   "s": 6.532,
+   "e": 6.719,
+   "line": 1
+  },
+  {
+   "w": "River",
+   "s": 6.719,
+   "e": 7.031,
+   "line": 1
+  },
+  {
+   "w": "Thames",
+   "s": 7.031,
+   "e": 7.28,
+   "line": 1
+  },
+  {
+   "w": "is",
+   "s": 7.28,
+   "e": 7.405,
+   "line": 1
+  },
+  {
+   "w": "basically",
+   "s": 7.405,
+   "e": 7.966,
+   "line": 1
+  },
+  {
+   "w": "one",
+   "s": 7.966,
+   "e": 8.153,
+   "line": 1
+  },
+  {
+   "w": "giant",
+   "s": 8.153,
+   "e": 8.465,
+   "line": 1
+  },
+  {
+   "w": "open",
+   "s": 8.465,
+   "e": 8.714,
+   "line": 1
+  },
+  {
+   "w": "toilet.",
+   "s": 8.714,
+   "e": 9.118,
+   "line": 1
+  },
+  {
+   "w": "Every",
+   "s": 9.178,
+   "e": 9.396,
+   "line": 2
+  },
+  {
+   "w": "sewer",
+   "s": 9.396,
+   "e": 9.644,
+   "line": 2
+  },
+  {
+   "w": "in",
+   "s": 9.644,
+   "e": 9.744,
+   "line": 2
+  },
+  {
+   "w": "the",
+   "s": 9.744,
+   "e": 9.892,
+   "line": 2
+  },
+  {
+   "w": "city",
+   "s": 9.892,
+   "e": 10.091,
+   "line": 2
+  },
+  {
+   "w": "empties",
+   "s": 10.091,
+   "e": 10.438,
+   "line": 2
+  },
+  {
+   "w": "straight",
+   "s": 10.438,
+   "e": 10.835,
+   "line": 2
+  },
+  {
+   "w": "into",
+   "s": 10.835,
+   "e": 11.034,
+   "line": 2
+  },
+  {
+   "w": "it.",
+   "s": 11.034,
+   "e": 11.163,
+   "line": 2
+  },
+  {
+   "w": "And",
+   "s": 11.223,
+   "e": 11.347,
+   "line": 3
+  },
+  {
+   "w": "the",
+   "s": 11.347,
+   "e": 11.502,
+   "line": 3
+  },
+  {
+   "w": "heat",
+   "s": 11.502,
+   "e": 11.708,
+   "line": 3
+  },
+  {
+   "w": "is",
+   "s": 11.708,
+   "e": 11.811,
+   "line": 3
+  },
+  {
+   "w": "cooking",
+   "s": 11.811,
+   "e": 12.171,
+   "line": 3
+  },
+  {
+   "w": "it.",
+   "s": 12.171,
+   "e": 12.304,
+   "line": 3
+  },
+  {
+   "w": "The",
+   "s": 12.484,
+   "e": 12.618,
+   "line": 4
+  },
+  {
+   "w": "stench",
+   "s": 12.618,
+   "e": 12.946,
+   "line": 4
+  },
+  {
+   "w": "drifts",
+   "s": 12.946,
+   "e": 13.274,
+   "line": 4
+  },
+  {
+   "w": "right",
+   "s": 13.274,
+   "e": 13.547,
+   "line": 4
+  },
+  {
+   "w": "into",
+   "s": 13.547,
+   "e": 13.765,
+   "line": 4
+  },
+  {
+   "w": "the",
+   "s": 13.765,
+   "e": 13.929,
+   "line": 4
+  },
+  {
+   "w": "shiny",
+   "s": 13.929,
+   "e": 14.202,
+   "line": 4
+  },
+  {
+   "w": "new",
+   "s": 14.202,
+   "e": 14.366,
+   "line": 4
+  },
+  {
+   "w": "Houses",
+   "s": 14.366,
+   "e": 14.694,
+   "line": 4
+  },
+  {
+   "w": "of",
+   "s": 14.694,
+   "e": 14.804,
+   "line": 4
+  },
+  {
+   "w": "Parliament.",
+   "s": 14.804,
+   "e": 15.38,
+   "line": 4
+  },
+  {
+   "w": "So",
+   "s": 15.5,
+   "e": 15.593,
+   "line": 5
+  },
+  {
+   "w": "the",
+   "s": 15.593,
+   "e": 15.779,
+   "line": 5
+  },
+  {
+   "w": "most",
+   "s": 15.779,
+   "e": 16.025,
+   "line": 5
+  },
+  {
+   "w": "powerful",
+   "s": 16.025,
+   "e": 16.519,
+   "line": 5
+  },
+  {
+   "w": "men",
+   "s": 16.519,
+   "e": 16.704,
+   "line": 5
+  },
+  {
+   "w": "in",
+   "s": 16.704,
+   "e": 16.827,
+   "line": 5
+  },
+  {
+   "w": "Britain",
+   "s": 16.827,
+   "e": 17.259,
+   "line": 5
+  },
+  {
+   "w": "do",
+   "s": 17.259,
+   "e": 17.383,
+   "line": 5
+  },
+  {
+   "w": "what",
+   "s": 17.383,
+   "e": 17.63,
+   "line": 5
+  },
+  {
+   "w": "they",
+   "s": 17.63,
+   "e": 17.876,
+   "line": 5
+  },
+  {
+   "w": "do",
+   "s": 17.876,
+   "e": 18.0,
+   "line": 5
+  },
+  {
+   "w": "best.",
+   "s": 18.0,
+   "e": 18.276,
+   "line": 5
+  },
+  {
+   "w": "They",
+   "s": 18.336,
+   "e": 18.634,
+   "line": 6
+  },
+  {
+   "w": "hide.",
+   "s": 18.634,
+   "e": 18.992,
+   "line": 6
+  },
+  {
+   "w": "They",
+   "s": 19.212,
+   "e": 19.4,
+   "line": 7
+  },
+  {
+   "w": "soak",
+   "s": 19.4,
+   "e": 19.619,
+   "line": 7
+  },
+  {
+   "w": "the",
+   "s": 19.619,
+   "e": 19.782,
+   "line": 7
+  },
+  {
+   "w": "curtains",
+   "s": 19.782,
+   "e": 20.219,
+   "line": 7
+  },
+  {
+   "w": "in",
+   "s": 20.219,
+   "e": 20.328,
+   "line": 7
+  },
+  {
+   "w": "bleach.",
+   "s": 20.328,
+   "e": 20.686,
+   "line": 7
+  },
+  {
+   "w": "They",
+   "s": 20.746,
+   "e": 20.917,
+   "line": 8
+  },
+  {
+   "w": "hold",
+   "s": 20.917,
+   "e": 21.118,
+   "line": 8
+  },
+  {
+   "w": "handkerchiefs",
+   "s": 21.118,
+   "e": 21.772,
+   "line": 8
+  },
+  {
+   "w": "to",
+   "s": 21.772,
+   "e": 21.872,
+   "line": 8
+  },
+  {
+   "w": "their",
+   "s": 21.872,
+   "e": 22.124,
+   "line": 8
+  },
+  {
+   "w": "faces.",
+   "s": 22.124,
+   "e": 22.405,
+   "line": 8
+  },
+  {
+   "w": "One",
+   "s": 22.465,
+   "e": 22.624,
+   "line": 9
+  },
+  {
+   "w": "of",
+   "s": 22.624,
+   "e": 22.75,
+   "line": 9
+  },
+  {
+   "w": "them,",
+   "s": 22.75,
+   "e": 23.001,
+   "line": 9
+  },
+  {
+   "w": "Benjamin",
+   "s": 23.001,
+   "e": 23.504,
+   "line": 9
+  },
+  {
+   "w": "Disraeli,",
+   "s": 23.504,
+   "e": 24.007,
+   "line": 9
+  },
+  {
+   "w": "runs",
+   "s": 24.007,
+   "e": 24.258,
+   "line": 9
+  },
+  {
+   "w": "out",
+   "s": 24.258,
+   "e": 24.447,
+   "line": 9
+  },
+  {
+   "w": "of",
+   "s": 24.447,
+   "e": 24.573,
+   "line": 9
+  },
+  {
+   "w": "a",
+   "s": 24.573,
+   "e": 24.698,
+   "line": 9
+  },
+  {
+   "w": "meeting,",
+   "s": 24.698,
+   "e": 25.138,
+   "line": 9
+  },
+  {
+   "w": "clutching",
+   "s": 25.138,
+   "e": 25.704,
+   "line": 9
+  },
+  {
+   "w": "a",
+   "s": 25.704,
+   "e": 25.83,
+   "line": 9
+  },
+  {
+   "w": "handkerchief",
+   "s": 25.83,
+   "e": 26.584,
+   "line": 9
+  },
+  {
+   "w": "to",
+   "s": 26.584,
+   "e": 26.71,
+   "line": 9
+  },
+  {
+   "w": "his",
+   "s": 26.71,
+   "e": 26.898,
+   "line": 9
+  },
+  {
+   "w": "nose.",
+   "s": 26.898,
+   "e": 27.18,
+   "line": 9
+  },
+  {
+   "w": "The",
+   "s": 27.24,
+   "e": 27.374,
+   "line": 10
+  },
+  {
+   "w": "newspapers",
+   "s": 27.374,
+   "e": 27.923,
+   "line": 10
+  },
+  {
+   "w": "call",
+   "s": 27.923,
+   "e": 28.142,
+   "line": 10
+  },
+  {
+   "w": "it",
+   "s": 28.142,
+   "e": 28.251,
+   "line": 10
+  },
+  {
+   "w": "the",
+   "s": 28.251,
+   "e": 28.416,
+   "line": 10
+  },
+  {
+   "w": "Great",
+   "s": 28.416,
+   "e": 28.69,
+   "line": 10
+  },
+  {
+   "w": "Stink.",
+   "s": 28.69,
+   "e": 28.994,
+   "line": 10
+  },
+  {
+   "w": "But",
+   "s": 29.194,
+   "e": 29.323,
+   "line": 11
+  },
+  {
+   "w": "here's",
+   "s": 29.323,
+   "e": 29.64,
+   "line": 11
+  },
+  {
+   "w": "the",
+   "s": 29.64,
+   "e": 29.799,
+   "line": 11
+  },
+  {
+   "w": "strange",
+   "s": 29.799,
+   "e": 30.17,
+   "line": 11
+  },
+  {
+   "w": "part.",
+   "s": 30.17,
+   "e": 30.411,
+   "line": 11
+  },
+  {
+   "w": "For",
+   "s": 30.531,
+   "e": 30.683,
+   "line": 12
+  },
+  {
+   "w": "years,",
+   "s": 30.683,
+   "e": 30.985,
+   "line": 12
+  },
+  {
+   "w": "engineers",
+   "s": 30.985,
+   "e": 31.529,
+   "line": 12
+  },
+  {
+   "w": "had",
+   "s": 31.529,
+   "e": 31.71,
+   "line": 12
+  },
+  {
+   "w": "begged",
+   "s": 31.71,
+   "e": 32.073,
+   "line": 12
+  },
+  {
+   "w": "them",
+   "s": 32.073,
+   "e": 32.315,
+   "line": 12
+  },
+  {
+   "w": "to",
+   "s": 32.315,
+   "e": 32.436,
+   "line": 12
+  },
+  {
+   "w": "fix",
+   "s": 32.436,
+   "e": 32.617,
+   "line": 12
+  },
+  {
+   "w": "the",
+   "s": 32.617,
+   "e": 32.798,
+   "line": 12
+  },
+  {
+   "w": "sewers.",
+   "s": 32.798,
+   "e": 33.191,
+   "line": 12
+  },
+  {
+   "w": "Too",
+   "s": 33.251,
+   "e": 33.398,
+   "line": 13
+  },
+  {
+   "w": "expensive,",
+   "s": 33.398,
+   "e": 33.929,
+   "line": 13
+  },
+  {
+   "w": "they",
+   "s": 33.929,
+   "e": 34.165,
+   "line": 13
+  },
+  {
+   "w": "said.",
+   "s": 34.165,
+   "e": 34.431,
+   "line": 13
+  },
+  {
+   "w": "Now,",
+   "s": 34.491,
+   "e": 34.64,
+   "line": 14
+  },
+  {
+   "w": "the",
+   "s": 34.64,
+   "e": 34.818,
+   "line": 14
+  },
+  {
+   "w": "law",
+   "s": 34.818,
+   "e": 34.996,
+   "line": 14
+  },
+  {
+   "w": "passes",
+   "s": 34.996,
+   "e": 35.353,
+   "line": 14
+  },
+  {
+   "w": "in",
+   "s": 35.353,
+   "e": 35.472,
+   "line": 14
+  },
+  {
+   "w": "just",
+   "s": 35.472,
+   "e": 35.709,
+   "line": 14
+  },
+  {
+   "w": "eighteen",
+   "s": 35.709,
+   "e": 36.185,
+   "line": 14
+  },
+  {
+   "w": "days.",
+   "s": 36.185,
+   "e": 36.453,
+   "line": 14
+  },
+  {
+   "w": "You",
+   "s": 36.703,
+   "e": 36.848,
+   "line": 15
+  },
+  {
+   "w": "see,",
+   "s": 36.848,
+   "e": 37.024,
+   "line": 15
+  },
+  {
+   "w": "back",
+   "s": 37.024,
+   "e": 37.258,
+   "line": 15
+  },
+  {
+   "w": "then,",
+   "s": 37.258,
+   "e": 37.493,
+   "line": 15
+  },
+  {
+   "w": "everyone",
+   "s": 37.493,
+   "e": 37.961,
+   "line": 15
+  },
+  {
+   "w": "believed",
+   "s": 37.961,
+   "e": 38.43,
+   "line": 15
+  },
+  {
+   "w": "disease",
+   "s": 38.43,
+   "e": 38.84,
+   "line": 15
+  },
+  {
+   "w": "traveled",
+   "s": 38.84,
+   "e": 39.308,
+   "line": 15
+  },
+  {
+   "w": "through",
+   "s": 39.308,
+   "e": 39.718,
+   "line": 15
+  },
+  {
+   "w": "bad",
+   "s": 39.718,
+   "e": 39.894,
+   "line": 15
+  },
+  {
+   "w": "air.",
+   "s": 39.894,
+   "e": 40.1,
+   "line": 15
+  },
+  {
+   "w": "Cholera,",
+   "s": 40.16,
+   "e": 40.507,
+   "line": 16
+  },
+  {
+   "w": "they",
+   "s": 40.507,
+   "e": 40.722,
+   "line": 16
+  },
+  {
+   "w": "thought,",
+   "s": 40.722,
+   "e": 41.099,
+   "line": 16
+  },
+  {
+   "w": "floated",
+   "s": 41.099,
+   "e": 41.476,
+   "line": 16
+  },
+  {
+   "w": "on",
+   "s": 41.476,
+   "e": 41.583,
+   "line": 16
+  },
+  {
+   "w": "the",
+   "s": 41.583,
+   "e": 41.745,
+   "line": 16
+  },
+  {
+   "w": "smell",
+   "s": 41.745,
+   "e": 42.014,
+   "line": 16
+  },
+  {
+   "w": "itself.",
+   "s": 42.014,
+   "e": 42.367,
+   "line": 16
+  },
+  {
+   "w": "So",
+   "s": 42.427,
+   "e": 42.513,
+   "line": 17
+  },
+  {
+   "w": "if",
+   "s": 42.513,
+   "e": 42.63,
+   "line": 17
+  },
+  {
+   "w": "the",
+   "s": 42.63,
+   "e": 42.804,
+   "line": 17
+  },
+  {
+   "w": "stink",
+   "s": 42.804,
+   "e": 43.095,
+   "line": 17
+  },
+  {
+   "w": "could",
+   "s": 43.095,
+   "e": 43.386,
+   "line": 17
+  },
+  {
+   "w": "kill",
+   "s": 43.386,
+   "e": 43.619,
+   "line": 17
+  },
+  {
+   "w": "them,",
+   "s": 43.619,
+   "e": 43.852,
+   "line": 17
+  },
+  {
+   "w": "the",
+   "s": 43.852,
+   "e": 44.026,
+   "line": 17
+  },
+  {
+   "w": "stink",
+   "s": 44.026,
+   "e": 44.317,
+   "line": 17
+  },
+  {
+   "w": "had",
+   "s": 44.317,
+   "e": 44.492,
+   "line": 17
+  },
+  {
+   "w": "to",
+   "s": 44.492,
+   "e": 44.608,
+   "line": 17
+  },
+  {
+   "w": "go.",
+   "s": 44.608,
+   "e": 44.754,
+   "line": 17
+  },
+  {
+   "w": "An",
+   "s": 44.934,
+   "e": 45.035,
+   "line": 18
+  },
+  {
+   "w": "engineer",
+   "s": 45.035,
+   "e": 45.557,
+   "line": 18
+  },
+  {
+   "w": "named",
+   "s": 45.557,
+   "e": 45.883,
+   "line": 18
+  },
+  {
+   "w": "Joseph",
+   "s": 45.883,
+   "e": 46.275,
+   "line": 18
+  },
+  {
+   "w": "Bazalgette",
+   "s": 46.275,
+   "e": 46.862,
+   "line": 18
+  },
+  {
+   "w": "builds",
+   "s": 46.862,
+   "e": 47.254,
+   "line": 18
+  },
+  {
+   "w": "over",
+   "s": 47.254,
+   "e": 47.515,
+   "line": 18
+  },
+  {
+   "w": "a",
+   "s": 47.515,
+   "e": 47.645,
+   "line": 18
+  },
+  {
+   "w": "thousand",
+   "s": 47.645,
+   "e": 48.167,
+   "line": 18
+  },
+  {
+   "w": "miles",
+   "s": 48.167,
+   "e": 48.494,
+   "line": 18
+  },
+  {
+   "w": "of",
+   "s": 48.494,
+   "e": 48.624,
+   "line": 18
+  },
+  {
+   "w": "tunnels,",
+   "s": 48.624,
+   "e": 49.081,
+   "line": 18
+  },
+  {
+   "w": "carrying",
+   "s": 49.081,
+   "e": 49.603,
+   "line": 18
+  },
+  {
+   "w": "the",
+   "s": 49.603,
+   "e": 49.799,
+   "line": 18
+  },
+  {
+   "w": "filth",
+   "s": 49.799,
+   "e": 50.125,
+   "line": 18
+  },
+  {
+   "w": "far",
+   "s": 50.125,
+   "e": 50.321,
+   "line": 18
+  },
+  {
+   "w": "away",
+   "s": 50.321,
+   "e": 50.582,
+   "line": 18
+  },
+  {
+   "w": "from",
+   "s": 50.582,
+   "e": 50.843,
+   "line": 18
+  },
+  {
+   "w": "the",
+   "s": 50.843,
+   "e": 51.039,
+   "line": 18
+  },
+  {
+   "w": "city.",
+   "s": 51.039,
+   "e": 51.33,
+   "line": 18
+  },
+  {
+   "w": "And",
+   "s": 51.39,
+   "e": 51.533,
+   "line": 19
+  },
+  {
+   "w": "wherever",
+   "s": 51.533,
+   "e": 51.993,
+   "line": 19
+  },
+  {
+   "w": "his",
+   "s": 51.993,
+   "e": 52.166,
+   "line": 19
+  },
+  {
+   "w": "sewers",
+   "s": 52.166,
+   "e": 52.511,
+   "line": 19
+  },
+  {
+   "w": "reach,",
+   "s": 52.511,
+   "e": 52.799,
+   "line": 19
+  },
+  {
+   "w": "cholera",
+   "s": 52.799,
+   "e": 53.202,
+   "line": 19
+  },
+  {
+   "w": "stops",
+   "s": 53.202,
+   "e": 53.489,
+   "line": 19
+  },
+  {
+   "w": "coming",
+   "s": 53.489,
+   "e": 53.835,
+   "line": 19
+  },
+  {
+   "w": "back.",
+   "s": 53.835,
+   "e": 54.095,
+   "line": 19
+  },
+  {
+   "w": "There's",
+   "s": 54.395,
+   "e": 54.783,
+   "line": 20
+  },
+  {
+   "w": "just",
+   "s": 54.783,
+   "e": 55.022,
+   "line": 20
+  },
+  {
+   "w": "one",
+   "s": 55.022,
+   "e": 55.201,
+   "line": 20
+  },
+  {
+   "w": "problem.",
+   "s": 55.201,
+   "e": 55.649,
+   "line": 20
+  },
+  {
+   "w": "The",
+   "s": 55.709,
+   "e": 55.841,
+   "line": 21
+  },
+  {
+   "w": "smell",
+   "s": 55.841,
+   "e": 56.111,
+   "line": 21
+  },
+  {
+   "w": "was",
+   "s": 56.111,
+   "e": 56.272,
+   "line": 21
+  },
+  {
+   "w": "never",
+   "s": 56.272,
+   "e": 56.542,
+   "line": 21
+  },
+  {
+   "w": "killing",
+   "s": 56.542,
+   "e": 56.92,
+   "line": 21
+  },
+  {
+   "w": "anyone.",
+   "s": 56.92,
+   "e": 57.274,
+   "line": 21
+  },
+  {
+   "w": "Cholera",
+   "s": 57.424,
+   "e": 57.82,
+   "line": 22
+  },
+  {
+   "w": "lives",
+   "s": 57.82,
+   "e": 58.124,
+   "line": 22
+  },
+  {
+   "w": "in",
+   "s": 58.124,
+   "e": 58.246,
+   "line": 22
+  },
+  {
+   "w": "dirty",
+   "s": 58.246,
+   "e": 58.55,
+   "line": 22
+  },
+  {
+   "w": "drinking",
+   "s": 58.55,
+   "e": 59.037,
+   "line": 22
+  },
+  {
+   "w": "water.",
+   "s": 59.037,
+   "e": 59.371,
+   "line": 22
+  },
+  {
+   "w": "A",
+   "s": 59.431,
+   "e": 59.519,
+   "line": 23
+  },
+  {
+   "w": "doctor",
+   "s": 59.519,
+   "e": 59.875,
+   "line": 23
+  },
+  {
+   "w": "named",
+   "s": 59.875,
+   "e": 60.171,
+   "line": 23
+  },
+  {
+   "w": "John",
+   "s": 60.171,
+   "e": 60.408,
+   "line": 23
+  },
+  {
+   "w": "Snow",
+   "s": 60.408,
+   "e": 60.645,
+   "line": 23
+  },
+  {
+   "w": "had",
+   "s": 60.645,
+   "e": 60.822,
+   "line": 23
+  },
+  {
+   "w": "proved",
+   "s": 60.822,
+   "e": 61.178,
+   "line": 23
+  },
+  {
+   "w": "it",
+   "s": 61.178,
+   "e": 61.296,
+   "line": 23
+  },
+  {
+   "w": "four",
+   "s": 61.296,
+   "e": 61.533,
+   "line": 23
+  },
+  {
+   "w": "years",
+   "s": 61.533,
+   "e": 61.829,
+   "line": 23
+  },
+  {
+   "w": "earlier.",
+   "s": 61.829,
+   "e": 62.274,
+   "line": 23
+  },
+  {
+   "w": "He",
+   "s": 62.334,
+   "e": 62.431,
+   "line": 24
+  },
+  {
+   "w": "died",
+   "s": 62.431,
+   "e": 62.684,
+   "line": 24
+  },
+  {
+   "w": "that",
+   "s": 62.684,
+   "e": 62.938,
+   "line": 24
+  },
+  {
+   "w": "same",
+   "s": 62.938,
+   "e": 63.192,
+   "line": 24
+  },
+  {
+   "w": "summer,",
+   "s": 63.192,
+   "e": 63.572,
+   "line": 24
+  },
+  {
+   "w": "while",
+   "s": 63.572,
+   "e": 63.889,
+   "line": 24
+  },
+  {
+   "w": "Parliament",
+   "s": 63.889,
+   "e": 64.524,
+   "line": 24
+  },
+  {
+   "w": "was",
+   "s": 64.524,
+   "e": 64.714,
+   "line": 24
+  },
+  {
+   "w": "busy",
+   "s": 64.714,
+   "e": 64.967,
+   "line": 24
+  },
+  {
+   "w": "holding",
+   "s": 64.967,
+   "e": 65.411,
+   "line": 24
+  },
+  {
+   "w": "its",
+   "s": 65.411,
+   "e": 65.602,
+   "line": 24
+  },
+  {
+   "w": "nose.",
+   "s": 65.602,
+   "e": 65.885,
+   "line": 24
+  },
+  {
+   "w": "London",
+   "s": 66.185,
+   "e": 66.543,
+   "line": 25
+  },
+  {
+   "w": "got",
+   "s": 66.543,
+   "e": 66.737,
+   "line": 25
+  },
+  {
+   "w": "it",
+   "s": 66.737,
+   "e": 66.867,
+   "line": 25
+  },
+  {
+   "w": "right.",
+   "s": 66.867,
+   "e": 67.22,
+   "line": 25
+  },
+  {
+   "w": "For",
+   "s": 67.47,
+   "e": 67.604,
+   "line": 26
+  },
+  {
+   "w": "completely",
+   "s": 67.604,
+   "e": 68.149,
+   "line": 26
+  },
+  {
+   "w": "the",
+   "s": 68.149,
+   "e": 68.312,
+   "line": 26
+  },
+  {
+   "w": "wrong",
+   "s": 68.312,
+   "e": 68.584,
+   "line": 26
+  },
+  {
+   "w": "reason.",
+   "s": 68.584,
+   "e": 68.941,
+   "line": 26
+  }
+ ],
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1858, the worst smell in London's history ended up saving thousands of lives.",
+   "s": 0.15,
+   "e": 5.006,
+   "asr": " EIGHTEEN FIFTY EIGHT THE WORST SMELL IN LONDON'S HISTORY ENDED UP SAVING THOUSANDS OF LIVES"
+  },
+  {
+   "i": 1,
+   "text": "It's a scorching summer, and the River Thames is basically one giant open toilet.",
+   "s": 5.066,
+   "e": 9.118,
+   "asr": " SCORCHING SUMMER AND THE RIVER THAMES IS BASICALLY ONE GIANT OPEN TOILET"
+  },
+  {
+   "i": 2,
+   "text": "Every sewer in the city empties straight into it.",
+   "s": 9.178,
+   "e": 11.163,
+   "asr": " EVERY SORE IN THE CITY EMPTY STRAIGHT INTO IT"
+  },
+  {
+   "i": 3,
+   "text": "And the heat is cooking it.",
+   "s": 11.223,
+   "e": 12.304,
+   "asr": " AND THE HEAT IS COOKING"
+  },
+  {
+   "i": 4,
+   "text": "The stench drifts right into the shiny new Houses of Parliament.",
+   "s": 12.484,
+   "e": 15.38,
+   "asr": " STENCH DRIFTS RIGHT INTO THE SHINING NEW HOUSES OF PARLIAMENT"
+  },
+  {
+   "i": 5,
+   "text": "So the most powerful men in Britain do what they do best.",
+   "s": 15.5,
+   "e": 18.276,
+   "asr": " SO THE MOST POWERFUL MEN IN BRITAIN DO WHAT THEY DO BEST"
+  },
+  {
+   "i": 6,
+   "text": "They hide.",
+   "s": 18.336,
+   "e": 18.992,
+   "asr": " A HIDE"
+  },
+  {
+   "i": 7,
+   "text": "They soak the curtains in bleach.",
+   "s": 19.212,
+   "e": 20.686,
+   "asr": " SOAKED THE CURTAINS IN BLEACH"
+  },
+  {
+   "i": 8,
+   "text": "They hold handkerchiefs to their faces.",
+   "s": 20.746,
+   "e": 22.405,
+   "asr": " THEY HOLD HANDKERCHIEFS TO THEIR FACE"
+  },
+  {
+   "i": 9,
+   "text": "One of them, Benjamin Disraeli, runs out of a meeting, clutching a handkerchief to his nose.",
+   "s": 22.465,
+   "e": 27.18,
+   "asr": " ONE OF THEM BENJAMIN DISRAELI RUNS OFF A MEETING CLUTCHING A HANDKERCHIEF TO HIS NOSE"
+  },
+  {
+   "i": 10,
+   "text": "The newspapers call it the Great Stink.",
+   "s": 27.24,
+   "e": 28.994,
+   "asr": " NEWSPAPERS CALL IT THE GREAT STING"
+  },
+  {
+   "i": 11,
+   "text": "But here's the strange part.",
+   "s": 29.194,
+   "e": 30.411,
+   "asr": " HEARS THE STRANGE PART"
+  },
+  {
+   "i": 12,
+   "text": "For years, engineers had begged them to fix the sewers.",
+   "s": 30.531,
+   "e": 33.191,
+   "asr": " YEARS ENGINEERS HAD BEGGED THEM TO FIX THE SEWERS"
+  },
+  {
+   "i": 13,
+   "text": "Too expensive, they said.",
+   "s": 33.251,
+   "e": 34.431,
+   "asr": " TOO EXPENSIVE THEY SAID"
+  },
+  {
+   "i": 14,
+   "text": "Now, the law passes in just eighteen days.",
+   "s": 34.491,
+   "e": 36.453,
+   "asr": " NOW THE LAW PASSES IN JUST EIGHTEEN DAYS"
+  },
+  {
+   "i": 15,
+   "text": "You see, back then, everyone believed disease traveled through bad air.",
+   "s": 36.703,
+   "e": 40.1,
+   "asr": " SEE BACK THEN EVERYONE BELIEVE DISEASE TRAVELLED THROUGH BAD AIR"
+  },
+  {
+   "i": 16,
+   "text": "Cholera, they thought, floated on the smell itself.",
+   "s": 40.16,
+   "e": 42.367,
+   "asr": " CHOLERA THEY THOUGHT FLOATED ON THE SMELL ITSELF"
+  },
+  {
+   "i": 17,
+   "text": "So if the stink could kill them, the stink had to go.",
+   "s": 42.427,
+   "e": 44.754,
+   "asr": " OR IF THE STINK COULD KILL THEM THE STINK HAD TO GO"
+  },
+  {
+   "i": 18,
+   "text": "An engineer named Joseph Bazalgette builds over a thousand miles of tunnels, carrying the filth far away from the city.",
+   "s": 44.934,
+   "e": 51.33,
+   "asr": " AN ENGINEER NAMED JOSEPH BASIL JETT BUILDS OVER A THOUSAND MILES OF TUNNELS CARRYING THE FILTH FAR AWAY FROM THE CITY"
+  },
+  {
+   "i": 19,
+   "text": "And wherever his sewers reach, cholera stops coming back.",
+   "s": 51.39,
+   "e": 54.095,
+   "asr": " WHEREVER HIS SEWERS REACH CHOLERA STOPS COMING BACK"
+  },
+  {
+   "i": 20,
+   "text": "There's just one problem.",
+   "s": 54.395,
+   "e": 55.649,
+   "asr": " THERE'S JUST ONE PROBLEM"
+  },
+  {
+   "i": 21,
+   "text": "The smell was never killing anyone.",
+   "s": 55.709,
+   "e": 57.274,
+   "asr": " SMELL WAS NEVER KILLING ANYONE"
+  },
+  {
+   "i": 22,
+   "text": "Cholera lives in dirty drinking water.",
+   "s": 57.424,
+   "e": 59.371,
+   "asr": " COLLAR OUR LIVES IN DIRTY DRINKING WATER"
+  },
+  {
+   "i": 23,
+   "text": "A doctor named John Snow had proved it four years earlier.",
+   "s": 59.431,
+   "e": 62.274,
+   "asr": " DOCTOR NAMED JOHN SNOW HAD PROVED IT FOUR YEARS EARLIER"
+  },
+  {
+   "i": 24,
+   "text": "He died that same summer, while Parliament was busy holding its nose.",
+   "s": 62.334,
+   "e": 65.885,
+   "asr": " DIED THAT SAME SUMMER WHILE PARLIAMENT WAS BUSY HOLDING ITS NOSE"
+  },
+  {
+   "i": 25,
+   "text": "London got it right.",
+   "s": 66.185,
+   "e": 67.22,
+   "asr": " LONDON GOT IT RIGHT"
+  },
+  {
+   "i": 26,
+   "text": "For completely the wrong reason.",
+   "s": 67.47,
+   "e": 68.941,
+   "asr": " COMPLETELY THE WRONG REASON"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+<!doctype html><html><head><style>body{margin:0;background:#8fb8e8}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head>
+<body><canvas id="c" width="2400" height="1100"></canvas>
+<script type="module">
+import { CharacterPainter } from '/src/chars.js';
+import { CAST, mpSpec } from '/src/cast.js';
+const c = document.getElementById('c'), x = c.getContext('2d');
+x.fillStyle = '#9cc6ee'; x.fillRect(0,0,2400,1100);
+const list = [['gent',{expr:'disgust', armR:{to:[0.05,0.12],rel:'head'}, props:[null,{type:'hanky'}]}],
+ ['disraeli',{expr:'sick', walk:1.2, run:true, armL:{to:[0.0,0.12],rel:'head'}, props:[{type:'hanky'},null]}],
+ ['bazalgette',{expr:'determined', armR:{a1:0.9,a2:0.6}, props:[null,{type:'scroll'}]}],
+ ['snow',{expr:'thinking', armL:{a1:0.4,a2:1.6}, props:[{type:'glass',dirty:true},null]}],
+ ['boatman',{expr:'disgust', props:[null,{type:'oar'}]}],
+ ['newsboy',{expr:'shout', armR:{a1:2.6,a2:0.2}, props:[null,{type:'paper'}]}],
+ ['worker',{expr:'worried', armL:{a1:1.2,a2:0.5}, props:[{type:'bucket'},null]}],
+ ['digger',{expr:'happy', props:[null,{type:'pick',angle:-0.3}]}],
+ ['lady',{expr:'shocked', armL:{to:[0,0.3],rel:'head'}}],
+ ['kidA',{expr:'laugh', walk:0.6}],['kidB',{expr:'happy'}],
+ [mpSpec(1),{expr:'angry', armR:{a1:2.4,a2:0.3}}],[mpSpec(2),{expr:'smug'}],[mpSpec(4),{expr:'laugh'}]];
+let i = 0;
+for (const [k, pose] of list) {
+  const cv = document.createElement('canvas'); cv.width = 420; cv.height = 1000;
+  const p = new CharacterPainter(typeof k === 'string' ? CAST[k] : k);
+  p.draw(cv.getContext('2d'), 420, 1000, Object.assign({u:200, light:-0.6, t:0.5}, pose));
+  x.drawImage(cv, (i % 7) * 340 - 20, Math.floor(i / 7) * 540 - 460 + 470, 336, 800 * 0.68);
+  i++;
+}
+window.done = true;
+</script></body></html>

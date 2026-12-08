@@ -1,0 +1,73 @@
+// Entry: deterministic frame renderer driven by Playwright.
+import * as THREE from 'three';
+import { Pipeline } from './post.js';
+import { buildShots } from './shots.js';
+import { drawCaption, buildCaptionGroups } from './captions.js';
+
+const params = new URLSearchParams(location.search);
+const W = +(params.get('w') || 1080), H = +(params.get('h') || 1920);
+export const FPS = 30;
+
+const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+const pipe = new Pipeline(renderer, W, H);
+const out = document.createElement('canvas'); out.width = W; out.height = H;
+const octx = out.getContext('2d');
+document.body.appendChild(out);
+out.style.width = (W / 3) + 'px';
+
+const camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 1500);
+let shots = [], timing = null, groups = [], current = null, envCache = new Map();
+
+async function loadFonts() {
+  const faces = [
+    new FontFace('Fredoka', 'url(/node_modules/@fontsource/fredoka/files/fredoka-latin-700-normal.woff2)', { weight: '700' }),
+    new FontFace('Abril Fatface', 'url(/node_modules/@fontsource/abril-fatface/files/abril-fatface-latin-400-normal.woff2)'),
+    new FontFace('Unifraktur', 'url(/node_modules/@fontsource/unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff2)'),
+  ];
+  for (const f of faces) { await f.load(); document.fonts.add(f); }
+}
+
+function getEnv(key, builder) {
+  if (!envCache.has(key)) envCache.set(key, builder());
+  return envCache.get(key);
+}
+
+window.setup = async () => {
+  await loadFonts();
+  timing = await (await fetch('/assets/timing.json')).json();
+  shots = buildShots(timing);
+  groups = buildCaptionGroups(timing.words);
+  return { duration: timing.duration, frames: Math.ceil(timing.duration * FPS), shots: shots.map(s => [s.name, s.start.toFixed(2), s.end.toFixed(2)]) };
+};
+
+function shotAt(t) {
+  for (const s of shots) if (t >= s.start && t < s.end) return s;
+  return shots[shots.length - 1];
+}
+
+window.renderFrame = (f, opts = {}) => {
+  const t = f / FPS;
+  const s = opts.shot ? shots.find(x => x.name === opts.shot) : shotAt(t);
+  const lt = opts.shot ? (opts.lt ?? 0) : t - s.start;
+  if (current !== s) {
+    if (current && current.teardown) current.teardown();
+    current = s;
+    s.ctx = { camera, getEnv, W, H };
+    s.init(s.ctx);
+  }
+  s.update(lt, s.ctx);
+  const env = s.ctx.env;
+  env.tick(t);
+  const look = Object.assign({}, s.look, s.ctx.lookOverride || {});
+  pipe.render(env.scene, camera, look, t);
+  octx.drawImage(canvas, 0, 0);
+  if (!opts.noCaptions) drawCaption(octx, W, H, groups, opts.shot ? s.start + lt : t);
+  if (opts.noReturn) return null;
+  return out.toDataURL('image/jpeg', opts.q ?? 0.93).slice(23);
+};
+window.done = false;
