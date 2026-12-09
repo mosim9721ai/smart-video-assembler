@@ -1,0 +1,24 @@
+<!doctype html><html><head><style>body{margin:0;background:#8fb8e8}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head>
+<body><canvas id="c" width="2100" height="560"></canvas>
+<script type="module">
+import { CharacterPainter } from '/src/chars.js';
+import { CAST, mpSpec } from '/src/cast.js';
+const c = document.getElementById('c'), x = c.getContext('2d');
+x.fillStyle = '#9cc6ee'; x.fillRect(0,0,2100,560);
+const list = [['boatman',{expr:'disgust', peg:true, armL:{a1:1.3,a2:0.8}, armR:{a1:1.3,a2:0.8}}],
+ [mpSpec(1),{expr:'worried', mouthType:'puff', eyes:'wide'}],
+ [mpSpec(2),{expr:'sick', mouthType:'tongue', mouth:1}],
+ [mpSpec(3),{expr:'disgust', armR:{to:[0.35,0.1],rel:'head'}, props:[null,{type:'fan',angle:0.3}]}],
+ ['snow',{expr:'determined', armR:{to:[0.6,-3.1]}, props:[null,{type:'germglass',scale:1.8}]}],
+ ['gent',{expr:'smug', peg:true, armR:{a1:1.9,a2:-0.9}}]];
+let i = 0;
+for (const [k, pose] of list) {
+  const cv = document.createElement('canvas'); cv.width = 420; cv.height = 1000;
+  const p = new CharacterPainter(typeof k === 'string' ? CAST[k] : k);
+  p.draw(cv.getContext('2d'), 420, 1000, Object.assign({u:200, light:-0.6, t:0.5, noIdle:true}, pose));
+  x.drawImage(cv, i * 350, 0, 336, 800);
+  i++;
+}
+window.done = true;
+</script></body></html>

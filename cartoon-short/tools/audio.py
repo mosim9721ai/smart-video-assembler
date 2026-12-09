@@ -338,6 +338,22 @@ for k in range(5): sfx.add(tap(600), T['snowexit'] + 0.1 + k * 0.48, 0.18 * (1 -
 sfx.add(lp(bell(196, 5.0), 3000), T['snowexit'] + 0.2, 0.22)
 # finale: whistle callback when the cloud appears
 whistle_tune(T['wrong'] + 0.35, [(0, 84, 0.2), (0.25, 88, 0.2), (0.5, 86, 0.35)])
+# ---- v2 action cues (match the restaged animation in shots.js)
+def gag_snd():   # short throaty "hurk"
+    n = int(0.22 * SR)
+    return (blip(240, 110, 0.22) * 0.8 + bp(noise(0.22), 300, 1400) * 0.5) * env(n, 0.01, 0.12)
+def inhale(dur=0.5):
+    n = int(dur * SR); x = bp(noise(dur), 900, 5000)
+    return x * np.linspace(0.2, 1, n) * env(n, 0.15, 0.08)
+for tt in [0.12, 0.58, 1.12]: sfx.add(tap(1000) * 1.3, tt, 0.15, -0.1)      # hook: strolling steps
+sfx.add(slide(420, 1250, 0.14, 0) * 0.8, 1.24, 0.14)                          # hook: shock "boing"
+for g in [3.25, 4.05]: sfx.add(gag_snd(), g - 0.06, 0.3, 0.1)                 # hook: gags behind the hanky
+for i in range(5): sfx.add(glock(95 + (i % 3) * 2, 0.5), word_at(4, 6) + i * 0.07, 0.1, -0.5 + i * 0.25)  # drift: "shiny" sparkles
+sfx.add(slide(1400, 500, 0.35, 10) * 0.6, T['drift'] + 2.25, 0.08)          # drift: sparkles fizzle
+sfx.add(blip(1600, 1200, 0.08), T['problem'] + 0.6, 0.18)                     # problem: cloud freezes
+sfx.add(glock(91, 1.2) + glock(96, 1.2) * 0.6, Ls[21], 0.16)                 # problem: halo "ding"
+for k in range(3): sfx.add(slide(1900, 2500, 0.07, 30) * 0.6, word_at(22, 3) - 0.25 + k * 0.12, 0.07, -0.3)  # snow: germs appear
+sfx.add(inhale(0.5), T['finale'] + 0.15, 0.12); sfx.add(lp(noise(0.6), 1500) * env(int(0.6 * SR), 0.05, 0.4), T['finale'] + 0.7, 0.1)  # finale: deep breath
 # camera-cut whooshes (soft)
 for key in ['outfall', 'drift', 'hide', 'disraeli', 'news', 'yousee', 'tunnel', 'clean']:
     sfx.add(whoosh(0.35, 500, 3500), T[key] - 0.12, 0.08, 0)

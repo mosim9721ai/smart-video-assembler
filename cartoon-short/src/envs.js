@@ -51,7 +51,7 @@ export function buildRiver({ night = false } = {}) {
   refs.water = wm;
   // near foreshore (mud sloping into the water)
   const mudG = new THREE.PlaneGeometry(600, 14, 60, 8); const mp = mudG.attributes.position;
-  for (let i = 0; i < mp.count; i++) { const y = mp.getY(i); mp.setZ(i, -(y / 7) * 0.8 + Math.sin(mp.getX(i) * 0.3) * 0.12); }
+  for (let i = 0; i < mp.count; i++) { const y = mp.getY(i); mp.setZ(i, -(y / 7) * 0.8 - 0.5 + Math.sin(mp.getX(i) * 0.3) * 0.12); }
   mudG.computeVertexNormals();
   const mud = new THREE.Mesh(mudG, P.lam({ map: T.mudTex(40, 2) })); mud.rotation.x = -Math.PI / 2; mud.position.set(0, -2.6, -7); mud.receiveShadow = true; scene.add(mud);
   // river wall (brick) and timber wharf on top
@@ -70,14 +70,48 @@ export function buildRiver({ night = false } = {}) {
   const hole = P.mesh(new THREE.CircleGeometry(0.75, 24), new THREE.MeshBasicMaterial({ color: '#1c140f' }), 0, 0, -0.05); pipe.add(hole);
   pipe.position.set(14, -0.95, -1.25); pipe.rotation.y = Math.PI; scene.add(pipe); refs.pipe = pipe;
   // sewage stream (animated texture cylinder arc)
-  const streamC = T.makeCanvas(128, 256), sx = streamC.getContext('2d');
-  sx.fillStyle = '#6b5524'; sx.fillRect(0, 0, 128, 256);
-  for (let i = 0; i < 40; i++) { sx.fillStyle = `rgba(${150 + (i % 3) * 30},${120 + (i % 5) * 10},50,0.5)`; sx.fillRect((i * 37) % 128, (i * 53) % 256, 6 + (i % 4) * 4, 30 + (i % 3) * 20); }
+  const streamC = T.makeCanvas(128, 512), sx = streamC.getContext('2d');
+  sx.fillStyle = '#8f7c34'; sx.fillRect(0, 0, 128, 512);
+  const sr = T.rng(77);
+  for (let i = 0; i < 110; i++) { // long vertical streaks = flowing liquid
+    const c = [[205, 184, 92], [110, 90, 36], [150, 160, 64], [232, 220, 150]][i % 4];
+    sx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${0.4 + sr() * 0.45})`; sx.fillRect(14 + sr() * 100, sr() * 512, 2 + sr() * 7, 40 + sr() * 140);
+  }
+  for (let i = 0; i < 24; i++) { sx.fillStyle = 'rgba(245,238,200,0.75)'; sx.beginPath(); sx.ellipse(16 + sr() * 96, sr() * 512, 3 + sr() * 4, 8 + sr() * 10, 0, 0, 7); sx.fill(); }
+  sx.fillStyle = '#3a2342'; sx.fillRect(0, 0, 9, 512); sx.fillRect(119, 0, 9, 512);
   const streamT = new THREE.CanvasTexture(streamC); streamT.wrapS = streamT.wrapT = THREE.RepeatWrapping; streamT.colorSpace = THREE.SRGBColorSpace;
-  const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(14, -1.15, -1.0), new THREE.Vector3(14, -1.25, -1.9), new THREE.Vector3(14, -1.8, -2.7), new THREE.Vector3(14, -2.45, -3.2)]);
-  const stream = new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.3, 12, false), new THREE.MeshLambertMaterial({ map: streamT, emissive: '#2a1e08' }));
-  stream.scale.set(1, 1, 1); stream.castShadow = false; scene.add(stream); refs.streamT = streamT;
-  const splash = P.puffCloud('#a08a4a', 6, 77, 0.1); splash.position.set(14, -2.4, -3.3); splash.scale.setScalar(0.45); scene.add(splash); refs.splash = splash;
+  const edgeC = T.makeCanvas(64, 4), ex = edgeC.getContext('2d'); const eg = ex.createLinearGradient(0, 0, 64, 0);
+  eg.addColorStop(0, '#000'); eg.addColorStop(0.18, '#bbb'); eg.addColorStop(0.5, '#fff'); eg.addColorStop(0.82, '#bbb'); eg.addColorStop(1, '#000'); ex.fillStyle = eg; ex.fillRect(0, 0, 64, 4);
+  const edgeT = new THREE.CanvasTexture(edgeC);
+  // parabolic fall from the pipe mouth to the river surface
+  const fall = (k) => { const z = -1.2 - k * 1.7, y = -1.1 - 1.36 * k * k; return [z, y]; };
+  const ribbon = (w0, w1, dz, dy) => {
+    const N = 24, pos = [], uv = [], idx = [];
+    for (let i = 0; i <= N; i++) {
+      const k = i / N, [z, y] = fall(k), w = w0 + (w1 - w0) * k * k, wob = Math.sin(k * 9) * 0.03;
+      pos.push(14 - w / 2 + wob, y + dy, z + dz, 14 + w / 2 + wob, y + dy, z + dz); uv.push(0, k * 2.2, 1, k * 2.2);
+      if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  };
+  const streamMat = new THREE.MeshLambertMaterial({ map: streamT, side: THREE.DoubleSide, emissive: '#3a3010' });
+  const streamBack = new THREE.Mesh(ribbon(0.95, 1.25, -0.05, -0.02), new THREE.MeshLambertMaterial({ map: streamT, color: '#9a8a6a', side: THREE.DoubleSide }));
+  const stream = new THREE.Mesh(ribbon(0.8, 1.05, 0, 0), streamMat);
+  for (const m of [streamBack, stream]) { m.userData.noInk = true; m.castShadow = false; scene.add(m); }
+  refs.streamT = streamT;
+  // foam where it hits the water + expanding ripples
+  const foamC = T.makeCanvas(256, 256), fc = foamC.getContext('2d');
+  for (let i = 0; i < 140; i++) { const a = sr() * 7, rr = 30 + sr() * 90; fc.fillStyle = `rgba(${215 + sr() * 30},${205 + sr() * 30},${160 + sr() * 40},${0.3 + sr() * 0.5})`; fc.beginPath(); fc.arc(128 + Math.cos(a) * rr, 128 + Math.sin(a) * rr, 4 + sr() * 12, 0, 7); fc.fill(); }
+  const foamT = new THREE.CanvasTexture(foamC); foamT.colorSpace = THREE.SRGBColorSpace;
+  const foam = new THREE.Mesh(new THREE.CircleGeometry(1.3, 32), new THREE.MeshLambertMaterial({ map: foamT, transparent: true, depthWrite: false }));
+  foam.rotation.x = -Math.PI / 2; foam.position.set(14, -2.37, -2.9); foam.userData.noInk = true; scene.add(foam);
+  const ripples = [];
+  for (let i = 0; i < 4; i++) {
+    const rp = new THREE.Mesh(new THREE.RingGeometry(0.9, 1.0, 40), new THREE.MeshBasicMaterial({ color: '#d8cfa0', transparent: true, depthWrite: false }));
+    rp.rotation.x = -Math.PI / 2; rp.position.set(14, -2.36, -2.9); rp.userData.noInk = true; scene.add(rp); ripples.push(rp);
+  }
+  refs.foam = foam; refs.ripples = ripples;
   // far bank: Parliament
   const parl = buildParliament({ night }); parl.position.set(0, -2.4, -100); scene.add(parl); refs.parl = parl;
   // bridge on the right
@@ -116,7 +150,7 @@ export function buildRiver({ night = false } = {}) {
     const moon = new THREE.Mesh(new THREE.CircleGeometry(14, 32), new THREE.MeshBasicMaterial({ color: '#f4f0d8', fog: false })); moon.position.set(120, 150, -500); moon.userData.noInk = true; scene.add(moon);
     const mg = P.glowSprite('#9ab0ff', 90, 0.5); mg.position.copy(moon.position); scene.add(mg);
   }
-  return { scene, rig, refs, tick(t) { wm.uniforms.time.value = t; streamT.offset.y = -t * 1.6; for (const j of junk) { j.o.position.y = -2.45 + Math.sin(t * 1.4 + j.ph) * 0.05; j.o.position.x = j.x + t * 0.25; } } };
+  return { scene, rig, refs, tick(t) { wm.uniforms.time.value = t; streamT.offset.y = -t * 2.4; foam.rotation.z = t * 0.6; foam.scale.setScalar(1 + Math.sin(t * 7) * 0.05); ripples.forEach((rp, i) => { const ph = (t * 0.7 + i / ripples.length) % 1; rp.scale.setScalar(0.6 + ph * 1.8); rp.material.opacity = 0.55 * (1 - ph); }); for (const j of junk) { j.o.position.y = -2.45 + Math.sin(t * 1.4 + j.ph) * 0.05; j.o.position.x = j.x + t * 0.25; } } };
 }
 
 export function buildParliament({ night = false } = {}) {
@@ -144,7 +178,7 @@ export function buildParliament({ night = false } = {}) {
   g.add(P.pinnacles(56, [-L / 2 + 2, H, D / 2 + 0.2], [L / 2 - 2, H, D / 2 + 0.2], 2.6, 0.32, trimMat));
   // Victoria Tower (left), central spire, clock tower (right) with 1858 scaffolding
   const vt = P.gothicTower({ w: 22, h: 62, night, flag: true }); vt.position.set(-L / 2 + 8, 0, 0); g.add(vt);
-  const ct = P.gothicTower({ w: 11, h: 58, night, clock: true, spire: 26, scaffold: true }); ct.position.set(L / 2 + 6, 0, 8); g.add(ct);
+  const ct = P.gothicTower({ w: 11, h: 58, night, clock: true, spire: 26 }); ct.position.set(-11, 0, -42); g.add(ct); g.userData.clock = ct;
   const cen = new THREE.Group();
   cen.add(P.mesh(new THREE.CylinderGeometry(6, 6.5, 14, 8), trimMat, 0, H + 7, 0));
   cen.add(P.mesh(new THREE.ConeGeometry(6, 24, 8), P.lam({ map: T.stoneTex({ seed: 35, l: 62 }, 2, 4) }), 0, H + 26, 0));
@@ -324,11 +358,29 @@ export function buildSection() {
   scene.add(P.skyDome({ top: '#2a7ae0', mid: '#86c8f8', horizon: '#fff0cf' }));
   const L = 200;
   // soil block with painted strata on the front face
-  const soilC = T.makeCanvas(1024, 256), sx = soilC.getContext('2d');
-  const bands = ['#7a5a3a', '#8a6a44', '#6a4a30', '#9a7a52', '#5a3e2a'];
-  for (let i = 0; i < 5; i++) { sx.fillStyle = bands[i]; sx.fillRect(0, i * 52, 1024, 54); }
-  const r = T.rng(81); for (let i = 0; i < 260; i++) { sx.fillStyle = `rgba(${60 + r() * 80},${40 + r() * 50},${30 + r() * 30},0.6)`; sx.beginPath(); sx.ellipse(r() * 1024, r() * 256, 3 + r() * 9, 2 + r() * 5, r() * 3, 0, 7); sx.fill(); }
-  const soilT = T.toTex(soilC, L / 40, 1.5);
+  // painted strata: wavy bands, outlined pebbles, roots in the topsoil
+  const soilC = T.makeCanvas(1024, 384), sx = soilC.getContext('2d');
+  const bands = ['#5c3f2a', '#7a5638', '#8c6a46', '#6e5034', '#9a7a54', '#64482f', '#4e3626'];
+  const r = T.rng(81);
+  for (let i = 0; i < bands.length; i++) {
+    const y0 = i * 56 - 6; sx.fillStyle = bands[i]; sx.beginPath(); sx.moveTo(0, 384);
+    for (let x = 0; x <= 1024; x += 16) sx.lineTo(x, y0 + Math.sin(x * 0.012 + i * 1.7) * 7 + Math.sin(x * 0.031 + i) * 3);
+    sx.lineTo(1024, 384); sx.closePath(); sx.fill();
+    sx.strokeStyle = 'rgba(40,24,30,0.35)'; sx.lineWidth = 2; sx.beginPath();
+    for (let x = 0; x <= 1024; x += 16) { const y = y0 + Math.sin(x * 0.012 + i * 1.7) * 7 + Math.sin(x * 0.031 + i) * 3; x ? sx.lineTo(x, y) : sx.moveTo(x, y); } sx.stroke();
+  }
+  for (let i = 0; i < 160; i++) { // pebbles
+    const x = r() * 1024, y = 40 + r() * 340, rw = 4 + r() * 12, rh = 3 + r() * 8, g = 120 + r() * 70;
+    sx.fillStyle = `rgb(${g},${g - 10},${g - 25})`; sx.strokeStyle = 'rgba(45,30,40,0.8)'; sx.lineWidth = 2;
+    sx.beginPath(); sx.ellipse(x, y, rw, rh, r() * 3, 0, 7); sx.fill(); sx.stroke();
+    sx.fillStyle = 'rgba(255,245,220,0.35)'; sx.beginPath(); sx.ellipse(x - rw * 0.3, y - rh * 0.3, rw * 0.35, rh * 0.25, 0, 0, 7); sx.fill();
+  }
+  sx.strokeStyle = 'rgba(60,40,28,0.9)'; sx.lineCap = 'round';
+  for (let i = 0; i < 30; i++) { // roots
+    let x = r() * 1024, y = 0; sx.lineWidth = 2 + r() * 2; sx.beginPath(); sx.moveTo(x, y);
+    for (let k = 0; k < 5; k++) { x += (r() - 0.5) * 24; y += 6 + r() * 10; sx.lineTo(x, y); } sx.stroke();
+  }
+  const soilT = T.toTex(soilC, L / 30, 1);
   const soilMat = P.lam({ map: soilT });
   const block = new THREE.Mesh(new THREE.BoxGeometry(L, 18, 20), [soilMat, soilMat, P.lam('#6a5a4a'), soilMat, soilMat, soilMat]);
   block.position.set(0, -9, -10); block.receiveShadow = true; scene.add(block);

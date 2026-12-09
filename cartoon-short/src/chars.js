@@ -75,8 +75,11 @@ export class CharacterPainter {
       knee = [Math.max(0, Math.sin(ph + 1.2)) * (P.run ? 0.9 : 0.5), Math.max(0, -Math.sin(ph + 1.2)) * (P.run ? 0.9 : 0.5)];
       bob = -Math.abs(Math.cos(ph)) * (P.run ? 0.09 : 0.05);
       armSwing = Math.sin(ph) * (P.run ? 0.9 : 0.35);
-    } else {
-      bob = Math.sin(t * 2.1 + (P.seed || 0)) * 0.008; // breathing
+    } else if (!P.noIdle) {
+      // idle life: breathing + slow weight shift (micro-animation keeps a still character alive)
+      const sd = P.seed || 0;
+      bob = Math.sin(t * 2.3 + sd) * 0.018;
+      lean += Math.sin(t * 0.85 + sd * 1.7) * 0.022 + Math.sin(t * 1.9 + sd) * 0.008;
     }
     if (P.squash) bob += P.squash;
     const hipY = -1.25 * bodyS, shY = -2.33 * bodyS + (kid ? 0.15 : 0);
@@ -185,7 +188,7 @@ export class CharacterPainter {
     // --- head ------------------------------------------------------------------
     const hs = headS;
     const hcx = (P.headX || 0), hcy = torsoTop - 0.5 * hs + 0.02 + (P.headY || 0);
-    const tilt = P.tilt || 0;
+    const tilt = (P.tilt || 0) + (P.walk == null && !P.noIdle ? Math.sin(t * 1.25 + (P.seed || 0) * 2.3) * 0.035 : Math.sin(P.walk || 0) * 0.04);
     ctx.save();
     ctx.translate(hcx, hcy + 0.5 * hs); ctx.rotate(tilt); ctx.translate(0, -0.5 * hs);
     ctx.scale(hs, hs);
@@ -272,6 +275,13 @@ export class CharacterPainter {
       ctx.strokeStyle = shadeColor(skin, -0.35); ctx.lineWidth = 0.028;
       ctx.beginPath(); ctx.arc(lx * 1.3 + 0.01, 0.1 + ly * 0.5, 0.04, -Math.PI * 0.3, Math.PI * 0.6); ctx.stroke();
     }
+    if (P.peg) { // wooden clothes peg clamped on the nose
+      ctx.save(); ctx.translate(lx * 1.3 + 0.03, 0.08 + ly * 0.5); ctx.rotate(-0.5);
+      ctx.fillStyle = '#d9b27a'; ctx.strokeStyle = INK; ctx.lineWidth = 0.022;
+      for (const sd of [-1, 1]) { ctx.beginPath(); ctx.roundRect(-0.03 + sd * 0.025, -0.2, 0.05, 0.3, 0.02); ctx.fill(); ctx.stroke(); }
+      ctx.fillStyle = '#9aa3ad'; ctx.beginPath(); ctx.arc(0, -0.02, 0.035, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
     // mustache under nose
     if (F.mustache) this.drawMustache(ctx, F.mustache, lx * 1.2, 0.17 + ly * 0.5, s.hairColor);
     // mouth
@@ -295,19 +305,35 @@ export class CharacterPainter {
       const side = i === 0 ? -1 : 1;
       const sx = side * (tw * 0.92), sy = shY + 0.06;
       let A = arms[i];
-      let ex, ey, hx, hy;
+      let ex, ey, hx, hy, tx, ty;
       if (A && A.to) {
         // target in head-relative coords: [x, y] with y relative to head center
-        let tx = A.to[0], ty = A.to[1];
+        tx = A.to[0]; ty = A.to[1];
         if (A.rel === 'head') { tx = hcx + tx * hs; ty = hcy + ty * hs; }
-        [ex, ey, hx, hy] = ik(sx, sy, tx, ty, l1, l2, side > 0 ? -1 : 1);
-        if (A.bend) { ex += side * A.bend * 0.1; }
       } else {
         const swing = armSwing * (i === 0 ? 1 : -1);
-        const a1 = (A ? A.a1 : 0.18) + swing * 0.5, a2 = (A ? A.a2 : 0.15) + swing * 0.25;
-        ex = sx + side * Math.sin(a1) * l1; ey = sy + Math.cos(a1) * l1;
-        hx = ex + side * Math.sin(a1 + a2) * l2; hy = ey + Math.cos(a1 + a2) * l2;
+        const idleSw = P.walk == null && !P.noIdle ? Math.sin(t * 1.6 + (P.seed || 0) + i * 2.1) * 0.05 : 0;
+        const a1 = (A ? A.a1 : 0.18) + swing * 0.5 + idleSw, a2 = (A ? A.a2 : 0.15) + swing * 0.25;
+        const fx = sx + side * Math.sin(a1) * l1, fy = sy + Math.cos(a1) * l1;
+        tx = fx + side * Math.sin(a1 + a2) * l2; ty = fy + Math.cos(a1 + a2) * l2;
       }
+      // spring-smoothed hand: poses ease in with a little overshoot instead of snapping
+      const sm = P._sm;
+      if (sm) {
+        let st = sm.arms[i];
+        const dt = P._dt || 0;
+        if (!st || dt <= 0 || dt > 0.2) st = sm.arms[i] = { x: tx, y: ty, vx: 0, vy: 0 };
+        else {
+          const w = A && A.stiff ? A.stiff : 15, z = 0.58, n = Math.ceil(dt / (1 / 120)), h = dt / n;
+          for (let k = 0; k < n; k++) {
+            st.vx += (w * w * (tx - st.x) - 2 * z * w * st.vx) * h; st.vy += (w * w * (ty - st.y) - 2 * z * w * st.vy) * h;
+            st.x += st.vx * h; st.y += st.vy * h;
+          }
+        }
+        tx = st.x; ty = st.y;
+      }
+      [ex, ey, hx, hy] = ik(sx, sy, tx, ty, l1, l2, side > 0 ? -1 : 1);
+      if (A && A.bend) { ex += side * A.bend * 0.1; }
       drawLimb([sx, sy, ex, ey, hx, hy], s.sleeve || s.coat, 0.09);
       const prop = P.props && P.props[i];
       if (prop) this.drawProp(ctx, prop, hx, hy, side, t);
@@ -416,6 +442,21 @@ export class CharacterPainter {
         ctx.ellipse(x, y + 0.01, r * 0.85, r * 1.15, 0, 0, 7); ctx.fillStyle = mouthFill; ctx.fill(); ctx.stroke(); break;
       }
       case 'flat': ctx.moveTo(x - 0.07, y); ctx.lineTo(x + 0.07, y); ctx.stroke(); break;
+      case 'puff': { // holding breath: pressed lips + puffed cheeks
+        ctx.moveTo(x - 0.05, y); ctx.quadraticCurveTo(x, y - 0.02, x + 0.05, y); ctx.stroke();
+        for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(x + sd * 0.25, y - 0.05, 0.1, sd > 0 ? -1.2 : Math.PI - 0.8, sd > 0 ? 0.8 : Math.PI + 1.2); ctx.stroke(); }
+        ctx.fillStyle = 'rgba(230,110,120,0.35)'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(x + sd * 0.25, y - 0.04, 0.07, 0.045, 0, 0, 7); ctx.fill(); }
+        break;
+      }
+      case 'tongue': { // "bleh": open grimace with the tongue hanging out
+        const w = 0.13, h = 0.06 + open * 0.05;
+        ctx.moveTo(x - w, y - 0.02); ctx.lineTo(x + w, y - 0.02); ctx.quadraticCurveTo(x + w * 0.8, y + h, x, y + h); ctx.quadraticCurveTo(x - w * 0.8, y + h, x - w, y - 0.02);
+        ctx.fillStyle = mouthFill; ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x - 0.06, y + h * 0.5); ctx.lineTo(x - 0.06, y + h + 0.06); ctx.arc(x, y + h + 0.06, 0.06, Math.PI, 0, true); ctx.lineTo(x + 0.06, y + h * 0.5);
+        ctx.fillStyle = tongue; ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x, y + h * 0.7); ctx.lineTo(x, y + h + 0.05); ctx.lineWidth = 0.015; ctx.stroke();
+        break;
+      }
       case 'frown': ctx.arc(x, y + 0.08, 0.09, Math.PI * 1.2, Math.PI * 1.8); ctx.stroke(); break;
       case 'wavy': ctx.moveTo(x - 0.1, y); for (let i = 1; i <= 6; i++) ctx.lineTo(x - 0.1 + i * 0.2 / 6, y + ((i % 2) ? -0.025 : 0.025) * (0.6 + open)); ctx.stroke(); break;
       case 'teeth': {
@@ -512,15 +553,40 @@ export class CharacterPainter {
       ctx.strokeStyle = '#3a2a2a'; ctx.lineWidth = 0.03; ctx.beginPath(); ctx.moveTo(0, -0.05); ctx.lineTo(side * 0.05, 1.0); ctx.stroke();
       ctx.fillStyle = '#d8b04a'; ctx.beginPath(); ctx.arc(0, -0.05, 0.04, 0, 7); ctx.fill();
     } else if (type === 'oar') {
-      ctx.rotate(p.angle ?? 0.6);
-      ctx.strokeStyle = '#a07a4a'; ctx.lineWidth = 0.04; ctx.beginPath(); ctx.moveTo(0, -0.3); ctx.lineTo(0, 1.0); ctx.stroke();
-      ctx.fillStyle = '#a07a4a'; ctx.strokeStyle = INK; ctx.lineWidth = 0.02; ctx.beginPath(); ctx.ellipse(0, 1.05, 0.07, 0.2, 0, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.rotate(p.angle ?? 0.6); const L = p.len || 1.0;
+      ctx.strokeStyle = INK; ctx.lineWidth = 0.075; ctx.beginPath(); ctx.moveTo(0, -0.3); ctx.lineTo(0, L); ctx.stroke();
+      ctx.strokeStyle = '#a07a4a'; ctx.lineWidth = 0.045; ctx.beginPath(); ctx.moveTo(0, -0.3); ctx.lineTo(0, L); ctx.stroke();
+      ctx.fillStyle = '#a07a4a'; ctx.strokeStyle = INK; ctx.lineWidth = 0.025; ctx.beginPath(); ctx.ellipse(0, L + 0.05, 0.08, 0.24, 0, 0, 7); ctx.fill(); ctx.stroke();
     } else if (type === 'papers') { // papers flying from hand
       for (let k = 0; k < 3; k++) {
         const tt = (t * 1.5 + k * 0.33) % 1;
         ctx.save(); ctx.translate(-side * (0.1 + tt * 0.6), -0.2 - tt * 0.5 + k * 0.1); ctx.rotate(tt * 4 + k);
         ctx.globalAlpha = 1 - tt; ctx.fillStyle = '#f4efe0'; ctx.fillRect(-0.08, -0.1, 0.16, 0.2); ctx.strokeRect(-0.08, -0.1, 0.16, 0.2); ctx.restore();
       }
+    } else if (type === 'fan') { // folded newspaper fanned in front of the face
+      ctx.rotate((p.angle ?? 0) - side * 0.3);
+      ctx.fillStyle = '#efe6cf';
+      ctx.beginPath(); ctx.moveTo(0, 0.02);
+      for (let k = 0; k <= 8; k++) { const a = -Math.PI / 2 - 0.7 + k * 0.175, r = k % 2 ? 0.36 : 0.4; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(58,42,53,0.6)'; ctx.lineWidth = 0.012;
+      for (let k = 1; k < 8; k++) { const a = -Math.PI / 2 - 0.7 + k * 0.175; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 0.36, Math.sin(a) * 0.36); ctx.stroke(); }
+    } else if (type === 'germglass') { // big glass of dirty water with wriggling cartoon germs
+      const S = p.scale || 1; ctx.scale(S, S);
+      ctx.fillStyle = 'rgba(210,235,255,0.75)'; ctx.beginPath(); ctx.moveTo(-0.1, -0.26); ctx.lineTo(0.1, -0.26); ctx.lineTo(0.08, 0.06); ctx.lineTo(-0.08, 0.06); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.save(); ctx.beginPath(); ctx.moveTo(-0.093, -0.16); ctx.lineTo(0.093, -0.16); ctx.lineTo(0.08, 0.06); ctx.lineTo(-0.08, 0.06); ctx.closePath(); ctx.clip();
+      ctx.fillStyle = 'rgba(150,160,80,0.85)'; ctx.fillRect(-0.12, -0.17, 0.24, 0.25);
+      const show = p.germs ?? 1;
+      for (let k = 0; k < 3; k++) {
+        const gx = -0.045 + k * 0.045 + Math.sin(t * 5 + k * 2) * 0.012, gy = -0.07 + (k % 2) * 0.06 + Math.cos(t * 4 + k) * 0.01, r = 0.026 * show;
+        if (r < 0.002) continue;
+        ctx.fillStyle = ['#6fbf3a', '#a3d14a', '#58a83a'][k]; ctx.lineWidth = 0.01;
+        ctx.beginPath(); for (let j = 0; j <= 12; j++) { const a = j / 12 * Math.PI * 2, rr = r * (1 + 0.25 * Math.sin(a * 5 + t * 8 + k)); j ? ctx.lineTo(gx + Math.cos(a) * rr, gy + Math.sin(a) * rr) : ctx.moveTo(gx + Math.cos(a) * rr, gy + Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(gx - r * 0.35, gy - r * 0.15, r * 0.3, 0, 7); ctx.arc(gx + r * 0.35, gy - r * 0.15, r * 0.3, 0, 7); ctx.fill();
+        ctx.fillStyle = '#2a1f33'; ctx.beginPath(); ctx.arc(gx - r * 0.3, gy - r * 0.1, r * 0.14, 0, 7); ctx.arc(gx + r * 0.4, gy - r * 0.1, r * 0.14, 0, 7); ctx.fill();
+        ctx.strokeStyle = '#2a1f33'; ctx.lineWidth = 0.008; ctx.beginPath(); ctx.arc(gx, gy + r * 0.25, r * 0.35, 0.2, Math.PI - 0.2); ctx.stroke(); ctx.strokeStyle = INK;
+      }
+      ctx.restore();
     } else if (type === 'fist') {
       // nothing extra
     }
@@ -586,11 +652,21 @@ export class Actor {
     this.group = new THREE.Group(); this.group.add(this.mesh); this.group.add(this.shadow);
     this.shadow.position.y = 0.012;
     this.pose = {};
+    this.sm = { arms: [] }; this.lastT = null; this.lastExpr = null; this.popT = -9;
   }
   set(x, y, z) { this.group.position.set(x, y, z); return this; }
   update(pose, camera) {
-    this.painter.draw(this.ctx, this.canvas.width, this.canvas.height, Object.assign({ u: this.u }, pose));
+    const t = pose.t || 0;
+    const dt = this.lastT == null ? 0 : t - this.lastT; this.lastT = t;
+    if (dt <= 0 || dt > 0.2) this.sm.arms = [];
+    if (pose.expr !== this.lastExpr) { if (this.lastExpr != null && dt > 0 && dt < 0.2) this.popT = t; this.lastExpr = pose.expr; }
+    this.painter.draw(this.ctx, this.canvas.width, this.canvas.height, Object.assign({ u: this.u, _sm: this.sm, _dt: dt }, pose));
     this.tex.needsUpdate = true;
+    // reaction pop: quick squash then stretch, settling (anchored at the feet)
+    const k = t - this.popT;
+    const pop = k >= 0 && k < 0.6 ? -Math.sin(k * 21) * Math.exp(-k * 7) * (pose.popAmt ?? 0.09) : 0;
+    const sq = (pose.stretch || 0) + pop;
+    this.mesh.scale.set(1 - sq * 0.55, 1 + sq, 1);
     // yaw toward camera
     const p = this.group.position;
     const dx = camera.position.x - p.x, dz = camera.position.z - p.z;

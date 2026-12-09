@@ -64,6 +64,18 @@ window.renderFrame = (f, opts = {}) => {
   const env = s.ctx.env;
   env.tick(t);
   const look = Object.assign({}, s.look, s.ctx.lookOverride || {});
+  // camera life shared by every shot: a slow push-in, a soft settle right after each cut
+  // and a faint drift, so the frame is never perfectly frozen
+  if (!look.noCamLife) {
+    const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
+    const fd = look.focus || 5;
+    const settle = Math.pow(1 - Math.min(1, lt / 0.55), 3) * 0.06 * fd;
+    const push = Math.min(lt, 6) * (look.push ?? 0.02) * fd;
+    camera.position.addScaledVector(fwd, push - settle);
+    camera.position.x += Math.sin(t * 0.61) * 0.0025 * fd; camera.position.y += Math.sin(t * 0.83 + 1) * 0.0018 * fd;
+    camera.updateMatrixWorld();
+    look.focus = Math.max(0.3, fd - push + settle);
+  }
   pipe.render(env.scene, camera, look, t);
   octx.drawImage(canvas, 0, 0);
   if (!opts.noCaptions) drawCaption(octx, W, H, groups, opts.shot ? s.start + lt : t);

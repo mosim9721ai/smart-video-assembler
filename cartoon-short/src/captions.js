@@ -31,7 +31,7 @@ export function drawCaption(ctx, W, H, groups, t) {
   const pop = age < 0.1 ? 0.82 + (age / 0.1) * 0.26 : age < 0.18 ? 1.08 - ((age - 0.1) / 0.08) * 0.08 : 1.0;
   const size = Math.round(W * 0.088);
   ctx.save();
-  ctx.translate(W / 2, H * 0.655);
+  ctx.translate(W / 2, H * 0.70);
   ctx.scale(pop, pop);
   ctx.font = `700 ${size}px Fredoka`;
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';

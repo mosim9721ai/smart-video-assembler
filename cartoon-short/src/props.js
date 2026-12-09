@@ -151,10 +151,16 @@ export function rowboat(color = '#8a5a3a', trim = '#d9c48a') {
   const g = new THREE.Group();
   const geo = new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
   geo.scale(1.0, 0.45, 2.3);
+  // taper towards bow and stern so it reads as a boat, not a tub
+  const taper = (u) => 1 - 0.62 * Math.pow(Math.min(1, Math.abs(u)), 1.6);
+  { const hp = geo.attributes.position; for (let i = 0; i < hp.count; i++) hp.setX(i, hp.getX(i) * taper(hp.getZ(i) / 2.3)); geo.computeVertexNormals(); }
   const hull = mesh(geo, lam({ map: T.plankTex({ seed: 46, h: 24, l: 40 }, 1, 2), color, side: THREE.DoubleSide }), 0, 0.42, 0);
   g.add(hull);
-  { const rim = mesh(new THREE.TorusGeometry(1, 0.05, 6, 30), lam(trim), 0, 0.42, 0); rim.scale.set(1, 2.3, 1); rim.rotation.x = Math.PI / 2; g.add(rim); }
+  { const rg = new THREE.TorusGeometry(1, 0.05, 6, 40); const rp = rg.attributes.position; for (let i = 0; i < rp.count; i++) rp.setX(i, rp.getX(i) * taper(rp.getY(i))); rg.computeVertexNormals();
+    const rim = mesh(rg, lam(trim), 0, 0.42, 0); rim.scale.set(1, 2.3, 1); rim.rotation.x = Math.PI / 2; g.add(rim); }
   g.add(box(1.9, 0.08, 0.3, lam('#9a7048'), 0, 0.3, 0.2));
+  { const fg = new THREE.CircleGeometry(0.86, 32); const fp = fg.attributes.position; for (let i = 0; i < fp.count; i++) fp.setX(i, fp.getX(i) * taper(fp.getY(i) / 0.86 * 0.95));
+    const fl = new THREE.Mesh(fg, lam({ map: T.plankTex({ seed: 47, h: 26, l: 30 }, 1, 2) })); fl.rotation.x = -Math.PI / 2; fl.scale.set(1, 2.05, 1); fl.position.y = 0.16; g.add(fl); } // floorboards inside the hull
   return g;
 }
 
