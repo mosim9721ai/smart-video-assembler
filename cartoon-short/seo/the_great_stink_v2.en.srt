@@ -1,0 +1,227 @@
+1
+00:00:00,150 --> 00:00:01,349
+In 1858,
+
+2
+00:00:01,349 --> 00:00:03,193
+the worst smell in London's history
+
+3
+00:00:03,193 --> 00:00:05,006
+ended up saving thousands of lives.
+
+4
+00:00:05,066 --> 00:00:06,345
+It's a scorching summer,
+
+5
+00:00:06,345 --> 00:00:07,966
+and the River Thames is basically
+
+6
+00:00:07,966 --> 00:00:09,118
+one giant open toilet.
+
+7
+00:00:09,178 --> 00:00:10,438
+Every sewer in the city empties
+
+8
+00:00:10,438 --> 00:00:11,163
+straight into it.
+
+9
+00:00:11,223 --> 00:00:12,304
+And the heat is cooking it.
+
+10
+00:00:12,484 --> 00:00:13,929
+The stench drifts right into the
+
+11
+00:00:13,929 --> 00:00:15,380
+shiny new Houses of Parliament.
+
+12
+00:00:15,500 --> 00:00:16,827
+So the most powerful men in
+
+13
+00:00:16,827 --> 00:00:18,276
+Britain do what they do best.
+
+14
+00:00:18,336 --> 00:00:18,992
+They hide.
+
+15
+00:00:19,212 --> 00:00:20,686
+They soak the curtains in bleach.
+
+16
+00:00:20,746 --> 00:00:22,405
+They hold handkerchiefs to their faces.
+
+17
+00:00:22,465 --> 00:00:23,001
+One of them,
+
+18
+00:00:23,001 --> 00:00:24,007
+Benjamin Disraeli,
+
+19
+00:00:24,007 --> 00:00:25,138
+runs out of a meeting,
+
+20
+00:00:25,138 --> 00:00:27,180
+clutching a handkerchief to his nose.
+
+21
+00:00:27,240 --> 00:00:28,690
+The newspapers call it the Great
+
+22
+00:00:28,690 --> 00:00:29,090
+Stink.
+
+23
+00:00:29,194 --> 00:00:30,411
+But here's the strange part.
+
+24
+00:00:30,531 --> 00:00:30,985
+For years,
+
+25
+00:00:30,985 --> 00:00:32,617
+engineers had begged them to fix
+
+26
+00:00:32,617 --> 00:00:33,191
+the sewers.
+
+27
+00:00:33,251 --> 00:00:33,929
+Too expensive,
+
+28
+00:00:33,929 --> 00:00:34,431
+they said.
+
+29
+00:00:34,491 --> 00:00:34,640
+Now,
+
+30
+00:00:34,640 --> 00:00:36,185
+the law passes in just eighteen
+
+31
+00:00:36,185 --> 00:00:36,585
+days.
+
+32
+00:00:36,703 --> 00:00:37,024
+You see,
+
+33
+00:00:37,024 --> 00:00:37,493
+back then,
+
+34
+00:00:37,493 --> 00:00:39,894
+everyone believed disease traveled through bad
+
+35
+00:00:39,894 --> 00:00:40,160
+air.
+
+36
+00:00:40,160 --> 00:00:40,507
+Cholera,
+
+37
+00:00:40,507 --> 00:00:41,099
+they thought,
+
+38
+00:00:41,099 --> 00:00:42,367
+floated on the smell itself.
+
+39
+00:00:42,427 --> 00:00:43,619
+So if the stink could kill
+
+40
+00:00:43,619 --> 00:00:43,852
+them,
+
+41
+00:00:43,852 --> 00:00:44,754
+the stink had to go.
+
+42
+00:00:44,934 --> 00:00:47,254
+An engineer named Joseph Bazalgette builds
+
+43
+00:00:47,254 --> 00:00:49,081
+over a thousand miles of tunnels,
+
+44
+00:00:49,081 --> 00:00:50,843
+carrying the filth far away from
+
+45
+00:00:50,843 --> 00:00:51,330
+the city.
+
+46
+00:00:51,390 --> 00:00:52,799
+And wherever his sewers reach,
+
+47
+00:00:52,799 --> 00:00:54,095
+cholera stops coming back.
+
+48
+00:00:54,395 --> 00:00:55,649
+There's just one problem.
+
+49
+00:00:55,709 --> 00:00:57,274
+The smell was never killing anyone.
+
+50
+00:00:57,424 --> 00:00:59,371
+Cholera lives in dirty drinking water.
+
+51
+00:00:59,431 --> 00:01:00,822
+A doctor named John Snow had
+
+52
+00:01:00,822 --> 00:01:02,274
+proved it four years earlier.
+
+53
+00:01:02,334 --> 00:01:03,572
+He died that same summer,
+
+54
+00:01:03,572 --> 00:01:05,602
+while Parliament was busy holding its
+
+55
+00:01:05,602 --> 00:01:06,002
+nose.
+
+56
+00:01:06,185 --> 00:01:07,220
+London got it right.
+
+57
+00:01:07,470 --> 00:01:08,941
+For completely the wrong reason.
