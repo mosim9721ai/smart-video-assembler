@@ -44,3 +44,29 @@ python3 -I tools/audio.py assets/timing.json assets/vo.wav output/mix.wav
 # 5) mux
 ffmpeg -i output/video.mp4 -i output/mix.wav -c:v copy -c:a aac -b:a 192k -shortest output/the_great_stink.mp4
 ```
+
+## More films: `stories/<name>/`
+
+Later films live in their own folder and are picked with `--story <name>`
+(`?story=<name>` in the page). Each story has its own `shots.js`, worlds
+(`envs.js`, `props.js`, `tex.js`), cast and cards, voice lines, timings and an
+`audio.py`. The engine (`src/`) is shared, and `src/kit.js` holds the camera,
+easing and shot helpers.
+
+### The Rat Tail Bounty (`stories/rat-bounty`)
+
+Hanoi, 1902: the French pay one cent per rat tail, and people start farming
+rats (the "Cobra Effect"). It has 29 shots in seven worlds. The score is
+written as MIDI and played by FluidSynth with the FluidR3 General MIDI
+soundfont (koto, pizzicato strings, clarinet, tuba, shanai...). The sound
+effects are synthesized and placed on the frames where things happen.
+
+Extra requirements: `fluidsynth`, `fluid-soundfont-gm` and Python `mido`.
+
+```bash
+python3 -I tools/make_vo.py <models> stories/rat-bounty/assets af_heart stories/rat-bounty 1.12
+node tools/still.mjs out/stills --story rat-bounty --w 540 --h 960 --shot babies:2.0
+node tools/render.mjs output/rb_video.mp4 --story rat-bounty --w 1080 --h 1920 --crf 16
+python3 stories/rat-bounty/audio.py stories/rat-bounty/assets/timing.json stories/rat-bounty/assets/vo.wav output/rb_mix.wav
+# then loudness-normalize the mix to -14 LUFS and mux; the last frame is held 1.4 s for the closing sting
+```
