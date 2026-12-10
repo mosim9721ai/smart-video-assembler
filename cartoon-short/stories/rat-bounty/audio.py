@@ -21,7 +21,7 @@ vo, vsr = sf.read(sys.argv[2], dtype='float32')
 if vo.ndim > 1: vo = vo.mean(1)
 OUT = sys.argv[3]
 END = timing['duration']
-D = END + 0.6
+D = END + 1.4   # the picture holds its last frame for a beat so the button can ring out
 N = int(D * SR)
 
 # ------------------------------------------------------------------ timeline (mirrors shots.js)
@@ -154,7 +154,7 @@ for i, p in enumerate(reversed(PENTA_UP)): m.note(XYL, tUnder - 0.25 + i * 0.06,
 oompah(tUnder + 0.45, S['prouder'], ['Bm', 'Em', 'Bm', 'Em'], vel=0.7, perc=False, bass_ch=TUBA)
 melody(BSN, tUnder + 0.45, S['prouder'] - 0.1, [(0, 59, 1), (1, 62, 0.5), (1.5, 64, 0.5), (2, 66, 1), (3, 64, 1)], vel=82)
 # ---- prouder: pompous mock fanfare on "prouder"
-tP = wd(3, 4)
+tP = WORDS[3][4]['e'] + 0.02   # land the fanfare right after "prouder"
 m.note(TUBA, S['prouder'] + 0.05, 0.4, 38, 96); m.note(TUBA, S['prouder'] + 0.45, 0.4, 45, 96)
 for p in (50, 57, 62): m.note(TBN, tP, 1.2, p, 100)
 for p in (62, 66, 69, 74): m.note(TPT, tP, 1.1, p + 12, 92)
@@ -282,16 +282,17 @@ tt = tCobra + 0.05
 for p, d in CHARM: m.note(SHAN, tt, d, p, 96); tt += d
 # ---- ending: theme reprise, full band; "Not fewer rats" hit; button
 tNot = wd(21, 10)
-oompah(S['ending'], tNot - 0.02, PROG_T, vel=1.1)
-melody(KOTO, S['ending'], tNot - 0.05, THEME, vel=96)
-melody(TPT, S['ending'], tNot - 0.05, THEME, vel=74)
-melody(FLT, S['ending'], tNot - 0.05, THEME, vel=62, transpose=12)
-for p in (50, 57, 62, 66): m.note(TBN if p < 60 else TPT, tNot, 0.5, p + (12 if p > 60 else 0), 115)
-crash(tNot, 115); m.note(TIMP, tNot, 0.6, 38, 120)
-for k in range(int((LAST + 0.05 - tNot - 0.3) / 0.07)):
-    m.note(XYL, tNot + 0.3 + k * 0.07, 0.08, 74 + (k * 7) % 17, 66)
-m.note(PIZZ, LAST + 0.08, 0.3, 86, 100); m.note(PIZZ, LAST + 0.26, 0.3, 81, 100)
-m.note(PIZZ, LAST + 0.46, 0.5, 74, 110); m.note(TUBA, LAST + 0.46, 0.6, 38, 110); m.note(DR, LAST + 0.46, 0.3, 75, 90)
+oompah(S['ending'], tNot - 0.12, PROG_T, vel=1.1)
+melody(KOTO, S['ending'], tNot - 0.15, THEME, vel=96)
+melody(TPT, S['ending'], tNot - 0.15, THEME, vel=74)
+melody(FLT, S['ending'], tNot - 0.15, THEME, vel=62, transpose=12)
+m.note(PIZZ, tNot + 0.12, 0.12, 50, 70)                                # one tiny pluck as he jumps; then silence for the punchline
+tHit = LAST + 0.03
+for p in (50, 57, 62, 66): m.note(TBN if p < 60 else TPT, tHit, 0.45, p + (12 if p > 60 else 0), 112)
+crash(tHit, 110); m.note(TIMP, tHit, 0.6, 38, 118)
+for k in range(7): m.note(XYL, tHit + 0.1 + k * 0.06, 0.08, 86 - k * 2, 70)
+m.note(PIZZ, tHit + 0.55, 0.3, 86, 100); m.note(PIZZ, tHit + 0.73, 0.3, 81, 100)
+m.note(PIZZ, tHit + 0.93, 0.5, 74, 110); m.note(TUBA, tHit + 0.93, 0.6, 38, 110); m.note(DR, tHit + 0.93, 0.3, 75, 90)
 
 MUS = render_midi(m, 0.55)
 
@@ -555,7 +556,7 @@ sfx.add(boing(170, 0.5), tJump, 0.4, -0.2); sfx.add(creak(0.45, 210), tJump + 0.
 sfx.add(squeak(3400, 0.1), tSee + 0.35, 0.3, 0.3); sfx.add(squeak(3600, 0.1), tSee + 0.55, 0.25, 0.3)
 # ---- plague
 tSpread, tTerr = wd(6, 3), wd(6, 6) - 0.05
-sfx.add(rustle(0.6), S['plague'] + 0.05, 0.4, 0.2)
+sfx.add(rustle(0.5), S['plague'] - 0.12, 0.2, 0.2)
 for k in range(6): sfx.add(lp(drip(rng.uniform(300, 500)), 1500), tSpread + k * 0.22, 0.2, rng.uniform(-0.3, 0.3))   # ink blots
 sfx.add(squeak(3100, 0.12), tTerr - 0.3, 0.35, 0.3); sfx.add(boing(300, 0.3), tTerr + 0.05, 0.3, 0.3)
 sfx.add(gasp(0.4), tTerr + 0.12, 0.45, -0.1); sfx.add(rustle(0.4), tTerr + 0.1, 0.3)
@@ -567,12 +568,12 @@ sfx.add(squeak(2400, 0.2, up=True), S['onrats'] + 0.15, 0.4)
 tSend, tDown = wd(8, 1), wd(8, 5)
 sfx.add(ref_whistle(0.4), tSend, 0.25, -0.3)
 steps(S['descend'] + 0.15, 9, 0.21, 900, 0.8, -0.3)
-sfx.add(slide_whistle(1400, 420, 0.7), tDown - 0.05, 0.28, 0.1); sfx.add(clank(300, 0.4, 0.4), tDown + 0.55, 0.3, 0.1)
+sfx.add(slide_whistle(1400, 420, 0.55), tDown - 0.05, 0.16, 0.1); sfx.add(clank(300, 0.4, 0.4), tDown + 0.45, 0.18, 0.1)
 # ---- hunt (reverberant sewer)
 hb = Bus()
 dur_h = S['pile'] - S['hunt'] + 0.6
-hb.add(whoosh(0.35, 500, 3000), 0.15, 0.6); hb.add(whoosh(0.35, 500, 3000), 0.65, 0.6)
-hb.add(scurry(dur_h, 50, 0.9, squeaks=8), 0, 0.6)
+hb.add(whoosh(0.35, 500, 3000), 0.1, 0.35); hb.add(whoosh(0.35, 500, 3000), 0.95, 0.45)
+hb.add(scurry(dur_h, 40, 0.7, squeaks=5), 0, 0.45)
 h = hb.out()[:int(dur_h * SR)]
 sfx.add(reverb(h[:, 0], 1.5, 0.45, 3), S['hunt'], 0.7, -0.6); sfx.add(reverb(h[:, 1], 1.6, 0.45, 4), S['hunt'], 0.7, 0.6)
 # ---- pile: a rat tossed every 0.42 s, landing with a soft thud and a squeak
@@ -590,8 +591,8 @@ sfx.add(chalk(0.6), tLand + 0.1, 0.4, -0.2)                       # circling the
 sfx.add(ding(2093, 1.2), tLand, 0.25)
 # ---- swarm
 tSwPop = S['swarm'] + 0.25
-sfx.add(clank(350, 0.9, 0.8) * 1.2, tSwPop, 0.6); sfx.add(whoosh(0.6, 300, 2500), tSwPop, 0.4)
-sfx.add(scurry(S['clever'] - tSwPop + 0.3, 90, 1.0, squeaks=14), tSwPop + 0.05, 0.7)
+sfx.add(lp(clank(350, 0.9, 0.8), 2500) * 1.2, tSwPop, 0.4); sfx.add(whoosh(0.6, 300, 2000), tSwPop, 0.22)
+sfx.add(lp(scurry(S['clever'] - tSwPop + 0.3, 80, 1.0, squeaks=6), 3500), tSwPop + 0.05, 0.45)
 sfx.add(boing(160, 0.5), tSwPop + 0.1, 0.35, 0.3); sfx.add(eek(0.35) * 0.6, tSwPop + 0.15, 0.25, 0.3)
 # ---- clever
 for k in range(4): sfx.add(click(1400, 0.02), S['clever'] + 0.2 + k * 0.32, 0.2)   # thinking ticks
@@ -642,7 +643,7 @@ sfx.add(whoosh(1.2, 200, 1200), tFarmC, 0.2)
 sfx.add(rattle(1.4, 10, 1100) * 0.5, tFarmC + 0.4, 0.2, 0.3)
 for i in range(7): sfx.add(squeak(), tFarmC + 0.5 + i * 0.18 + rng.uniform(0, 0.1), 0.16, rng.uniform(-0.6, 0.6))
 # ---- cancel
-sfx.add(rip(0.5), tRip, 0.7); sfx.add(rustle(0.4), tRip + 0.45, 0.3, -0.3); sfx.add(rustle(0.4), tRip + 0.5, 0.3, 0.3)
+sfx.add(lp(rip(0.5), 3500), tRip, 0.25); sfx.add(rustle(0.4), tRip + 0.45, 0.3, -0.3); sfx.add(rustle(0.4), tRip + 0.5, 0.3, 0.3)
 # ---- cobra: chalk, hiss on "Cobra"
 for k in range(int((tCobra - S['cobra'] - 0.3) / 0.4)): sfx.add(chalk(rng.uniform(0.2, 0.3)), S['cobra'] + 0.2 + k * 0.4, 0.35, 0.2)
 sfx.add(hiss(1.0), tCobra + 0.1, 0.5, -0.1)
@@ -650,8 +651,8 @@ sfx.add(hiss(1.0), tCobra + 0.1, 0.5, -0.1)
 tTails, tGet, tWink = wd(21, 4), wd(21, 8), wd(21, 12) + 0.15
 sfx.add(rustle(0.5), tTails - 0.3, 0.3); sfx.add(rustle(0.6), tGet, 0.4)
 for k in range(5): sfx.add(drip(rng.uniform(450, 650)) * 0.6, tGet + 0.1 + k * 0.09, 0.25, rng.uniform(-0.4, 0.4))   # tails spill out
-sfx.add(scurry(END - tNot + 0.4, 110, 1.0, squeaks=12), tNot, 0.75)
-sfx.add(boing(170, 0.5), tNot + 0.15, 0.4, -0.2); sfx.add(eek(0.4) * 0.7, tNot + 0.2, 0.25, -0.2)
+sfx.add(scurry(D - LAST - 0.2, 110, 1.0, squeaks=10), LAST + 0.05, 0.7)     # the flood once the line has landed
+sfx.add(lp(boing(170, 0.5), 1200), tNot + 0.15, 0.2, -0.2); sfx.add(eek(0.4) * 0.7, LAST + 0.1, 0.25, -0.2)
 sfx.add(ding(2637, 0.9), tWink, 0.35, 0.3)
 # camera-cut whooshes (soft), skipping cuts that already have a hard sound
 for n in ['hanoi', 'cutaway', 'buffet', 'plague', 'descend', 'tally', 'poster', 'coin', 'counter', 'spotting', 'notail', 'once', 'babies', 'snip', 'farm', 'cobra', 'ending']:
@@ -677,7 +678,7 @@ duck = np.convolve(duck, np.ones(int(0.15 * SR)) / int(0.15 * SR), mode='same')
 M = MUS.copy(); M[:, 0] = hp(M[:, 0], 60, 2); M[:, 1] = hp(M[:, 1], 60, 2)
 M = M * duck[:, None]
 X = sfx.out(); X[:, 0] = hp(X[:, 0], 40, 2); X[:, 1] = hp(X[:, 1], 40, 2)
-X = X * (0.7 + 0.3 * duck[:, None])
+X = X * (0.55 + 0.45 * duck[:, None])
 A = amb.out() * (0.75 + 0.25 * duck[:, None])
 def rms(x): return np.sqrt(np.mean(x ** 2) + 1e-12)
 vr = rms(V[speech])
@@ -687,6 +688,7 @@ A *= (vr * 10 ** (-27 / 20)) / max(1e-9, rms(A[speech]))
 print('levels vs voice (speech):  music %.1f dB  sfx %.1f dB  amb %.1f dB' % tuple(20 * np.log10(rms(x[speech]) / vr) for x in (M, X, A)))
 print('music in gaps vs voice: %.1f dB' % (20 * np.log10(rms(M[~speech]) / vr)))
 mix = V + M + X + A
+fo = int(0.35 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
 mix = mix / max(np.max(np.abs(mix)), 1e-6) * 0.9
 sf.write(OUT, mix.astype(np.float32), SR)
 sf.write(OUT.replace('.wav', '_music.wav'), (M / max(1e-6, np.max(np.abs(M))) * 0.9).astype(np.float32), SR)
