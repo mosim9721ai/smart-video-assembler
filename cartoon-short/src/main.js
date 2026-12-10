@@ -1,10 +1,13 @@
 // Entry: deterministic frame renderer driven by Playwright.
 import * as THREE from 'three';
 import { Pipeline } from './post.js';
-import { buildShots } from './shots.js';
 import { drawCaption, buildCaptionGroups } from './captions.js';
 
 const params = new URLSearchParams(location.search);
+// which film to play: the original lives in src/ + assets/, later ones in stories/<name>/
+const STORY = params.get('story') || 'great-stink';
+const STORY_SHOTS = STORY === 'great-stink' ? './shots.js' : `/stories/${STORY}/shots.js`;
+const STORY_TIMING = STORY === 'great-stink' ? '/assets/timing.json' : `/stories/${STORY}/assets/timing.json`;
 const W = +(params.get('w') || 1080), H = +(params.get('h') || 1920);
 export const FPS = 30;
 
@@ -39,7 +42,9 @@ function getEnv(key, builder) {
 
 window.setup = async () => {
   await loadFonts();
-  timing = await (await fetch('/assets/timing.json')).json();
+  timing = await (await fetch(STORY_TIMING)).json();
+  const { buildShots, FONTS } = await import(STORY_SHOTS);
+  if (FONTS) for (const [fam, url, desc] of FONTS) { const f = new FontFace(fam, `url(${url})`, desc || {}); await f.load(); document.fonts.add(f); }
   shots = buildShots(timing);
   groups = buildCaptionGroups(timing.words);
   return { duration: timing.duration, frames: Math.ceil(timing.duration * FPS), shots: shots.map(s => [s.name, s.start.toFixed(2), s.end.toFixed(2)]) };
@@ -78,6 +83,7 @@ window.renderFrame = (f, opts = {}) => {
   }
   pipe.render(env.scene, camera, look, t);
   octx.drawImage(canvas, 0, 0);
+  if (s.overlay) s.overlay(octx, W, H, lt, s.ctx);
   if (!opts.noCaptions) drawCaption(octx, W, H, groups, opts.shot ? s.start + lt : t);
   if (opts.noReturn) return null;
   return out.toDataURL('image/jpeg', opts.q ?? 0.93).slice(23);

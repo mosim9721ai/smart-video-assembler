@@ -1,15 +1,15 @@
 // Render the whole film (or a range) to an MP4 (video only) by piping JPEG frames into ffmpeg.
-// node tools/render.mjs out.mp4 [--w 1080 --h 1920 --from 0 --to N --step 1 --crf 16]
+// node tools/render.mjs out.mp4 [--story name --w 1080 --h 1920 --from 0 --to N --step 1 --crf 16]
 import { chromium } from 'playwright'; import { serve } from './server.mjs'; import path from 'path'; import { spawn } from 'child_process';
 const args = process.argv.slice(2); const out = args.shift();
-const opt = { w: 1080, h: 1920, from: 0, to: -1, step: 1, crf: 16, preset: 'medium' };
+const opt = { w: 1080, h: 1920, from: 0, to: -1, step: 1, crf: 16, preset: 'medium', story: 'great-stink' };
 for (let i = 0; i < args.length; i += 2) opt[args[i].replace(/^--/, '')] = isNaN(+args[i + 1]) ? args[i + 1] : +args[i + 1];
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const srv = await serve(root); const port = srv.address().port;
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const p = await b.newPage({ viewport: { width: 400, height: 700 } });
 p.on('pageerror', e => console.log('[err]', e.message));
-await p.goto(`http://127.0.0.1:${port}/src/index.html?w=${opt.w}&h=${opt.h}`);
+await p.goto(`http://127.0.0.1:${port}/src/index.html?w=${opt.w}&h=${opt.h}&story=${opt.story}`);
 await p.waitForFunction('typeof window.setup === "function"');
 const info = await p.evaluate(() => window.setup());
 const to = opt.to < 0 ? info.frames : Math.min(opt.to, info.frames);

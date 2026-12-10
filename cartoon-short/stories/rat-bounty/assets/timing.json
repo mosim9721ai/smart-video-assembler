@@ -1,0 +1,1541 @@
+{
+ "duration": 70.352,
+ "words": [
+  {
+   "w": "In",
+   "s": 0.15,
+   "e": 0.26,
+   "line": 0
+  },
+  {
+   "w": "1902,",
+   "s": 0.26,
+   "e": 1.167,
+   "line": 0
+  },
+  {
+   "w": "a",
+   "s": 1.167,
+   "e": 1.306,
+   "line": 0
+  },
+  {
+   "w": "city",
+   "s": 1.306,
+   "e": 1.585,
+   "line": 0
+  },
+  {
+   "w": "paid",
+   "s": 1.585,
+   "e": 1.864,
+   "line": 0
+  },
+  {
+   "w": "people",
+   "s": 1.864,
+   "e": 2.283,
+   "line": 0
+  },
+  {
+   "w": "to",
+   "s": 2.283,
+   "e": 2.422,
+   "line": 0
+  },
+  {
+   "w": "kill",
+   "s": 2.422,
+   "e": 2.701,
+   "line": 0
+  },
+  {
+   "w": "rats.",
+   "s": 2.701,
+   "e": 2.98,
+   "line": 0
+  },
+  {
+   "w": "So",
+   "s": 2.98,
+   "e": 3.12,
+   "line": 0
+  },
+  {
+   "w": "people",
+   "s": 3.12,
+   "e": 3.539,
+   "line": 0
+  },
+  {
+   "w": "started",
+   "s": 3.539,
+   "e": 4.027,
+   "line": 0
+  },
+  {
+   "w": "farming",
+   "s": 4.027,
+   "e": 4.515,
+   "line": 0
+  },
+  {
+   "w": "them.",
+   "s": 4.515,
+   "e": 4.824,
+   "line": 0
+  },
+  {
+   "w": "This",
+   "s": 5.124,
+   "e": 5.373,
+   "line": 1
+  },
+  {
+   "w": "is",
+   "s": 5.373,
+   "e": 5.513,
+   "line": 1
+  },
+  {
+   "w": "Hanoi,",
+   "s": 5.513,
+   "e": 5.862,
+   "line": 1
+  },
+  {
+   "w": "capital",
+   "s": 5.862,
+   "e": 6.35,
+   "line": 1
+  },
+  {
+   "w": "of",
+   "s": 6.35,
+   "e": 6.489,
+   "line": 1
+  },
+  {
+   "w": "French",
+   "s": 6.489,
+   "e": 6.908,
+   "line": 1
+  },
+  {
+   "w": "Indochina.",
+   "s": 6.908,
+   "e": 7.566,
+   "line": 1
+  },
+  {
+   "w": "The",
+   "s": 7.646,
+   "e": 7.795,
+   "line": 2
+  },
+  {
+   "w": "French",
+   "s": 7.795,
+   "e": 8.154,
+   "line": 2
+  },
+  {
+   "w": "have",
+   "s": 8.154,
+   "e": 8.394,
+   "line": 2
+  },
+  {
+   "w": "just",
+   "s": 8.394,
+   "e": 8.634,
+   "line": 2
+  },
+  {
+   "w": "built",
+   "s": 8.634,
+   "e": 8.933,
+   "line": 2
+  },
+  {
+   "w": "something",
+   "s": 8.933,
+   "e": 9.472,
+   "line": 2
+  },
+  {
+   "w": "they're",
+   "s": 9.472,
+   "e": 9.891,
+   "line": 2
+  },
+  {
+   "w": "very",
+   "s": 9.891,
+   "e": 10.131,
+   "line": 2
+  },
+  {
+   "w": "proud",
+   "s": 10.131,
+   "e": 10.43,
+   "line": 2
+  },
+  {
+   "w": "of.",
+   "s": 10.43,
+   "e": 10.55,
+   "line": 2
+  },
+  {
+   "w": "A",
+   "s": 10.55,
+   "e": 10.67,
+   "line": 2
+  },
+  {
+   "w": "modern",
+   "s": 10.67,
+   "e": 11.029,
+   "line": 2
+  },
+  {
+   "w": "sewer",
+   "s": 11.029,
+   "e": 11.328,
+   "line": 2
+  },
+  {
+   "w": "system,",
+   "s": 11.328,
+   "e": 11.688,
+   "line": 2
+  },
+  {
+   "w": "right",
+   "s": 11.688,
+   "e": 11.987,
+   "line": 2
+  },
+  {
+   "w": "under",
+   "s": 11.987,
+   "e": 12.287,
+   "line": 2
+  },
+  {
+   "w": "their",
+   "s": 12.287,
+   "e": 12.586,
+   "line": 2
+  },
+  {
+   "w": "fancy",
+   "s": 12.586,
+   "e": 12.885,
+   "line": 2
+  },
+  {
+   "w": "new",
+   "s": 12.885,
+   "e": 13.065,
+   "line": 2
+  },
+  {
+   "w": "neighborhood.",
+   "s": 13.065,
+   "e": 13.814,
+   "line": 2
+  },
+  {
+   "w": "The",
+   "s": 13.894,
+   "e": 14.043,
+   "line": 3
+  },
+  {
+   "w": "rats",
+   "s": 14.043,
+   "e": 14.283,
+   "line": 3
+  },
+  {
+   "w": "are",
+   "s": 14.283,
+   "e": 14.462,
+   "line": 3
+  },
+  {
+   "w": "even",
+   "s": 14.462,
+   "e": 14.702,
+   "line": 3
+  },
+  {
+   "w": "prouder.",
+   "s": 14.702,
+   "e": 15.151,
+   "line": 3
+  },
+  {
+   "w": "It's",
+   "s": 15.351,
+   "e": 15.573,
+   "line": 4
+  },
+  {
+   "w": "dark,",
+   "s": 15.573,
+   "e": 15.825,
+   "line": 4
+  },
+  {
+   "w": "it's",
+   "s": 15.825,
+   "e": 16.078,
+   "line": 4
+  },
+  {
+   "w": "warm,",
+   "s": 16.078,
+   "e": 16.33,
+   "line": 4
+  },
+  {
+   "w": "and",
+   "s": 16.33,
+   "e": 16.519,
+   "line": 4
+  },
+  {
+   "w": "it's",
+   "s": 16.519,
+   "e": 16.772,
+   "line": 4
+  },
+  {
+   "w": "full",
+   "s": 16.772,
+   "e": 17.024,
+   "line": 4
+  },
+  {
+   "w": "of",
+   "s": 17.024,
+   "e": 17.15,
+   "line": 4
+  },
+  {
+   "w": "food.",
+   "s": 17.15,
+   "e": 17.432,
+   "line": 4
+  },
+  {
+   "w": "Soon,",
+   "s": 17.512,
+   "e": 17.746,
+   "line": 5
+  },
+  {
+   "w": "rats",
+   "s": 17.746,
+   "e": 18.01,
+   "line": 5
+  },
+  {
+   "w": "are",
+   "s": 18.01,
+   "e": 18.207,
+   "line": 5
+  },
+  {
+   "w": "popping",
+   "s": 18.207,
+   "e": 18.669,
+   "line": 5
+  },
+  {
+   "w": "out",
+   "s": 18.669,
+   "e": 18.867,
+   "line": 5
+  },
+  {
+   "w": "of",
+   "s": 18.867,
+   "e": 18.998,
+   "line": 5
+  },
+  {
+   "w": "toilets",
+   "s": 18.998,
+   "e": 19.46,
+   "line": 5
+  },
+  {
+   "w": "in",
+   "s": 19.46,
+   "e": 19.592,
+   "line": 5
+  },
+  {
+   "w": "the",
+   "s": 19.592,
+   "e": 19.789,
+   "line": 5
+  },
+  {
+   "w": "fanciest",
+   "s": 19.789,
+   "e": 20.317,
+   "line": 5
+  },
+  {
+   "w": "homes",
+   "s": 20.317,
+   "e": 20.646,
+   "line": 5
+  },
+  {
+   "w": "in",
+   "s": 20.646,
+   "e": 20.778,
+   "line": 5
+  },
+  {
+   "w": "town.",
+   "s": 20.778,
+   "e": 21.072,
+   "line": 5
+  },
+  {
+   "w": "And",
+   "s": 21.152,
+   "e": 21.297,
+   "line": 6
+  },
+  {
+   "w": "with",
+   "s": 21.297,
+   "e": 21.53,
+   "line": 6
+  },
+  {
+   "w": "plague",
+   "s": 21.53,
+   "e": 21.88,
+   "line": 6
+  },
+  {
+   "w": "spreading",
+   "s": 21.88,
+   "e": 22.406,
+   "line": 6
+  },
+  {
+   "w": "across",
+   "s": 22.406,
+   "e": 22.756,
+   "line": 6
+  },
+  {
+   "w": "Asia,",
+   "s": 22.756,
+   "e": 22.99,
+   "line": 6
+  },
+  {
+   "w": "that's",
+   "s": 22.99,
+   "e": 23.34,
+   "line": 6
+  },
+  {
+   "w": "terrifying.",
+   "s": 23.34,
+   "e": 23.953,
+   "line": 6
+  },
+  {
+   "w": "So",
+   "s": 24.103,
+   "e": 24.224,
+   "line": 7
+  },
+  {
+   "w": "the",
+   "s": 24.224,
+   "e": 24.45,
+   "line": 7
+  },
+  {
+   "w": "French",
+   "s": 24.45,
+   "e": 24.902,
+   "line": 7
+  },
+  {
+   "w": "declare",
+   "s": 24.902,
+   "e": 25.428,
+   "line": 7
+  },
+  {
+   "w": "war.",
+   "s": 25.428,
+   "e": 25.654,
+   "line": 7
+  },
+  {
+   "w": "On",
+   "s": 25.654,
+   "e": 25.805,
+   "line": 7
+  },
+  {
+   "w": "rats.",
+   "s": 25.805,
+   "e": 26.136,
+   "line": 7
+  },
+  {
+   "w": "They",
+   "s": 26.336,
+   "e": 26.579,
+   "line": 8
+  },
+  {
+   "w": "send",
+   "s": 26.579,
+   "e": 26.853,
+   "line": 8
+  },
+  {
+   "w": "Vietnamese",
+   "s": 26.853,
+   "e": 27.536,
+   "line": 8
+  },
+  {
+   "w": "rat",
+   "s": 27.536,
+   "e": 27.741,
+   "line": 8
+  },
+  {
+   "w": "catchers",
+   "s": 27.741,
+   "e": 28.288,
+   "line": 8
+  },
+  {
+   "w": "down",
+   "s": 28.288,
+   "e": 28.561,
+   "line": 8
+  },
+  {
+   "w": "into",
+   "s": 28.561,
+   "e": 28.835,
+   "line": 8
+  },
+  {
+   "w": "the",
+   "s": 28.835,
+   "e": 29.04,
+   "line": 8
+  },
+  {
+   "w": "sewers,",
+   "s": 29.04,
+   "e": 29.45,
+   "line": 8
+  },
+  {
+   "w": "and",
+   "s": 29.45,
+   "e": 29.655,
+   "line": 8
+  },
+  {
+   "w": "the",
+   "s": 29.655,
+   "e": 29.86,
+   "line": 8
+  },
+  {
+   "w": "bodies",
+   "s": 29.86,
+   "e": 30.27,
+   "line": 8
+  },
+  {
+   "w": "start",
+   "s": 30.27,
+   "e": 30.612,
+   "line": 8
+  },
+  {
+   "w": "piling",
+   "s": 30.612,
+   "e": 31.022,
+   "line": 8
+  },
+  {
+   "w": "up.",
+   "s": 31.022,
+   "e": 31.189,
+   "line": 8
+  },
+  {
+   "w": "On",
+   "s": 31.269,
+   "e": 31.378,
+   "line": 9
+  },
+  {
+   "w": "one",
+   "s": 31.378,
+   "e": 31.587,
+   "line": 9
+  },
+  {
+   "w": "day",
+   "s": 31.587,
+   "e": 31.796,
+   "line": 9
+  },
+  {
+   "w": "in",
+   "s": 31.796,
+   "e": 31.936,
+   "line": 9
+  },
+  {
+   "w": "June,",
+   "s": 31.936,
+   "e": 32.214,
+   "line": 9
+  },
+  {
+   "w": "they",
+   "s": 32.214,
+   "e": 32.493,
+   "line": 9
+  },
+  {
+   "w": "kill",
+   "s": 32.493,
+   "e": 32.772,
+   "line": 9
+  },
+  {
+   "w": "over",
+   "s": 32.772,
+   "e": 33.051,
+   "line": 9
+  },
+  {
+   "w": "twenty",
+   "s": 33.051,
+   "e": 33.469,
+   "line": 9
+  },
+  {
+   "w": "thousand",
+   "s": 33.469,
+   "e": 34.027,
+   "line": 9
+  },
+  {
+   "w": "rats.",
+   "s": 34.027,
+   "e": 34.335,
+   "line": 9
+  },
+  {
+   "w": "But",
+   "s": 34.485,
+   "e": 34.644,
+   "line": 10
+  },
+  {
+   "w": "the",
+   "s": 34.644,
+   "e": 34.832,
+   "line": 10
+  },
+  {
+   "w": "rats",
+   "s": 34.832,
+   "e": 35.084,
+   "line": 10
+  },
+  {
+   "w": "keep",
+   "s": 35.084,
+   "e": 35.335,
+   "line": 10
+  },
+  {
+   "w": "coming.",
+   "s": 35.335,
+   "e": 35.712,
+   "line": 10
+  },
+  {
+   "w": "So",
+   "s": 35.712,
+   "e": 35.838,
+   "line": 10
+  },
+  {
+   "w": "the",
+   "s": 35.838,
+   "e": 36.026,
+   "line": 10
+  },
+  {
+   "w": "French",
+   "s": 36.026,
+   "e": 36.403,
+   "line": 10
+  },
+  {
+   "w": "get",
+   "s": 36.403,
+   "e": 36.592,
+   "line": 10
+  },
+  {
+   "w": "clever.",
+   "s": 36.592,
+   "e": 36.999,
+   "line": 10
+  },
+  {
+   "w": "Anyone",
+   "s": 37.079,
+   "e": 37.494,
+   "line": 11
+  },
+  {
+   "w": "can",
+   "s": 37.494,
+   "e": 37.716,
+   "line": 11
+  },
+  {
+   "w": "join",
+   "s": 37.716,
+   "e": 38.013,
+   "line": 11
+  },
+  {
+   "w": "the",
+   "s": 38.013,
+   "e": 38.235,
+   "line": 11
+  },
+  {
+   "w": "hunt.",
+   "s": 38.235,
+   "e": 38.532,
+   "line": 11
+  },
+  {
+   "w": "One",
+   "s": 38.532,
+   "e": 38.754,
+   "line": 11
+  },
+  {
+   "w": "cent",
+   "s": 38.754,
+   "e": 39.051,
+   "line": 11
+  },
+  {
+   "w": "for",
+   "s": 39.051,
+   "e": 39.273,
+   "line": 11
+  },
+  {
+   "w": "every",
+   "s": 39.273,
+   "e": 39.644,
+   "line": 11
+  },
+  {
+   "w": "rat.",
+   "s": 39.644,
+   "e": 39.896,
+   "line": 11
+  },
+  {
+   "w": "And",
+   "s": 39.976,
+   "e": 40.118,
+   "line": 12
+  },
+  {
+   "w": "you",
+   "s": 40.118,
+   "e": 40.289,
+   "line": 12
+  },
+  {
+   "w": "don't",
+   "s": 40.289,
+   "e": 40.574,
+   "line": 12
+  },
+  {
+   "w": "even",
+   "s": 40.574,
+   "e": 40.802,
+   "line": 12
+  },
+  {
+   "w": "need",
+   "s": 40.802,
+   "e": 41.031,
+   "line": 12
+  },
+  {
+   "w": "the",
+   "s": 41.031,
+   "e": 41.202,
+   "line": 12
+  },
+  {
+   "w": "whole",
+   "s": 41.202,
+   "e": 41.487,
+   "line": 12
+  },
+  {
+   "w": "rat.",
+   "s": 41.487,
+   "e": 41.658,
+   "line": 12
+  },
+  {
+   "w": "Just",
+   "s": 41.658,
+   "e": 41.887,
+   "line": 12
+  },
+  {
+   "w": "bring",
+   "s": 41.887,
+   "e": 42.172,
+   "line": 12
+  },
+  {
+   "w": "the",
+   "s": 42.172,
+   "e": 42.343,
+   "line": 12
+  },
+  {
+   "w": "tail.",
+   "s": 42.343,
+   "e": 42.601,
+   "line": 12
+  },
+  {
+   "w": "But",
+   "s": 42.801,
+   "e": 42.95,
+   "line": 13
+  },
+  {
+   "w": "here's",
+   "s": 42.95,
+   "e": 43.307,
+   "line": 13
+  },
+  {
+   "w": "the",
+   "s": 43.307,
+   "e": 43.486,
+   "line": 13
+  },
+  {
+   "w": "strange",
+   "s": 43.486,
+   "e": 43.903,
+   "line": 13
+  },
+  {
+   "w": "part.",
+   "s": 43.903,
+   "e": 44.171,
+   "line": 13
+  },
+  {
+   "w": "Officials",
+   "s": 44.421,
+   "e": 45.039,
+   "line": 14
+  },
+  {
+   "w": "start",
+   "s": 45.039,
+   "e": 45.399,
+   "line": 14
+  },
+  {
+   "w": "spotting",
+   "s": 45.399,
+   "e": 45.975,
+   "line": 14
+  },
+  {
+   "w": "rats",
+   "s": 45.975,
+   "e": 46.263,
+   "line": 14
+  },
+  {
+   "w": "all",
+   "s": 46.263,
+   "e": 46.479,
+   "line": 14
+  },
+  {
+   "w": "over",
+   "s": 46.479,
+   "e": 46.768,
+   "line": 14
+  },
+  {
+   "w": "the",
+   "s": 46.768,
+   "e": 46.984,
+   "line": 14
+  },
+  {
+   "w": "city.",
+   "s": 46.984,
+   "e": 47.272,
+   "line": 14
+  },
+  {
+   "w": "Alive.",
+   "s": 47.272,
+   "e": 47.632,
+   "line": 14
+  },
+  {
+   "w": "With",
+   "s": 47.632,
+   "e": 47.92,
+   "line": 14
+  },
+  {
+   "w": "no",
+   "s": 47.92,
+   "e": 48.064,
+   "line": 14
+  },
+  {
+   "w": "tails.",
+   "s": 48.064,
+   "e": 48.454,
+   "line": 14
+  },
+  {
+   "w": "You",
+   "s": 48.704,
+   "e": 48.889,
+   "line": 15
+  },
+  {
+   "w": "see,",
+   "s": 48.889,
+   "e": 49.104,
+   "line": 15
+  },
+  {
+   "w": "a",
+   "s": 49.104,
+   "e": 49.248,
+   "line": 15
+  },
+  {
+   "w": "dead",
+   "s": 49.248,
+   "e": 49.535,
+   "line": 15
+  },
+  {
+   "w": "rat",
+   "s": 49.535,
+   "e": 49.75,
+   "line": 15
+  },
+  {
+   "w": "pays",
+   "s": 49.75,
+   "e": 50.037,
+   "line": 15
+  },
+  {
+   "w": "you",
+   "s": 50.037,
+   "e": 50.253,
+   "line": 15
+  },
+  {
+   "w": "once.",
+   "s": 50.253,
+   "e": 50.57,
+   "line": 15
+  },
+  {
+   "w": "But",
+   "s": 50.65,
+   "e": 50.831,
+   "line": 16
+  },
+  {
+   "w": "a",
+   "s": 50.831,
+   "e": 50.972,
+   "line": 16
+  },
+  {
+   "w": "living",
+   "s": 50.972,
+   "e": 51.395,
+   "line": 16
+  },
+  {
+   "w": "rat",
+   "s": 51.395,
+   "e": 51.607,
+   "line": 16
+  },
+  {
+   "w": "makes",
+   "s": 51.607,
+   "e": 51.959,
+   "line": 16
+  },
+  {
+   "w": "babies.",
+   "s": 51.959,
+   "e": 52.382,
+   "line": 16
+  },
+  {
+   "w": "And",
+   "s": 52.382,
+   "e": 52.594,
+   "line": 16
+  },
+  {
+   "w": "every",
+   "s": 52.594,
+   "e": 52.946,
+   "line": 16
+  },
+  {
+   "w": "baby",
+   "s": 52.946,
+   "e": 53.228,
+   "line": 16
+  },
+  {
+   "w": "grows",
+   "s": 53.228,
+   "e": 53.581,
+   "line": 16
+  },
+  {
+   "w": "a",
+   "s": 53.581,
+   "e": 53.722,
+   "line": 16
+  },
+  {
+   "w": "brand",
+   "s": 53.722,
+   "e": 54.074,
+   "line": 16
+  },
+  {
+   "w": "new",
+   "s": 54.074,
+   "e": 54.286,
+   "line": 16
+  },
+  {
+   "w": "tail.",
+   "s": 54.286,
+   "e": 54.598,
+   "line": 16
+  },
+  {
+   "w": "So",
+   "s": 54.678,
+   "e": 54.779,
+   "line": 17
+  },
+  {
+   "w": "the",
+   "s": 54.779,
+   "e": 54.975,
+   "line": 17
+  },
+  {
+   "w": "hunters",
+   "s": 54.975,
+   "e": 55.434,
+   "line": 17
+  },
+  {
+   "w": "snip",
+   "s": 55.434,
+   "e": 55.696,
+   "line": 17
+  },
+  {
+   "w": "off",
+   "s": 55.696,
+   "e": 55.893,
+   "line": 17
+  },
+  {
+   "w": "the",
+   "s": 55.893,
+   "e": 56.089,
+   "line": 17
+  },
+  {
+   "w": "tails,",
+   "s": 56.089,
+   "e": 56.417,
+   "line": 17
+  },
+  {
+   "w": "and",
+   "s": 56.417,
+   "e": 56.614,
+   "line": 17
+  },
+  {
+   "w": "let",
+   "s": 56.614,
+   "e": 56.81,
+   "line": 17
+  },
+  {
+   "w": "the",
+   "s": 56.81,
+   "e": 57.007,
+   "line": 17
+  },
+  {
+   "w": "rats",
+   "s": 57.007,
+   "e": 57.269,
+   "line": 17
+  },
+  {
+   "w": "go.",
+   "s": 57.269,
+   "e": 57.43,
+   "line": 17
+  },
+  {
+   "w": "Some",
+   "s": 57.53,
+   "e": 57.762,
+   "line": 18
+  },
+  {
+   "w": "skip",
+   "s": 57.762,
+   "e": 58.023,
+   "line": 18
+  },
+  {
+   "w": "the",
+   "s": 58.023,
+   "e": 58.22,
+   "line": 18
+  },
+  {
+   "w": "hunting",
+   "s": 58.22,
+   "e": 58.678,
+   "line": 18
+  },
+  {
+   "w": "completely,",
+   "s": 58.678,
+   "e": 59.332,
+   "line": 18
+  },
+  {
+   "w": "and",
+   "s": 59.332,
+   "e": 59.528,
+   "line": 18
+  },
+  {
+   "w": "start",
+   "s": 59.528,
+   "e": 59.856,
+   "line": 18
+  },
+  {
+   "w": "rat",
+   "s": 59.856,
+   "e": 60.052,
+   "line": 18
+  },
+  {
+   "w": "farms",
+   "s": 60.052,
+   "e": 60.379,
+   "line": 18
+  },
+  {
+   "w": "outside",
+   "s": 60.379,
+   "e": 60.837,
+   "line": 18
+  },
+  {
+   "w": "the",
+   "s": 60.837,
+   "e": 61.033,
+   "line": 18
+  },
+  {
+   "w": "city.",
+   "s": 61.033,
+   "e": 61.325,
+   "line": 18
+  },
+  {
+   "w": "The",
+   "s": 61.525,
+   "e": 61.654,
+   "line": 19
+  },
+  {
+   "w": "French",
+   "s": 61.654,
+   "e": 61.972,
+   "line": 19
+  },
+  {
+   "w": "cancel",
+   "s": 61.972,
+   "e": 62.29,
+   "line": 19
+  },
+  {
+   "w": "the",
+   "s": 62.29,
+   "e": 62.449,
+   "line": 19
+  },
+  {
+   "w": "whole",
+   "s": 62.449,
+   "e": 62.714,
+   "line": 19
+  },
+  {
+   "w": "thing.",
+   "s": 62.714,
+   "e": 63.008,
+   "line": 19
+  },
+  {
+   "w": "Today,",
+   "s": 63.309,
+   "e": 63.612,
+   "line": 20
+  },
+  {
+   "w": "economists",
+   "s": 63.612,
+   "e": 64.279,
+   "line": 20
+  },
+  {
+   "w": "call",
+   "s": 64.279,
+   "e": 64.545,
+   "line": 20
+  },
+  {
+   "w": "this",
+   "s": 64.545,
+   "e": 64.812,
+   "line": 20
+  },
+  {
+   "w": "the",
+   "s": 64.812,
+   "e": 65.012,
+   "line": 20
+  },
+  {
+   "w": "Cobra",
+   "s": 65.012,
+   "e": 65.345,
+   "line": 20
+  },
+  {
+   "w": "Effect.",
+   "s": 65.345,
+   "e": 65.776,
+   "line": 20
+  },
+  {
+   "w": "Pay",
+   "s": 65.925,
+   "e": 66.112,
+   "line": 21
+  },
+  {
+   "w": "people",
+   "s": 66.112,
+   "e": 66.544,
+   "line": 21
+  },
+  {
+   "w": "for",
+   "s": 66.544,
+   "e": 66.76,
+   "line": 21
+  },
+  {
+   "w": "rat",
+   "s": 66.76,
+   "e": 66.976,
+   "line": 21
+  },
+  {
+   "w": "tails,",
+   "s": 66.976,
+   "e": 67.337,
+   "line": 21
+  },
+  {
+   "w": "and",
+   "s": 67.337,
+   "e": 67.553,
+   "line": 21
+  },
+  {
+   "w": "you'll",
+   "s": 67.553,
+   "e": 67.985,
+   "line": 21
+  },
+  {
+   "w": "get",
+   "s": 67.985,
+   "e": 68.201,
+   "line": 21
+  },
+  {
+   "w": "rat",
+   "s": 68.201,
+   "e": 68.417,
+   "line": 21
+  },
+  {
+   "w": "tails.",
+   "s": 68.417,
+   "e": 68.778,
+   "line": 21
+  },
+  {
+   "w": "Not",
+   "s": 68.778,
+   "e": 68.994,
+   "line": 21
+  },
+  {
+   "w": "fewer",
+   "s": 68.994,
+   "e": 69.354,
+   "line": 21
+  },
+  {
+   "w": "rats.",
+   "s": 69.354,
+   "e": 69.672,
+   "line": 21
+  }
+ ],
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1902, a city paid people to kill rats. So people started farming them.",
+   "s": 0.15,
+   "e": 4.824,
+   "asr": " IN NINETEEN O TWO A CITY PAID PEOPLE TO KILL RATS SO PEOPLE STARTED FARMING THEM"
+  },
+  {
+   "i": 1,
+   "text": "This is Hanoi, capital of French Indochina.",
+   "s": 5.124,
+   "e": 7.566,
+   "asr": " MISSUS HANOY CAPITAL OF FRENCH INDO CHINA"
+  },
+  {
+   "i": 2,
+   "text": "The French have just built something they're very proud of. A modern sewer system, right under their fancy new neighborhood.",
+   "s": 7.646,
+   "e": 13.814,
+   "asr": " THE FRENCH HAVE JUST BUILT SOMETHING THEY ARE VERY PROUD OF A MODERN SEWER SYSTEM RIGHT UNDER THEIR FANCY NEW NEIGHBORHOO"
+  },
+  {
+   "i": 3,
+   "text": "The rats are even prouder.",
+   "s": 13.894,
+   "e": 15.151,
+   "asr": " THE RATS ARE EVEN PROUDER"
+  },
+  {
+   "i": 4,
+   "text": "It's dark, it's warm, and it's full of food.",
+   "s": 15.351,
+   "e": 17.432,
+   "asr": " IT'S DARK IT'S WARM AND IT'S FULL OF FOOD"
+  },
+  {
+   "i": 5,
+   "text": "Soon, rats are popping out of toilets in the fanciest homes in town.",
+   "s": 17.512,
+   "e": 21.072,
+   "asr": " SOON RATS ARE POPPING OUT OF TOILETS IN THE FANCIEST HOMES IN TOWN"
+  },
+  {
+   "i": 6,
+   "text": "And with plague spreading across Asia, that's terrifying.",
+   "s": 21.152,
+   "e": 23.953,
+   "asr": " AND WITH PLAGUE SPREADING ACROSS ASIA THAT'S TERRIFYING"
+  },
+  {
+   "i": 7,
+   "text": "So the French declare war. On rats.",
+   "s": 24.103,
+   "e": 26.136,
+   "asr": " SO THE FRENCH DECLARE WAR ON RATS"
+  },
+  {
+   "i": 8,
+   "text": "They send Vietnamese rat catchers down into the sewers, and the bodies start piling up.",
+   "s": 26.336,
+   "e": 31.189,
+   "asr": " THEY SEND VIA ENAMESE RATCATCHERS DOWN INTO THE SEWERS AND THE BODIES START PILING UP"
+  },
+  {
+   "i": 9,
+   "text": "On one day in June, they kill over twenty thousand rats.",
+   "s": 31.269,
+   "e": 34.335,
+   "asr": " ONE DAY IN JUNE THEY KILL OVER TWENTY THOUSAND RATS"
+  },
+  {
+   "i": 10,
+   "text": "But the rats keep coming. So the French get clever.",
+   "s": 34.485,
+   "e": 36.999,
+   "asr": " LET THE RATS KEEP COMING SO THE FRENCH GET CLEVER"
+  },
+  {
+   "i": 11,
+   "text": "Anyone can join the hunt. One cent for every rat.",
+   "s": 37.079,
+   "e": 39.896,
+   "asr": " ANY ONE CAN JOIN THE HUNT ONE SENT FOR EVERY RAT"
+  },
+  {
+   "i": 12,
+   "text": "And you don't even need the whole rat. Just bring the tail.",
+   "s": 39.976,
+   "e": 42.601,
+   "asr": " YOU DON'T EVEN NEED THE WHOLE RAT JUST BRING THE TAIL"
+  },
+  {
+   "i": 13,
+   "text": "But here's the strange part.",
+   "s": 42.801,
+   "e": 44.171,
+   "asr": " BUT HEARS THE STRANGE PART"
+  },
+  {
+   "i": 14,
+   "text": "Officials start spotting rats all over the city. Alive. With no tails.",
+   "s": 44.421,
+   "e": 48.454,
+   "asr": " OFFICIAL START SPOTTING RATS ALL OVER THE CITY ALIVE WITH NO TAILS"
+  },
+  {
+   "i": 15,
+   "text": "You see, a dead rat pays you once.",
+   "s": 48.704,
+   "e": 50.57,
+   "asr": " YOU SEE A DEAD RAT PAYS YOU ONCE"
+  },
+  {
+   "i": 16,
+   "text": "But a living rat makes babies. And every baby grows a brand new tail.",
+   "s": 50.65,
+   "e": 54.598,
+   "asr": " A LIVING RAT MAKES BABIES AND EVERY BABY GROWS A BRAN NEW TAIL"
+  },
+  {
+   "i": 17,
+   "text": "So the hunters snip off the tails, and let the rats go.",
+   "s": 54.678,
+   "e": 57.43,
+   "asr": " SO THE HUNTERS SNIP OFF THE TAILS AND LET THE RATS GO"
+  },
+  {
+   "i": 18,
+   "text": "Some skip the hunting completely, and start rat farms outside the city.",
+   "s": 57.53,
+   "e": 61.325,
+   "asr": " SOME SKIP THE HUNTING COMPLETELY AND START RAT FARMS OUTSIDE THE CITY"
+  },
+  {
+   "i": 19,
+   "text": "The French cancel the whole thing.",
+   "s": 61.525,
+   "e": 63.008,
+   "asr": " THE FRENCH CANCELED THE WHOLE THING"
+  },
+  {
+   "i": 20,
+   "text": "Today, economists call this the Cobra Effect.",
+   "s": 63.309,
+   "e": 65.776,
+   "asr": " TO DAY ECONOMISTS CALL THIS THE COBRA EFFECT"
+  },
+  {
+   "i": 21,
+   "text": "Pay people for rat tails, and you'll get rat tails. Not fewer rats.",
+   "s": 65.925,
+   "e": 69.672,
+   "asr": " PAY PEOPLE FOR RAT TAILS AND YOU'LL GET RAT TAILS NOT FEWER RATS"
+  }
+ ]
+}

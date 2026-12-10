@@ -1,0 +1,25 @@
+<!doctype html><html><head><style>body{margin:0;background:#9cc6ee}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head>
+<body><canvas id="c" width="2400" height="1500"></canvas>
+<script type="module">
+import { CharacterPainter } from '/src/chars.js';
+import { CAST, localSpec } from '/stories/rat-bounty/cast.js';
+import { drawRat } from '/stories/rat-bounty/cards.js';
+for (const [fam, url] of [['Fredoka','/node_modules/@fontsource/fredoka/files/fredoka-latin-700-normal.woff2'],['Abril Fatface','/node_modules/@fontsource/abril-fatface/files/abril-fatface-latin-400-normal.woff2']]) { const f = new FontFace(fam, `url(${url})`); await f.load(); document.fonts.add(f); }
+const c = document.getElementById('c'), x = c.getContext('2d');
+x.fillStyle = '#9cc6ee'; x.fillRect(0,0,2400,1500);
+const list = [['official',{expr:'proud'}],['boss',{expr:'angry', armR:{a1:2.6,a2:0.3}}],['lady',{expr:'scream', armL:{a1:2.7,a2:0.2}, armR:{a1:2.7,a2:0.2}}],
+ ['catcher',{expr:'determined', props:[null,{type:'net',angle:-0.3}]}],['catcher2',{expr:'happy', props:[{type:'lantern'},{type:'trap',rat:true}]}],
+ ['hunter',{expr:'greedy', props:[null,{type:'scissors',open:0.8}]}],['farmer',{expr:'happy', props:[null,{type:'tails'}]}],['vendor',{expr:'neutral', armR:{to:[0.3,-2.35]}, props:[null,{type:'yoke'}]}],
+ ['scholar',{expr:'smug'}],['kid',{expr:'shocked'}],['clerk',{expr:'worried', props:[null,{type:'chalk'}]}],['madame',{expr:'shocked'}]];
+let i = 0;
+for (const [k, pose] of list) {
+  const cv = document.createElement('canvas'); cv.width = 420; cv.height = 1000;
+  new CharacterPainter(CAST[k]).draw(cv.getContext('2d'), 420, 1000, Object.assign({u:200, light:-0.6, t:0.5, noIdle:true}, pose));
+  x.drawImage(cv, (i % 8) * 300 - 20, Math.floor(i / 8) * 520, 336, 800 * 0.84 / 1.12 * 1.12 * 0.75);
+  i++;
+}
+const poses = [['run','happy',1],['walk','neutral',1],['sit','smug',1],['stand','scared',1],['proud','neutral',1],['lounge','happy',1],['dead','neutral',1],['eat','eat',1],['sit','wink',0],['stand','shock',0]];
+poses.forEach(([pose, face, tail], j) => { x.save(); x.translate(1150 + (j % 5) * 250, 620 + Math.floor(j / 5) * 260); x.scale(70, 70); drawRat(x, {t: 0.3, pose, face, tail, stump: !tail, wave: pose==='stand' && face==='scared' ? 0 : (j===9?0.8:0), phase: 1}); x.restore(); });
+window.done = true;
+</script></body></html>
