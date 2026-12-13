@@ -1,9 +1,11 @@
 # Eyes on Their Butts: YouTube Shorts SEO pack
 
 ## Title (pick one; the first is the strongest)
-1. Scientists Painted Eyes on Cows' Butts. It Worked 👀
-2. Why Lions Won't Attack a Cow With Eyes on Its Butt 👀
-3. The Weirdest Way Anyone Ever Saved a Lion 🦁
+1. The Cow Butt Trick That Saved Lions 👀
+2. Scientists Painted Eyes on Cows' Butts. It Worked 👀
+3. Why Lions Won't Attack a Cow With Eyes on Its Butt
+
+The first follows the pattern of Rick's Clips' biggest hits ("The Ancient Jar That Warned an Empire"): a concrete object plus a consequence that sounds wrong. It promises the twist at the end of the video without giving it away.
 
 ## Description
 ```

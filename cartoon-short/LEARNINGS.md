@@ -56,3 +56,9 @@ Each lesson comes from a real mistake or a real check on one of our videos.
 
 ## Competitor analysis (to fill per channel)
 For each reference video, note: hook in the first 2 s, words per second, cuts per 10 s, caption style, number of characters, music style, length, views, and the one moment that made it shareable. Then beat each of those deliberately.
+
+### Rick's Clips (@ricksclips3000), from public stats pages, early December 2026
+- About 229K–237K subscribers, about 485M total views, about 150 videos (CreatorRecon, vidIQ; the figures differ a little by source and date).
+- Top videos (CreatorRecon): "The Ancient Jar That Warned an Empire" 36.1M, "Why Perfect Railroads Don't Work" 33.1M, "The Job Nobody Wants in Japan" 19.4M, "Why Sailors Carried Storm Oil" 17.5M, "This Shape Saved Roller Coasters" 14.7M, "The Pink Prison Cell Experiment" 12.0M.
+- Title patterns that win: a concrete object plus a big consequence ("The ___ That ___"), or "Why ___" about something that sounds wrong. Short, no numbers, no clickbait words.
+- Not yet done: a frame-by-frame study of their videos. It needs the video files (YouTube is blocked in this environment), so it waits for uploads.
