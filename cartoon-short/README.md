@@ -85,11 +85,13 @@ python3 -I tools/make_vo.py <models> stories/cow-eyes/assets af_heart stories/co
 node tools/still.mjs out/stills --story cow-eyes --w 540 --h 960 --shot night:0.6
 node tools/render.mjs output/ce_video.mp4 --story cow-eyes --w 1080 --h 1920 --crf 16
 python3 stories/cow-eyes/audio.py stories/cow-eyes/assets/timing.json stories/cow-eyes/assets/vo.wav output/ce_mix.wav
+python3 tools/mask_check.py output/ce_mix.wav output/ce_mix_voice.wav stories/cow-eyes/assets/timing.json \
+  --stems output/ce_mix_music.wav output/ce_mix_sfx.wav output/ce_mix_amb.wav   # words the music or SFX cover
 python3 tools/master.py output/ce_mix.wav output/ce_mix_norm.wav      # -14 LUFS, true peak -1.5 dBTP
 ffmpeg -i output/ce_video.mp4 -i output/ce_mix_norm.wav -filter_complex "[0:v]tpad=stop_mode=clone:stop_duration=1.4,format=yuv420p[v]" \
   -map "[v]" -map 1:a -c:v libx264 -preset slow -crf 16 -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest output/eyes_on_their_butts.mp4
 python3 tools/make_srt.py stories/cow-eyes/assets/timing.json seo/cow-eyes/eyes_on_their_butts.en.srt
 ```
 
-`audio.py` also writes `_music`, `_sfx` and `_nomusic` stems. Run Whisper on the mix
+`audio.py` also writes `_music`, `_sfx`, `_amb`, `_voice` and `_nomusic` stems, all at the mix's scale. Run Whisper on the mix
 and on `_nomusic` to find any word the music or the effects hide.

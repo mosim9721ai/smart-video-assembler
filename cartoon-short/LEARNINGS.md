@@ -36,23 +36,30 @@ Each lesson comes from a real mistake or a real check on one of our videos.
 
 ## Sound
 - Real instrument samples (FluidSynth + FluidR3 GM) sound far better than synthesized notes.
-- Never put a hit, crash or noisy SFX on top of a key word. Land the fanfare *after* the word.
+- Never put a hit, crash or noisy SFX on top of a key word. Land it in the breath *after* the word (the word's end time + 20 ms): "Zero.", "lions.", "twist.", "up.". Under the word itself, only low instruments (timpani, tuba).
+- Keep stabs short (0.2–0.3 s), with no cymbal tail. A held chord keeps masking the next words: the twist chord sat 8 dB above "twist" and Whisper heard "Not every cow".
 - Punchline: stop the music for the line, then hit after the last word.
 - QA with Whisper on the final mix against the dry voice. The mix WER should be within about 0.5% of the dry WER. Any word lost in the mix but not in the dry voice is being masked.
 - Fade every sound's edges (2 ms in, 6 ms out) to avoid clicks. Hold the last frame about 1.4 s so the closing sting can ring out.
 - Loudness: `tools/master.py` (−14 LUFS, true peak ≤ −1.5 dBTP). It finds peaks on a 4× oversampled copy and limits with look-ahead, then applies one constant gain. A gunshot's crack hides between samples: ffmpeg's loudnorm fell back to "dynamic" mode on it.
 - Rhythmic sounds come from the same formula as the animation: pats, bell clanks and paw steps are computed from the `sin()` that moves the hand, bell or gait, so they land on the contact frame.
 - Duck the music on a held speech gate (about 0.3 s), not only on the voice's loudness. Soft word endings ("herds.") were lost when the duck followed loudness alone.
-- While the voice talks, carve about 5 dB out of the music and SFX between 1.8 and 5.2 kHz (dynamic EQ). The music can stay full in the gaps.
+- While the voice talks, carve the music and the SFX (dynamic EQ on the speech envelope, 80 ms smoothing). Music: about 5 dB at 1–5.2 kHz and 3 dB at 300 Hz–1 kHz. SFX: 3 dB at 300 Hz–1 kHz, 8 dB at 1–4 kHz and 6 dB at 4–8 kHz. Both stay full in the gaps.
+- Under a word, whooshes, zips and swishes live low (200–1300 Hz, not 600–4000 Hz). Keep a gunshot's crack bright for 40 ms, then low-pass the tail at about 1.1 kHz. Texture sounds that repeat (brush strokes, bell clanks) sit 4 dB lower when they fall on a word.
 - Cut whooshes only where no word is spoken: one on "Ha!" turned it into "saw".
 - Under a word, keep only the sounds the picture needs, low-passed (roar, thud, brawl below 1.3 kHz), and let the top end open after the word.
-- Before chasing a Whisper flip ("lions" → "lion"), measure the music against the voice in that word's bands. At 26 dB below, it is an ASR quirk, not masking.
+- Run `tools/mask_check.py` on every mix. It measures each word's voice against everything else in three bands: vowels (200 Hz–1 kHz), consonants (1–4 kHz) and sibilants (4–8 kHz, s/t/ch). Each band is judged only on the 10 ms frames where the voice really has energy in it, so a /t/ burst is judged on sibilants and an aligner window that holds only a pause is skipped. `--stems` names the sound to blame. Fix every content word below +6 dB; Whisper only says *that* a word got lost, not *why*.
+- Aligner word windows drift by up to 0.3 s. Before fixing a flagged word, look at its 10 ms trace: "Once" and "it." were flagged at −6 dB only because their windows held silence.
+- Level the music by its median bed under speech (about 19.5 dB below the voice), and the SFX by their RMS over the whole film. Normalizing a bus to its mean while the voice talks undoes every masking fix: lowering the music under one word makes the normalizer raise the whole bus back up.
+- Write the stems at the final mix's scale (divide by the mix's own peak), or every stem check measures the wrong level.
+- Before chasing a Whisper flip ("lions" → "lion"), measure the music against the voice in that word's bands. At 26 dB below, it is an ASR quirk, not masking. The same flip came back on a mix that measured better: the final /z/ was +19.8 dB clear in its band.
+- To see how hard the limiter works, compare the peaks of 10 ms windows (input × gain against output). A per-sample ratio is meaningless near zero crossings and reports 30 dB of reduction that is not there.
 
 ## Process
 - Stills first (cheap), then a 540p full preview with 1 s contact sheets, then the full render.
 - Look at every contact sheet. Problems found at 540p cost minutes; problems found after the final render cost half an hour.
 - Subtitles: `tools/make_srt.py` (one-line captions, balanced breaks, names kept whole).
-- Scores so far (Whisper WER, mix vs dry voice): Rat Tail Bounty 2.1% vs 1.7%; Eyes on Their Butts 6.2% vs 7.3% (the dry voice's errors are numbers written as digits and "plain"/"plane").
+- Scores so far (Whisper WER, mix vs dry voice): Rat Tail Bounty 2.1% vs 1.7%; Eyes on Their Butts 5.7% vs 7.3% on the final file (the dry voice's errors are numbers written as digits and "plain"/"plane"), with 5 of 187 words under +6 dB in mask_check (18 before the SFX carve and the darker effects).
 
 ## Competitor analysis (to fill per channel)
 For each reference video, note: hook in the first 2 s, words per second, cuts per 10 s, caption style, number of characters, music style, length, views, and the one moment that made it shareable. Then beat each of those deliberately.
