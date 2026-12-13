@@ -1,0 +1,30 @@
+<!doctype html><html><head><style>body{margin:0;background:#9cc6ee}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head>
+<body><canvas id="c" width="2400" height="2200"></canvas>
+<script type="module">
+import { drawCow, drawCowRear, drawLion, drawLionFace, drawImpala } from '/stories/cow-eyes/cards.js';
+const c = document.getElementById('c'), x = c.getContext('2d');
+const g = x.createLinearGradient(0, 0, 0, 2200); g.addColorStop(0, '#8fc4ef'); g.addColorStop(1, '#e8d49a'); x.fillStyle = g; x.fillRect(0, 0, 2400, 2200);
+const at = (px, py, s, f, st) => { x.save(); x.translate(px, py); x.scale(s, s); f(x, Object.assign({ t: 0.4 }, st)); x.restore(); };
+// row 1: cows side
+const cows = [['stand','chew','red',null],['walk','happy','black','eyes'],['graze','chew','tan','cross'],['stand','confused','white','eyes',{look:1}],['scared','shock','brindle',null,{bell:true}],['lie','sleep','choc','eyes']];
+cows.forEach(([pose, face, coat, marks, ex], i) => at(170 + i * 385, 330, 100, drawCow, Object.assign({ pose, face, coat, marks, phase: 1.2, seed: i + 1 }, ex || {})));
+// row 2: cow rears
+const rears = [['red','eyes',0,null],['black','eyes',1,'confused'],['tan','cross',0,null],['white',null,-1,'chew'],['choc','eyes',0,null,{markK:0.6}],['brindle','eyes',0,null,{gaze:0.6}]];
+rears.forEach(([coat, marks, look, face, ex], i) => at(200 + i * 385, 820, 150, drawCowRear, Object.assign({ coat, marks, look, face, seed: i + 3 }, ex || {})));
+// row 3: lions
+const lions = [['walk','neutral',{}],['stalk','sly',{}],['freeze','busted',{}],['sit','happy',{}],['lie','sleep',{}],['sneak','embarrassed',{}]];
+lions.forEach(([pose, face, ex], i) => at(220 + i * 385, 1230, 120, drawLion, Object.assign({ pose, face, phase: 1.0 }, ex)));
+// row 4: more lions + faces
+at(220, 1620, 120, drawLion, { pose: 'walk', face: 'neutral', male: true, phase: 0.4 });
+at(600, 1620, 120, drawLion, { pose: 'whistle', face: 'whistle' });
+at(950, 1620, 120, drawLion, { pose: 'run', face: 'roar', phase: 0.5 });
+at(1250, 1620, 120, drawLion, { pose: 'sit', face: 'happy', cub: true });
+at(1500, 1560, 130, drawLionFace, { face: 'busted' });
+at(1820, 1560, 110, drawLionFace, { face: 'neutral', male: true });
+at(2150, 1560, 130, drawLionFace, { face: 'embarrassed' });
+// row 5: impala
+const imps = [['stand',0,{}],['graze',0,{}],['alert',0,{}],['alert',1,{}],['run',0,{phase:1}],['leap',0,{leapK:0.5}]];
+imps.forEach(([pose, look, ex], i) => at(180 + i * 385, 2120, 150, drawImpala, Object.assign({ pose, look }, ex)));
+window.done = true;
+</script></body></html>

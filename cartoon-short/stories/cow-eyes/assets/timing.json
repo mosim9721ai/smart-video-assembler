@@ -1,0 +1,1484 @@
+{
+ "duration": 58.449,
+ "words": [
+  {
+   "w": "In",
+   "s": 0.15,
+   "e": 0.25,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "Botswana,",
+   "s": 0.25,
+   "e": 0.769,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "scientists",
+   "s": 0.769,
+   "e": 1.417,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "started",
+   "s": 1.417,
+   "e": 1.871,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "painting",
+   "s": 1.871,
+   "e": 2.39,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "eyes",
+   "s": 2.39,
+   "e": 2.649,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "on",
+   "s": 2.649,
+   "e": 2.779,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "cows'",
+   "s": 2.779,
+   "e": 3.103,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "butts.",
+   "s": 3.103,
+   "e": 3.458,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "Ha!",
+   "s": 3.578,
+   "e": 3.678,
+   "line": 1,
+   "spk": "am_onyx"
+  },
+  {
+   "w": "So",
+   "s": 3.678,
+   "e": 3.808,
+   "line": 1,
+   "spk": "am_onyx"
+  },
+  {
+   "w": "the",
+   "s": 3.808,
+   "e": 4.003,
+   "line": 1,
+   "spk": "am_onyx"
+  },
+  {
+   "w": "lion's",
+   "s": 4.003,
+   "e": 4.393,
+   "line": 1,
+   "spk": "am_onyx"
+  },
+  {
+   "w": "gonna",
+   "s": 4.393,
+   "e": 4.719,
+   "line": 1,
+   "spk": "am_onyx"
+  },
+  {
+   "w": "be",
+   "s": 4.719,
+   "e": 4.849,
+   "line": 1,
+   "spk": "am_onyx"
+  },
+  {
+   "w": "scared",
+   "s": 4.849,
+   "e": 5.239,
+   "line": 1,
+   "spk": "am_onyx"
+  },
+  {
+   "w": "of",
+   "s": 5.239,
+   "e": 5.369,
+   "line": 1,
+   "spk": "am_onyx"
+  },
+  {
+   "w": "a",
+   "s": 5.369,
+   "e": 5.499,
+   "line": 1,
+   "spk": "am_onyx"
+  },
+  {
+   "w": "butt?",
+   "s": 5.499,
+   "e": 5.79,
+   "line": 1,
+   "spk": "am_onyx"
+  },
+  {
+   "w": "Here's",
+   "s": 6.09,
+   "e": 6.423,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 6.423,
+   "e": 6.604,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "problem.",
+   "s": 6.604,
+   "e": 7.058,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "In",
+   "s": 7.108,
+   "e": 7.228,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 7.228,
+   "e": 7.455,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "Okavango",
+   "s": 7.455,
+   "e": 8.058,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "Delta,",
+   "s": 8.058,
+   "e": 8.435,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "lions",
+   "s": 8.435,
+   "e": 8.813,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "kept",
+   "s": 8.813,
+   "e": 9.114,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "eating",
+   "s": 9.114,
+   "e": 9.567,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "cattle.",
+   "s": 9.567,
+   "e": 10.049,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "So",
+   "s": 10.129,
+   "e": 10.225,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "farmers",
+   "s": 10.225,
+   "e": 10.665,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "fought",
+   "s": 10.665,
+   "e": 11.042,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "back.",
+   "s": 11.042,
+   "e": 11.294,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "They",
+   "s": 11.294,
+   "e": 11.545,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "shot",
+   "s": 11.545,
+   "e": 11.796,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 11.796,
+   "e": 11.985,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "lions.",
+   "s": 11.985,
+   "e": 12.299,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "They",
+   "s": 12.299,
+   "e": 12.551,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "poisoned",
+   "s": 12.551,
+   "e": 13.053,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "them.",
+   "s": 13.053,
+   "e": 13.335,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "And",
+   "s": 13.435,
+   "e": 13.574,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 13.574,
+   "e": 13.743,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "lions",
+   "s": 13.743,
+   "e": 14.025,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "started",
+   "s": 14.025,
+   "e": 14.42,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "to",
+   "s": 14.42,
+   "e": 14.533,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "disappear.",
+   "s": 14.533,
+   "e": 15.071,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "Then",
+   "s": 15.421,
+   "e": 15.643,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 15.643,
+   "e": 15.769,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "biologist",
+   "s": 15.769,
+   "e": 16.335,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "named",
+   "s": 16.335,
+   "e": 16.65,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "Neil",
+   "s": 16.65,
+   "e": 16.901,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "Jordan",
+   "s": 16.901,
+   "e": 17.279,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "noticed",
+   "s": 17.279,
+   "e": 17.719,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "something",
+   "s": 17.719,
+   "e": 18.286,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "strange.",
+   "s": 18.286,
+   "e": 18.756,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "A",
+   "s": 18.836,
+   "e": 18.932,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "lion",
+   "s": 18.932,
+   "e": 19.183,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "was",
+   "s": 19.183,
+   "e": 19.371,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "sneaking",
+   "s": 19.371,
+   "e": 19.874,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "up",
+   "s": 19.874,
+   "e": 19.999,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "on",
+   "s": 19.999,
+   "e": 20.125,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "an",
+   "s": 20.125,
+   "e": 20.251,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "impala.",
+   "s": 20.251,
+   "e": 20.658,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "Then",
+   "s": 20.708,
+   "e": 20.936,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 20.936,
+   "e": 21.13,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "impala",
+   "s": 21.13,
+   "e": 21.518,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "turned",
+   "s": 21.518,
+   "e": 21.906,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "around...",
+   "s": 21.906,
+   "e": 22.294,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "and",
+   "s": 22.294,
+   "e": 22.488,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "looked",
+   "s": 22.488,
+   "e": 22.876,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "right",
+   "s": 22.876,
+   "e": 23.2,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "at",
+   "s": 23.2,
+   "e": 23.329,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "it.",
+   "s": 23.329,
+   "e": 23.488,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "And",
+   "s": 23.568,
+   "e": 23.785,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 23.785,
+   "e": 24.031,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "lion",
+   "s": 24.031,
+   "e": 24.36,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "just...",
+   "s": 24.36,
+   "e": 24.688,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "gave",
+   "s": 24.688,
+   "e": 25.017,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "up.",
+   "s": 25.017,
+   "e": 25.211,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "You",
+   "s": 25.511,
+   "e": 25.698,
+   "line": 10,
+   "spk": "n"
+  },
+  {
+   "w": "see,",
+   "s": 25.698,
+   "e": 25.914,
+   "line": 10,
+   "spk": "n"
+  },
+  {
+   "w": "lions",
+   "s": 25.914,
+   "e": 26.275,
+   "line": 10,
+   "spk": "n"
+  },
+  {
+   "w": "are",
+   "s": 26.275,
+   "e": 26.492,
+   "line": 10,
+   "spk": "n"
+  },
+  {
+   "w": "ambush",
+   "s": 26.492,
+   "e": 26.924,
+   "line": 10,
+   "spk": "n"
+  },
+  {
+   "w": "hunters.",
+   "s": 26.924,
+   "e": 27.46,
+   "line": 10,
+   "spk": "n"
+  },
+  {
+   "w": "They",
+   "s": 27.54,
+   "e": 27.746,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "need",
+   "s": 27.746,
+   "e": 27.983,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "surprise.",
+   "s": 27.983,
+   "e": 28.457,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "Once",
+   "s": 28.457,
+   "e": 28.694,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "they've",
+   "s": 28.694,
+   "e": 29.109,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "been",
+   "s": 29.109,
+   "e": 29.346,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "spotted,",
+   "s": 29.346,
+   "e": 29.761,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "they",
+   "s": 29.761,
+   "e": 29.997,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "usually",
+   "s": 29.997,
+   "e": 30.412,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "quit.",
+   "s": 30.412,
+   "e": 30.679,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "So",
+   "s": 30.779,
+   "e": 30.879,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "what",
+   "s": 30.879,
+   "e": 31.14,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "if",
+   "s": 31.14,
+   "e": 31.27,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 31.27,
+   "e": 31.4,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "cow",
+   "s": 31.4,
+   "e": 31.596,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "could",
+   "s": 31.596,
+   "e": 31.921,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "look",
+   "s": 31.921,
+   "e": 32.182,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "back...",
+   "s": 32.182,
+   "e": 32.442,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "all",
+   "s": 32.442,
+   "e": 32.638,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 32.638,
+   "e": 32.833,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "time?",
+   "s": 32.833,
+   "e": 33.123,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "They",
+   "s": 33.423,
+   "e": 33.65,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "tested",
+   "s": 33.65,
+   "e": 34.034,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "it",
+   "s": 34.034,
+   "e": 34.162,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "for",
+   "s": 34.162,
+   "e": 34.354,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "four",
+   "s": 34.354,
+   "e": 34.61,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "years,",
+   "s": 34.61,
+   "e": 34.93,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "on",
+   "s": 34.93,
+   "e": 35.058,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "fourteen",
+   "s": 35.058,
+   "e": 35.571,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "herds.",
+   "s": 35.571,
+   "e": 35.921,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "Some",
+   "s": 36.001,
+   "e": 36.246,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "cows",
+   "s": 36.246,
+   "e": 36.522,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "got",
+   "s": 36.522,
+   "e": 36.729,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "eyes.",
+   "s": 36.729,
+   "e": 37.004,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "Some",
+   "s": 37.004,
+   "e": 37.28,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "got",
+   "s": 37.28,
+   "e": 37.486,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 37.486,
+   "e": 37.624,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "plain",
+   "s": 37.624,
+   "e": 37.969,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "cross,",
+   "s": 37.969,
+   "e": 38.313,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "just",
+   "s": 38.313,
+   "e": 38.589,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "to",
+   "s": 38.589,
+   "e": 38.726,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "check",
+   "s": 38.726,
+   "e": 39.071,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "it",
+   "s": 39.071,
+   "e": 39.209,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "wasn't",
+   "s": 39.209,
+   "e": 39.622,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 39.622,
+   "e": 39.829,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "paint.",
+   "s": 39.829,
+   "e": 40.173,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "And",
+   "s": 40.173,
+   "e": 40.38,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 40.38,
+   "e": 40.587,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "rest",
+   "s": 40.587,
+   "e": 40.862,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "got",
+   "s": 40.862,
+   "e": 41.069,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "nothing.",
+   "s": 41.069,
+   "e": 41.581,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "Fifteen",
+   "s": 41.781,
+   "e": 42.239,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "plain",
+   "s": 42.239,
+   "e": 42.587,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "cows",
+   "s": 42.587,
+   "e": 42.865,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "were",
+   "s": 42.865,
+   "e": 43.144,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "killed.",
+   "s": 43.144,
+   "e": 43.562,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "Four",
+   "s": 43.562,
+   "e": 43.84,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "with",
+   "s": 43.84,
+   "e": 44.119,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "crosses.",
+   "s": 44.119,
+   "e": 44.636,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "With",
+   "s": 44.986,
+   "e": 45.349,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "eyes?",
+   "s": 45.349,
+   "e": 45.741,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "Zero.",
+   "s": 45.741,
+   "e": 46.163,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "So",
+   "s": 46.613,
+   "e": 46.717,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "yes.",
+   "s": 46.717,
+   "e": 46.919,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "The",
+   "s": 46.919,
+   "e": 47.12,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "lions",
+   "s": 47.12,
+   "e": 47.456,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "really",
+   "s": 47.456,
+   "e": 47.859,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "were",
+   "s": 47.859,
+   "e": 48.128,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "scared",
+   "s": 48.128,
+   "e": 48.531,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "of",
+   "s": 48.531,
+   "e": 48.665,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 48.665,
+   "e": 48.799,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "butt.",
+   "s": 48.799,
+   "e": 49.098,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "But",
+   "s": 49.398,
+   "e": 49.546,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "here's",
+   "s": 49.546,
+   "e": 49.901,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 49.901,
+   "e": 50.079,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "twist.",
+   "s": 50.079,
+   "e": 50.405,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "Every",
+   "s": 50.705,
+   "e": 51.026,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "cow",
+   "s": 51.026,
+   "e": 51.237,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "that",
+   "s": 51.237,
+   "e": 51.518,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "survives",
+   "s": 51.518,
+   "e": 52.079,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "is",
+   "s": 52.079,
+   "e": 52.22,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "one",
+   "s": 52.22,
+   "e": 52.431,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "less",
+   "s": 52.431,
+   "e": 52.712,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "reason",
+   "s": 52.712,
+   "e": 53.133,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "to",
+   "s": 53.133,
+   "e": 53.273,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "shoot",
+   "s": 53.273,
+   "e": 53.625,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 53.625,
+   "e": 53.765,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "lion.",
+   "s": 53.765,
+   "e": 54.076,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "The",
+   "s": 54.226,
+   "e": 54.404,
+   "line": 20,
+   "spk": "n"
+  },
+  {
+   "w": "eyes",
+   "s": 54.404,
+   "e": 54.682,
+   "line": 20,
+   "spk": "n"
+  },
+  {
+   "w": "were",
+   "s": 54.682,
+   "e": 54.96,
+   "line": 20,
+   "spk": "n"
+  },
+  {
+   "w": "painted",
+   "s": 54.96,
+   "e": 55.447,
+   "line": 20,
+   "spk": "n"
+  },
+  {
+   "w": "on",
+   "s": 55.447,
+   "e": 55.586,
+   "line": 20,
+   "spk": "n"
+  },
+  {
+   "w": "cows.",
+   "s": 55.586,
+   "e": 55.863,
+   "line": 20,
+   "spk": "n"
+  },
+  {
+   "w": "But",
+   "s": 55.863,
+   "e": 56.072,
+   "line": 20,
+   "spk": "n"
+  },
+  {
+   "w": "they",
+   "s": 56.072,
+   "e": 56.35,
+   "line": 20,
+   "spk": "n"
+  },
+  {
+   "w": "were",
+   "s": 56.35,
+   "e": 56.628,
+   "line": 20,
+   "spk": "n"
+  },
+  {
+   "w": "there",
+   "s": 56.628,
+   "e": 56.975,
+   "line": 20,
+   "spk": "n"
+  },
+  {
+   "w": "to",
+   "s": 56.975,
+   "e": 57.114,
+   "line": 20,
+   "spk": "n"
+  },
+  {
+   "w": "save",
+   "s": 57.114,
+   "e": 57.392,
+   "line": 20,
+   "spk": "n"
+  },
+  {
+   "w": "lions.",
+   "s": 57.392,
+   "e": 57.769,
+   "line": 20,
+   "spk": "n"
+  }
+ ],
+ "lines": [
+  {
+   "i": 0,
+   "text": "In Botswana, scientists started painting eyes on cows' butts.",
+   "voice": "af_heart",
+   "s": 0.15,
+   "e": 3.458,
+   "asr": " BITZWANA SCIENTISTS STARED PAINTING EYES ON COWS BUTTS"
+  },
+  {
+   "i": 1,
+   "text": "Ha! So the lion's gonna be scared of a butt?",
+   "voice": "am_onyx",
+   "s": 3.578,
+   "e": 5.79,
+   "asr": " HAW SO THE LIONS CAN BE SCARED OF A BUTT"
+  },
+  {
+   "i": 2,
+   "text": "Here's the problem.",
+   "voice": "af_heart",
+   "s": 6.09,
+   "e": 7.058,
+   "asr": " HERE'S THE PROBLEM"
+  },
+  {
+   "i": 3,
+   "text": "In the Okavango Delta, lions kept eating cattle.",
+   "voice": "af_heart",
+   "s": 7.108,
+   "e": 10.049,
+   "asr": " IN THE OCCAVENGO DELTA LIONS KEPT EATING CATTLE"
+  },
+  {
+   "i": 4,
+   "text": "So farmers fought back. They shot the lions. They poisoned them.",
+   "voice": "af_heart",
+   "s": 10.129,
+   "e": 13.335,
+   "asr": " SO FARMERS FOUGHT BACK THEY SHOT THE LIONS THEY POISONED THEM"
+  },
+  {
+   "i": 5,
+   "text": "And the lions started to disappear.",
+   "voice": "af_heart",
+   "s": 13.435,
+   "e": 15.071,
+   "asr": " AND THE LIONS STARTED TO DISAPPEAR"
+  },
+  {
+   "i": 6,
+   "text": "Then a biologist named Neil Jordan noticed something strange.",
+   "voice": "af_heart",
+   "s": 15.421,
+   "e": 18.756,
+   "asr": " THEN A BIOLOGIST NAMED NEIL JORDAN NOTICED SOMETHING STRANGE"
+  },
+  {
+   "i": 7,
+   "text": "A lion was sneaking up on an impala.",
+   "voice": "af_heart",
+   "s": 18.836,
+   "e": 20.658,
+   "asr": " A LION WAS SNEAKING UP ON AN IMPALA"
+  },
+  {
+   "i": 8,
+   "text": "Then the impala turned around... and looked right at it.",
+   "voice": "af_heart",
+   "s": 20.708,
+   "e": 23.488,
+   "asr": " THEN THE IMPALA TURNED ROUND AND LOOKED RIGHT AT IT"
+  },
+  {
+   "i": 9,
+   "text": "And the lion just... gave up.",
+   "voice": "af_heart",
+   "s": 23.568,
+   "e": 25.211,
+   "asr": " AND THE LION JEST GAVE UP"
+  },
+  {
+   "i": 10,
+   "text": "You see, lions are ambush hunters.",
+   "voice": "af_heart",
+   "s": 25.511,
+   "e": 27.46,
+   "asr": " YOU SEE LIONS ARE AMBUSH HUNTERS"
+  },
+  {
+   "i": 11,
+   "text": "They need surprise. Once they've been spotted, they usually quit.",
+   "voice": "af_heart",
+   "s": 27.54,
+   "e": 30.679,
+   "asr": " THEY NEED SURPRISE ONCE THEY'VE BEEN SPOTTED THEY USUALLY QUIT"
+  },
+  {
+   "i": 12,
+   "text": "So what if a cow could look back... all the time?",
+   "voice": "af_heart",
+   "s": 30.779,
+   "e": 33.123,
+   "asr": " SO WHAT IF A COW COULD LOOK BACK ALL THE TIME"
+  },
+  {
+   "i": 13,
+   "text": "They tested it for four years, on fourteen herds.",
+   "voice": "af_heart",
+   "s": 33.423,
+   "e": 35.921,
+   "asr": " HE TESTED IT FOR FOUR YEARS ON FOURTEEN HERDS"
+  },
+  {
+   "i": 14,
+   "text": "Some cows got eyes. Some got a plain cross, just to check it wasn't the paint. And the rest got nothing.",
+   "voice": "af_heart",
+   "s": 36.001,
+   "e": 41.581,
+   "asr": " SOME COWS GOT EYES SOME GOT A PLAIN CROSS JUST A CHECK IT WASN'T THE PAINT AND THE REST GOT NOTHING"
+  },
+  {
+   "i": 15,
+   "text": "Fifteen plain cows were killed. Four with crosses.",
+   "voice": "af_heart",
+   "s": 41.781,
+   "e": 44.636,
+   "asr": " FIFTEEN PLAIN COWS WERE KILLED FOUR WITH CROSSES"
+  },
+  {
+   "i": 16,
+   "text": "With eyes? Zero.",
+   "voice": "af_heart",
+   "s": 44.986,
+   "e": 46.163,
+   "asr": " WITH EYES ZERO"
+  },
+  {
+   "i": 17,
+   "text": "So yes. The lions really were scared of a butt.",
+   "voice": "af_heart",
+   "s": 46.613,
+   "e": 49.098,
+   "asr": " SO YES THE LIONS REALLY WERE SCARED OF A BUTT"
+  },
+  {
+   "i": 18,
+   "text": "But here's the twist.",
+   "voice": "af_heart",
+   "s": 49.398,
+   "e": 50.405,
+   "asr": " BUT HERE'S THE TWIST"
+  },
+  {
+   "i": 19,
+   "text": "Every cow that survives is one less reason to shoot a lion.",
+   "voice": "af_heart",
+   "s": 50.705,
+   "e": 54.076,
+   "asr": " EVERY COW THAT SURVIVES IS ONE LESS REASON TO SHOOT A LION"
+  },
+  {
+   "i": 20,
+   "text": "The eyes were painted on cows. But they were there to save lions.",
+   "voice": "af_heart",
+   "s": 54.226,
+   "e": 57.769,
+   "asr": " THE EYES WERE PAINTED ON COWS BUT THEY WERE THERE TO SAVE LIONS"
+  }
+ ]
+}

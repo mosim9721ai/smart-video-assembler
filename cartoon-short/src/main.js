@@ -1,7 +1,7 @@
 // Entry: deterministic frame renderer driven by Playwright.
 import * as THREE from 'three';
 import { Pipeline } from './post.js';
-import { drawCaption, buildCaptionGroups } from './captions.js';
+import { drawCaption, buildCaptionGroups, setCaptionStyle } from './captions.js';
 
 const params = new URLSearchParams(location.search);
 // which film to play: the original lives in src/ + assets/, later ones in stories/<name>/
@@ -43,7 +43,8 @@ function getEnv(key, builder) {
 window.setup = async () => {
   await loadFonts();
   timing = await (await fetch(STORY_TIMING)).json();
-  const { buildShots, FONTS } = await import(STORY_SHOTS);
+  const { buildShots, FONTS, CAPTIONS } = await import(STORY_SHOTS);
+  if (CAPTIONS) setCaptionStyle(CAPTIONS);
   if (FONTS) for (const [fam, url, desc] of FONTS) { const f = new FontFace(fam, `url(${url})`, desc || {}); await f.load(); document.fonts.add(f); }
   shots = buildShots(timing);
   groups = buildCaptionGroups(timing.words);
@@ -89,3 +90,5 @@ window.renderFrame = (f, opts = {}) => {
   return out.toDataURL('image/jpeg', opts.q ?? 0.93).slice(23);
 };
 window.done = false;
+// for probes run from Playwright: the shot list and the shot on screen (its camera and state)
+window.__dbg = { get shots() { return shots; }, get current() { return current; } };

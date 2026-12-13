@@ -355,7 +355,13 @@ export class CharacterPainter {
         }
         tx = st.x; ty = st.y;
       }
-      [ex, ey, hx, hy] = ik(sx, sy, tx, ty, l1, l2, side > 0 ? -1 : 1);
+      const b0 = side > 0 ? -1 : 1;
+      [ex, ey, hx, hy] = ik(sx, sy, tx, ty, l1, l2, b0);
+      // raised hands: swing the elbow outward (opt-in per pose, or per arm with flip)
+      // hand raised on its own side of the body -> elbow out, not crossed in front of the chest
+      const above = Math.min(1, Math.max(0, (sy - ty + 0.05) / 0.3)), own = Math.min(1, Math.max(0, (side * tx + 0.02) / 0.12));
+      const out = A && A.flip != null ? (A.flip ? 1 : 0) : P.elbowsOut !== false ? above * own : 0;
+      if (out > 0) { const e2 = ik(sx, sy, tx, ty, l1, l2, -b0); const k = out * out * (3 - 2 * out); ex += (e2[0] - ex) * k; ey += (e2[1] - ey) * k; }
       if (A && A.bend) { ex += side * A.bend * 0.1; }
       drawLimb([sx, sy, ex, ey, hx, hy], s.sleeve || s.coat, 0.09);
       const prop = P.props && P.props[i];
@@ -559,6 +565,23 @@ export class CharacterPainter {
       for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(-0.28 + k * 0.13, -0.62 - (k % 2) * 0.05, 0.075, 0, 7); ctx.fill(); ctx.stroke(); }
       ctx.strokeStyle = INK; ctx.lineWidth = 0.06; ctx.beginPath(); ctx.moveTo(0.2, -0.7); ctx.bezierCurveTo(0.45, -1.15, 0.8, -1.0, 0.9, -0.82); ctx.stroke();
       ctx.strokeStyle = s.plume || '#f7f1e6'; ctx.lineWidth = 0.035; ctx.stroke();
+    } else if (s.hat === 'bush') { // wide-brimmed bush hat with a pinched crown
+      const crown = new Path2D(); crown.moveTo(-0.36, -0.44); crown.bezierCurveTo(-0.37, -0.7, -0.3, -0.86, -0.12, -0.84);
+      crown.quadraticCurveTo(0, -0.76, 0.12, -0.84); crown.bezierCurveTo(0.3, -0.86, 0.37, -0.7, 0.36, -0.44); crown.closePath();
+      this.fillPart(ctx, crown, c, light, true); ctx.strokeStyle = INK; ctx.lineWidth = 0.035; ctx.stroke(crown);
+      ctx.strokeStyle = shadeColor(c, -0.3); ctx.lineWidth = 0.02; ctx.beginPath(); ctx.moveTo(0, -0.78); ctx.lineTo(0, -0.6); ctx.stroke();
+      ctx.fillStyle = s.hatBand || shadeColor(c, -0.35); ctx.fillRect(-0.355, -0.57, 0.71, 0.09);
+      const brim = new Path2D(); brim.moveTo(-0.78, -0.36); brim.quadraticCurveTo(-0.7, -0.52, 0, -0.53); brim.quadraticCurveTo(0.7, -0.52, 0.78, -0.36);
+      brim.quadraticCurveTo(0.4, -0.3, 0, -0.31); brim.quadraticCurveTo(-0.4, -0.3, -0.78, -0.36); brim.closePath();
+      this.fillPart(ctx, brim, c, light); ctx.strokeStyle = INK; ctx.lineWidth = 0.035; ctx.stroke(brim);
+    } else if (s.hat === 'ballcap') { // baseball cap, peak to the front
+      const dome = new Path2D(); dome.ellipse(0, -0.44, 0.43, 0.34, 0, Math.PI, 0); dome.closePath();
+      this.fillPart(ctx, dome, c, light, true); ctx.strokeStyle = INK; ctx.lineWidth = 0.035; ctx.stroke(dome);
+      ctx.strokeStyle = shadeColor(c, -0.25); ctx.lineWidth = 0.018; ctx.beginPath(); ctx.moveTo(0, -0.78); ctx.lineTo(0, -0.46); ctx.stroke();
+      if (s.hatBand) { ctx.fillStyle = s.hatBand; ctx.beginPath(); ctx.ellipse(0, -0.6, 0.16, 0.08, 0, 0, 7); ctx.fill(); }
+      const peak = new Path2D(); peak.moveTo(-0.44, -0.44); peak.quadraticCurveTo(0, -0.5, 0.44, -0.44); peak.quadraticCurveTo(0.42, -0.3, 0, -0.29); peak.quadraticCurveTo(-0.42, -0.3, -0.44, -0.44); peak.closePath();
+      this.fillPart(ctx, peak, shadeColor(c, -0.12), light); ctx.strokeStyle = INK; ctx.lineWidth = 0.035; ctx.stroke(peak);
+      ctx.fillStyle = shadeColor(c, -0.2); ctx.beginPath(); ctx.arc(0, -0.79, 0.035, 0, 7); ctx.fill();
     } else if (s.hat === 'kepi') { // gendarme's kepi
       const kp = new Path2D(); kp.moveTo(-0.38, -0.4); kp.lineTo(-0.34, -0.86); kp.lineTo(0.34, -0.86); kp.lineTo(0.38, -0.4); kp.closePath();
       this.fillPart(ctx, kp, c, light, true); ctx.strokeStyle = INK; ctx.lineWidth = 0.03; ctx.stroke(kp);
@@ -719,6 +742,68 @@ export class CharacterPainter {
         ctx.fillStyle = '#c99a50'; ctx.lineWidth = 0.025; ctx.beginPath(); ctx.moveTo(bx - 0.17, by - 0.1); ctx.lineTo(bx + 0.17, by - 0.1); ctx.quadraticCurveTo(bx + 0.15, by + 0.16, bx, by + 0.17); ctx.quadraticCurveTo(bx - 0.15, by + 0.16, bx - 0.17, by - 0.1); ctx.fill(); ctx.stroke();
         ctx.fillStyle = p.goods ? p.goods[(sd + 1) / 2] : '#7fbf4a'; ctx.beginPath(); ctx.ellipse(bx, by - 0.12, 0.15, 0.06, 0, Math.PI, 0); ctx.fill(); ctx.stroke();
       }
+    } else if (type === 'brush') { // paintbrush, p.paint = colour on the bristles
+      ctx.rotate(p.angle ?? -0.5);
+      ctx.strokeStyle = INK; ctx.lineWidth = 0.065; ctx.beginPath(); ctx.moveTo(0, 0.14); ctx.lineTo(0, -0.3); ctx.stroke();
+      ctx.strokeStyle = '#c98a4a'; ctx.lineWidth = 0.038; ctx.stroke();
+      ctx.fillStyle = '#b9c2c9'; ctx.strokeStyle = INK; ctx.lineWidth = 0.02; ctx.beginPath(); ctx.rect(-0.04, -0.39, 0.08, 0.1); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = p.paint || '#fbf8ef'; ctx.beginPath(); ctx.moveTo(-0.045, -0.39); ctx.quadraticCurveTo(-0.05, -0.52, 0, -0.57); ctx.quadraticCurveTo(0.05, -0.52, 0.045, -0.39); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (type === 'can') { // paint can by its handle
+      const col = p.paint || '#fbf8ef';
+      ctx.strokeStyle = INK; ctx.lineWidth = 0.02; ctx.beginPath(); ctx.arc(0, 0.13, 0.12, Math.PI, 0); ctx.stroke();
+      ctx.fillStyle = '#c9d0d6'; ctx.beginPath(); ctx.rect(-0.13, 0.13, 0.26, 0.28); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = p.label || '#e0573a'; ctx.fillRect(-0.13, 0.2, 0.26, 0.11); ctx.strokeRect(-0.13, 0.2, 0.26, 0.11);
+      ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0.13, 0.13, 0.035, 0, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = col; for (const [dx, dl] of [[-0.08, 0.07], [0.05, 0.11]]) { ctx.beginPath(); ctx.roundRect(dx, 0.13, 0.03, dl, 0.015); ctx.fill(); }
+    } else if (type === 'binoculars') { // held up to the eyes with both hands (put it on one hand)
+      ctx.translate(-hx, (p.dy ?? 0));
+      for (const sd of [-1, 1]) {
+        ctx.fillStyle = '#3a3542'; ctx.strokeStyle = INK; ctx.lineWidth = 0.025; ctx.beginPath(); ctx.roundRect(sd * 0.11 - 0.08, -0.07, 0.16, 0.2, 0.04); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#8fb6d8'; ctx.beginPath(); ctx.ellipse(sd * 0.11, 0.12, 0.06, 0.03, 0, 0, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.beginPath(); ctx.ellipse(sd * 0.11 - 0.02, 0.115, 0.018, 0.01, 0, 0, 7); ctx.fill();
+      }
+      ctx.fillStyle = '#2a2532'; ctx.fillRect(-0.04, -0.02, 0.08, 0.07);
+    } else if (type === 'rifle') { // hunting rifle held at the wrist of the stock; p.angle points the barrel, p.flash 0..1 muzzle flash
+      ctx.rotate(p.angle ?? -0.9);
+      const L = 1.35, wood = '#9a6238';
+      ctx.strokeStyle = '#5a3a26'; ctx.lineWidth = 0.022; ctx.beginPath(); ctx.moveTo(0.04, -0.62); ctx.quadraticCurveTo(0.24, -0.05, 0.12, 0.46); ctx.stroke();   // sling
+      ctx.fillStyle = wood; ctx.strokeStyle = INK; ctx.lineWidth = 0.025;
+      ctx.beginPath(); ctx.moveTo(-0.04, -0.14); ctx.lineTo(0.04, -0.14); ctx.lineTo(0.05, 0.08); ctx.lineTo(0.17, 0.5); ctx.lineTo(-0.07, 0.55); ctx.lineTo(-0.055, 0.1); ctx.closePath(); ctx.fill(); ctx.stroke();   // stock
+      ctx.fillStyle = '#3a2a2a'; ctx.beginPath(); ctx.moveTo(-0.07, 0.55); ctx.lineTo(0.17, 0.5); ctx.lineTo(0.18, 0.55); ctx.lineTo(-0.065, 0.6); ctx.closePath(); ctx.fill(); ctx.stroke();   // butt pad
+      ctx.fillStyle = '#3d3a46'; ctx.beginPath(); ctx.rect(-0.02, -L, 0.038, L - 0.26); ctx.fill(); ctx.stroke();   // barrel
+      ctx.fillStyle = wood; ctx.beginPath(); ctx.roundRect(-0.045, -0.7, 0.07, 0.42, 0.025); ctx.fill(); ctx.stroke();   // fore-end
+      ctx.fillStyle = '#2e2b36'; ctx.beginPath(); ctx.rect(-0.05, -0.34, 0.095, 0.21); ctx.fill(); ctx.stroke();   // receiver
+      ctx.lineWidth = 0.02; ctx.beginPath(); ctx.moveTo(0.045, -0.22); ctx.lineTo(0.12, -0.2); ctx.stroke(); ctx.beginPath(); ctx.arc(0.13, -0.2, 0.026, 0, 7); ctx.fill(); ctx.stroke();   // bolt
+      ctx.lineWidth = 0.016; ctx.beginPath(); ctx.arc(0.06, -0.06, 0.045, -1.3, 1.5); ctx.stroke();   // trigger guard
+      ctx.fillStyle = '#2e2b36'; ctx.fillRect(-0.035, -L + 0.01, 0.02, 0.05);   // front sight
+      if ((p.flash || 0) > 0.01) {
+        const f = p.flash; ctx.save(); ctx.translate(0, -L - 0.07); ctx.scale(f, f);
+        ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = INK; ctx.lineWidth = 0.025; ctx.beginPath();
+        for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, r = k % 2 ? 0.12 : 0.3; ctx.lineTo(Math.sin(a) * r, -Math.cos(a) * r); }
+        ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff6c0'; ctx.beginPath(); ctx.arc(0, 0, 0.08, 0, 7); ctx.fill(); ctx.restore();
+      }
+    } else if (type === 'bottle') { // poison bottle with a skull label; p.pour 0..1 tips it and pours
+      const pr = p.pour || 0; ctx.rotate((p.angle ?? 0) + pr * 2.2 * -side);
+      ctx.fillStyle = '#5f7a3a'; ctx.strokeStyle = INK; ctx.lineWidth = 0.025;
+      ctx.beginPath(); ctx.roundRect(-0.09, -0.12, 0.18, 0.28, 0.05); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.rect(-0.035, -0.24, 0.07, 0.13); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#efe6cf'; ctx.beginPath(); ctx.roundRect(-0.07, -0.05, 0.14, 0.13, 0.02); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#2a2230'; ctx.beginPath(); ctx.arc(0, 0.0, 0.035, 0, 7); ctx.fill(); ctx.fillRect(-0.02, 0.02, 0.04, 0.03);
+      ctx.fillStyle = '#efe6cf'; ctx.beginPath(); ctx.arc(-0.013, -0.002, 0.01, 0, 7); ctx.arc(0.013, -0.002, 0.01, 0, 7); ctx.fill();
+      if (pr > 0.4) { ctx.rotate(-((p.angle ?? 0) + pr * 2.2 * -side)); const mx = Math.sin(pr * 2.2 * side) * -0.24, my = -Math.cos(pr * 2.2) * 0.24; ctx.strokeStyle = '#8fd14a'; ctx.lineWidth = 0.035; ctx.beginPath(); ctx.moveTo(mx, my); ctx.quadraticCurveTo(mx + side * 0.04, my + 0.4, mx + side * 0.02, my + (p.len || 1.2)); ctx.stroke(); }
+    } else if (type === 'notebook') { // open sketchbook
+      ctx.rotate(p.angle ?? 0.1); ctx.fillStyle = '#fbf6e8'; ctx.strokeStyle = INK; ctx.lineWidth = 0.022;
+      ctx.beginPath(); ctx.rect(-0.22, -0.14, 0.44, 0.3); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, -0.14); ctx.lineTo(0, 0.16); ctx.stroke();
+      ctx.strokeStyle = 'rgba(80,90,140,0.4)'; ctx.lineWidth = 0.01; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-0.19, -0.07 + k * 0.06); ctx.lineTo(-0.03, -0.07 + k * 0.06); ctx.stroke(); }
+    } else if (type === 'marker' || type === 'pencil') {
+      ctx.rotate(p.angle ?? -0.6); ctx.fillStyle = type === 'marker' ? '#2a5ab0' : '#f2c53d'; ctx.strokeStyle = INK; ctx.lineWidth = 0.02;
+      ctx.beginPath(); ctx.roundRect(-0.025, -0.3, 0.05, 0.36, 0.02); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = type === 'marker' ? '#1a1a2a' : '#e8b88a'; ctx.beginPath(); ctx.moveTo(-0.025, -0.3); ctx.lineTo(0, -0.38); ctx.lineTo(0.025, -0.3); ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (type === 'bell') { // cowbell dangling from the fingers
+      const sw = Math.sin(t * 5) * 0.25 * (p.swing ?? 1);
+      ctx.rotate(sw); ctx.strokeStyle = INK; ctx.lineWidth = 0.02; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 0.1); ctx.stroke();
+      ctx.fillStyle = '#e0b445'; ctx.beginPath(); ctx.moveTo(-0.08, 0.1); ctx.lineTo(0.08, 0.1); ctx.lineTo(0.12, 0.32); ctx.lineTo(-0.12, 0.32); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#3a2a2a'; ctx.beginPath(); ctx.arc(0, 0.34, 0.03, 0, 7); ctx.fill();
     } else if (type === 'fist') {
       // nothing extra
     }
@@ -750,11 +835,11 @@ function darken(c) { return shadeColor(c, -0.35); }
 // ------------------------------------------------------------------------------------
 // Actor: a card in the 3D scene that redraws its character each frame.
 export class Actor {
-  constructor(spec, { height = 1.75, res = 1, name = '' } = {}) {
+  constructor(spec, { height = 1.75, res = 1, name = '', wide = 1 } = {}) {
     this.painter = new CharacterPainter(spec);
     this.name = name;
     this.kid = !!spec.kid;
-    const CW = Math.round(420 * res), CH = Math.round(1000 * res);
+    const CW = Math.round(420 * wide * res), CH = Math.round(1000 * res);
     this.canvas = document.createElement('canvas'); this.canvas.width = CW; this.canvas.height = CH;
     this.ctx = this.canvas.getContext('2d');
     this.tex = new THREE.CanvasTexture(this.canvas);

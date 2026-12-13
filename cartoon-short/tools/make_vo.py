@@ -21,7 +21,12 @@ lead = 0.15
 audio = [np.zeros(int(lead * SR), np.float32)]
 t = lead
 words_out, lines_out = [], []
-for i, line in enumerate(LINES):
+for i, entry in enumerate(LINES):
+    # a line is plain text (narrator), or (text, voice[, speed]) for a character's line
+    if isinstance(entry, (tuple, list)):
+        line, lvoice = entry[0], entry[1]; lspeed = entry[2] if len(entry) > 2 else SPEED
+    else:
+        line, lvoice, lspeed = entry, VOICE, SPEED
     cap_words = line.split()
     tts_words = []  # (caption index, tts word)
     for ci, w in enumerate(cap_words):
@@ -34,7 +39,7 @@ for i, line in enumerate(LINES):
         else:
             tts_words.append((ci, w))
     text = " ".join(w for _, w in tts_words)
-    s, sr = k.create(text, voice=VOICE, speed=SPEED, lang="en-us")
+    s, sr = k.create(text, voice=lvoice, speed=lspeed, lang="en-us")
     assert sr == SR
     # trim leading/trailing silence
     env = np.abs(s) > 0.01
@@ -84,8 +89,8 @@ for i, line in enumerate(LINES):
     for ci, w in enumerate(cap_words):
         s0 = t + cap_start[ci]
         e0 = t + (cap_start[ci + 1] if ci + 1 < len(cap_words) else dur)
-        words_out.append({"w": w, "s": round(s0, 3), "e": round(e0, 3), "line": i})
-    lines_out.append({"i": i, "text": line, "s": round(t, 3), "e": round(t + dur, 3),
+        words_out.append({"w": w, "s": round(s0, 3), "e": round(e0, 3), "line": i, "spk": "n" if lvoice == VOICE else lvoice})
+    lines_out.append({"i": i, "text": line, "voice": lvoice, "s": round(t, 3), "e": round(t + dur, 3),
                       "asr": " ".join(w for w, _ in asr_words)})
     print(f"{i:2d} {t:6.2f}-{t+dur:6.2f} | {line}\n    ASR: {' '.join(w for w,_ in asr_words)}", flush=True)
     audio.append(s)

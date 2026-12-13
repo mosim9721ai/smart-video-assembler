@@ -1,0 +1,27 @@
+<!doctype html><html><head><style>body{margin:0}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head>
+<body><canvas id="c" width="2400" height="1500"></canvas>
+<script type="module">
+import { CharacterPainter } from '/src/chars.js';
+import { CAST } from '/stories/cow-eyes/cast.js';
+const c = document.getElementById('c'), x = c.getContext('2d');
+x.fillStyle = '#e8d49a'; x.fillRect(0, 0, 2400, 1500);
+const list = [
+ ['neil', { expr: 'determined', armL: { to: [-0.24, -2.86] }, armR: { to: [0.24, -2.86] }, props: [null, { type: 'binoculars', dy: -0.04 }] }],
+ ['farmer', { expr: 'angry', armR: { to: [0.48, -2.75] }, armL: { to: [-0.55, -2.65] }, props: [{ type: 'fist' }, { type: 'bell', swing: 0.4 }] }],
+ ['farmer', { expr: 'laugh', armL: { to: [-0.9, -2.55] }, armR: { to: [0.9, -2.55] } }],
+ ['neil', { expr: 'happy', armR: { to: [0.6, -2.9] }, armL: { to: [-0.32, -2.0] }, props: [{ type: 'notebook', angle: 0.15 }, { type: 'pencil', angle: -0.2 }] }],
+ ['neil', { expr: 'proud', armR: { to: [0.5, -3.0] }, props: [null, { type: 'fist' }] }],
+ ['neil', { expr: 'thinking', armL: { to: [0.05, -2.55] }, armR: { to: [0.4, -2.45] }, props: [{ type: 'brush', angle: 0.9 }, { type: 'can' }] }],
+ ['farmer', { expr: 'angry', armR: { to: [0.32, -2.2] }, armL: { to: [0.75, -2.42] }, props: [null, { type: 'rifle', angle: 1.18 }] }],
+ ['farmer', { expr: 'thinking', armR: { to: [0.45, -2.75] }, props: [null, { type: 'rifle', angle: -0.45 }] }],
+ ['farmer', { expr: 'thinking', armR: { to: [0.55, -2.35] }, props: [null, { type: 'rifle', angle: 0.25 }] }],
+ ['neil', { expr: 'happy', armL: { to: [-0.5, -2.3] }, props: [{ type: 'brush', angle: -0.5 }, null] }],
+];
+for (const [row, eo] of [[0, false], [1, true]]) list.forEach(([k, pose], i) => {
+  const cv = document.createElement('canvas'); cv.width = 420; cv.height = 1000;
+  new CharacterPainter(CAST[k]).draw(cv.getContext('2d'), 420, 1000, Object.assign({ u: 200, light: -0.6, t: 0.5, noIdle: true, elbowsOut: eo }, pose));
+  x.drawImage(cv, i * 238 - 30, 20 + row * 740, 294, 700);
+});
+window.done = true;
+</script></body></html>

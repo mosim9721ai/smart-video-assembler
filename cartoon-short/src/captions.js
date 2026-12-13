@@ -1,6 +1,10 @@
 // Word-by-word captions: 1–2 words at a time, bold rounded font, thick outline, pop-in.
-const HILITE = new Set(['1858', 'toilet', 'parliament', 'hide', 'bleach', 'disraeli', 'great', 'stink', 'eighteen', 'days', 'air', 'bazalgette',
+let HILITE = new Set(['1858', 'toilet', 'parliament', 'hide', 'bleach', 'disraeli', 'great', 'stink', 'eighteen', 'days', 'air', 'bazalgette',
   'thousand', 'miles', 'water', 'john', 'snow', 'wrong', 'reason', 'cholera']);
+
+// a story can bring its own highlight words and a colour for a second speaker's lines
+let SPEAKER_COL = '#9ff0ff';
+export function setCaptionStyle({ hilite, speaker } = {}) { if (hilite) HILITE = new Set(hilite); if (speaker) SPEAKER_COL = speaker; }
 
 export function buildCaptionGroups(words) {
   const groups = [];
@@ -10,7 +14,7 @@ export function buildCaptionGroups(words) {
     const g = { words: [w], s: w.s, e: w.e };
     const ends = /[.,!?]$/.test(w.w);
     const nx = words[i + 1];
-    if (!ends && nx && nx.line === w.line && (w.w.length + nx.w.length) <= 11 && w.w.length <= 6) {
+    if (!ends && nx && nx.line === w.line && (nx.spk || 'n') === (w.spk || 'n') && (w.w.length + nx.w.length) <= 11 && w.w.length <= 6) {
       g.words.push(nx); g.e = nx.e; i += 2;
     } else i += 1;
     groups.push(g);
@@ -47,7 +51,8 @@ export function drawCaption(ctx, W, H, groups, t) {
     // drop shadow
     ctx.fillStyle = 'rgba(20,10,30,0.55)'; ctx.fillText(p, x + size * 0.03, size * 0.07);
     ctx.strokeStyle = '#1d1226'; ctx.lineWidth = size * 0.2; ctx.strokeText(p, x, 0);
-    ctx.fillStyle = HILITE.has(key) ? '#ffd84a' : '#ffffff';
+    const spk = g.words[k].spk && g.words[k].spk !== 'n';
+    ctx.fillStyle = HILITE.has(key) ? '#ffd84a' : spk ? SPEAKER_COL : '#ffffff';
     ctx.fillText(p, x, 0);
     x += widths[k] + space;
   }

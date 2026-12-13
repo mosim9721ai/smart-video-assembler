@@ -70,3 +70,26 @@ node tools/render.mjs output/rb_video.mp4 --story rat-bounty --w 1080 --h 1920 -
 python3 stories/rat-bounty/audio.py stories/rat-bounty/assets/timing.json stories/rat-bounty/assets/vo.wav output/rb_mix.wav
 # then loudness-normalize the mix to -14 LUFS and mux; the last frame is held 1.4 s for the closing sting
 ```
+
+### Eyes on Their Butts (`stories/cow-eyes`)
+
+Botswana: scientists paint eyes on cows' butts, and lions stop attacking them
+(Radford, Jordan et al., *Communications Biology*, 2020). It has 31 shots: the
+Okavango Delta by day, at dawn, at dusk, at golden hour and at night, a cattle
+kraal, a research camp and a lion ridge. The lions, cows and impala are drawn cards
+(`cards.js`); the people are the shared Actor rig. One line is spoken by a second
+voice (`am_onyx`, set in `vo_lines.py`).
+
+```bash
+python3 -I tools/make_vo.py <models> stories/cow-eyes/assets af_heart stories/cow-eyes 1.12
+node tools/still.mjs out/stills --story cow-eyes --w 540 --h 960 --shot night:0.6
+node tools/render.mjs output/ce_video.mp4 --story cow-eyes --w 1080 --h 1920 --crf 16
+python3 stories/cow-eyes/audio.py stories/cow-eyes/assets/timing.json stories/cow-eyes/assets/vo.wav output/ce_mix.wav
+python3 tools/master.py output/ce_mix.wav output/ce_mix_norm.wav      # -14 LUFS, true peak -1.5 dBTP
+ffmpeg -i output/ce_video.mp4 -i output/ce_mix_norm.wav -filter_complex "[0:v]tpad=stop_mode=clone:stop_duration=1.4,format=yuv420p[v]" \
+  -map "[v]" -map 1:a -c:v libx264 -preset slow -crf 16 -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest output/eyes_on_their_butts.mp4
+python3 tools/make_srt.py stories/cow-eyes/assets/timing.json seo/cow-eyes/eyes_on_their_butts.en.srt
+```
+
+`audio.py` also writes `_music`, `_sfx` and `_nomusic` stems. Run Whisper on the mix
+and on `_nomusic` to find any word the music or the effects hide.

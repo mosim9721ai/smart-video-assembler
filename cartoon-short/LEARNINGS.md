@@ -8,6 +8,8 @@ Each lesson comes from a real mistake or a real check on one of our videos.
 - Use a fixed spine: hook → context → escalation → "But here's the strange part" → "You see…" → twist → a one-line moral.
 - Fact-check every claim in the script before recording, and keep the SEO text to the same facts (no clickbait).
 - About 230 words fits 70 s at Kokoro speed 1.12.
+- A mocking voice in the hook ("Ha! So the lion's gonna be scared of a butt?") says what the viewer is thinking, and sets up the payoff ("So yes. The lions really were scared of a butt."). A second TTS voice for that one line breaks up the narration.
+- End on a flip of the premise ("painted on cows, but there to save lions"): it gives a quotable last line.
 
 ## Picture (9:16 framing)
 - The frame is narrow: horizontal half-FOV is only about 11–15°. Check every framing with the projection helper (`scripts/proj.py` idea: project key points to frame x/y) before rendering.
@@ -19,6 +21,13 @@ Each lesson comes from a real mistake or a real check on one of our videos.
 - Card texture resolution should scale with on-screen size (the rat card uses about 1100 px per metre), or close-ups go soft.
 - Arm targets near the face read as "eating" or "picking his nose". Hold props at the side at chest level (`to: [±0.66, -1.9]`).
 - Mutable env state (lids, chairs) is shared between shots through the env cache, so reset it in each shot's setup.
+- Drawn props are clipped by the actor's canvas. Actors that hold a long prop sideways (a rifle) need `wide: 1.3`–`1.8`.
+- Animal cards clip heads, noses and tails in extreme poses (stalk, freeze, big cub heads). Pad the canvas (`pad` in `animalCard`) instead of moving the art.
+- Check that crouching or lying animals don't sink below the ground: the ground line cuts them flat.
+- Eyes in the dark read as a lit window unless they look like eyes: almond shapes with slit pupils, above the cover, and a blink.
+- Small things vanish against busy backgrounds: put birds against the sky, not the trees.
+- Never pull back from a head-only card: the missing body shows. Push in instead (a snap zoom).
+- Judge framing on full-size frames or by projection, not on contact-sheet thumbnails.
 
 ## Motion
 - Every shot needs one clear action that matches the words. A static talking head is a skipped Short.
@@ -31,11 +40,19 @@ Each lesson comes from a real mistake or a real check on one of our videos.
 - Punchline: stop the music for the line, then hit after the last word.
 - QA with Whisper on the final mix against the dry voice. The mix WER should be within about 0.5% of the dry WER. Any word lost in the mix but not in the dry voice is being masked.
 - Fade every sound's edges (2 ms in, 6 ms out) to avoid clicks. Hold the last frame about 1.4 s so the closing sting can ring out.
-- Loudness: two-pass loudnorm to −14 LUFS, then a limiter, before AAC.
+- Loudness: `tools/master.py` (−14 LUFS, true peak ≤ −1.5 dBTP). It finds peaks on a 4× oversampled copy and limits with look-ahead, then applies one constant gain. A gunshot's crack hides between samples: ffmpeg's loudnorm fell back to "dynamic" mode on it.
+- Rhythmic sounds come from the same formula as the animation: pats, bell clanks and paw steps are computed from the `sin()` that moves the hand, bell or gait, so they land on the contact frame.
+- Duck the music on a held speech gate (about 0.3 s), not only on the voice's loudness. Soft word endings ("herds.") were lost when the duck followed loudness alone.
+- While the voice talks, carve about 5 dB out of the music and SFX between 1.8 and 5.2 kHz (dynamic EQ). The music can stay full in the gaps.
+- Cut whooshes only where no word is spoken: one on "Ha!" turned it into "saw".
+- Under a word, keep only the sounds the picture needs, low-passed (roar, thud, brawl below 1.3 kHz), and let the top end open after the word.
+- Before chasing a Whisper flip ("lions" → "lion"), measure the music against the voice in that word's bands. At 26 dB below, it is an ASR quirk, not masking.
 
 ## Process
 - Stills first (cheap), then a 540p full preview with 1 s contact sheets, then the full render.
 - Look at every contact sheet. Problems found at 540p cost minutes; problems found after the final render cost half an hour.
+- Subtitles: `tools/make_srt.py` (one-line captions, balanced breaks, names kept whole).
+- Scores so far (Whisper WER, mix vs dry voice): Rat Tail Bounty 2.1% vs 1.7%; Eyes on Their Butts 6.2% vs 7.3% (the dry voice's errors are numbers written as digits and "plain"/"plane").
 
 ## Competitor analysis (to fill per channel)
 For each reference video, note: hook in the first 2 s, words per second, cuts per 10 s, caption style, number of characters, music style, length, views, and the one moment that made it shareable. Then beat each of those deliberately.
