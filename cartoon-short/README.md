@@ -22,8 +22,10 @@ a hook, then escalation, then "You see…", then a twist.
 
 ## Run
 
-Requirements: Node 22, Playwright with Chromium, ffmpeg, and Python 3 with
-`numpy scipy soundfile kokoro-onnx sherpa-onnx`.
+Requirements: Node 22, Playwright with Chromium, ffmpeg, FluidSynth with the FluidR3 GM
+soundfont, and Python 3 with `numpy scipy soundfile mido kokoro-onnx sherpa-onnx`.
+`bash tools/setup.sh` installs all of it on Ubuntu, Debian or WSL (or as a Codex cloud
+environment's setup script) and downloads the models, about 870 MB, to `models/`.
 
 ```bash
 npm install
@@ -95,3 +97,17 @@ python3 tools/make_srt.py stories/cow-eyes/assets/timing.json seo/cow-eyes/eyes_
 
 `audio.py` also writes `_music`, `_sfx`, `_amb`, `_voice` and `_nomusic` stems, all at the mix's scale. Run Whisper on the mix
 and on `_nomusic` to find any word the music or the effects hide.
+
+## Checks before upload
+
+```bash
+bash tools/qa.sh output/<film>.mp4 stories/<name>/assets/timing.json   # streams, black frames, freezes, loudness, Whisper WER, contact sheets
+python3 tools/asr_check.py stories/<name>/assets/vo.wav stories/<name>/assets/timing.json   # the dry voice's WER, for comparison
+```
+
+## Prompts for other AI tools
+
+`prompts/chatgpt_production_pack.md` asks a chat model for a researched script, shot list,
+sound plan and SEO in the shape this pipeline needs. `prompts/codex_make_short.md` asks a
+coding agent (Codex, or a Claude Code session) to build, render and check a new story with
+this engine.
