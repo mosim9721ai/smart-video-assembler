@@ -2,28 +2,33 @@
 import * as THREE from 'three';
 import { std, phys, soft, mesh, box, cyl, sph } from './envs.js';
 
-export const GOLD = () => phys('#f0b94a', { metalness: 1, roughness: 0.2, clearcoat: 0.5, clearcoatRoughness: 0.12 });
+export const GOLD = () => phys('#f2bd4c', { metalness: 0.92, roughness: 0.26, clearcoat: 0.6, clearcoatRoughness: 0.1, emissive: '#4a2d06', emissiveIntensity: 0.6, envMapIntensity: 1.5 });
 function lapis() {
   const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#1c3c8c'; x.fillRect(0, 0, 128, 128);
   for (let i = 0; i < 260; i++) { x.fillStyle = Math.random() < 0.5 ? '#d9b84a' : '#3f66c8'; x.globalAlpha = 0.5 + Math.random() * 0.5; x.fillRect(Math.random() * 128, Math.random() * 128, 1 + Math.random() * 2, 1 + Math.random() * 2); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return phys('#ffffff', { map: t, roughness: 0.25, clearcoat: 0.7 });
 }
 
-/** The Jules Rimet Trophy: Nike holding an octagonal cup on a lapis base. About 0.44 m tall at scale 1. */
+/** The Jules Rimet Trophy: a winged Nike on a lapis base, arms raised to hold an octagonal cup. About 0.5 m tall at scale 1 (a touch bigger than life). */
 export function makeTrophy(scale = 1) {
-  const g = new THREE.Group(), gold = GOLD(), goldFlat = GOLD(); goldFlat.flatShading = true;
-  g.add(cyl(0.085, 0.098, 0.06, lapis(), [0, 0.03, 0], 8));
-  g.add(cyl(0.1, 0.1, 0.014, gold, [0, 0.067, 0], 8));
-  const body = new THREE.LatheGeometry(new THREE.SplineCurve([[0.001, 0], [0.062, 0.004], [0.068, 0.02], [0.056, 0.06], [0.042, 0.11], [0.034, 0.16], [0.032, 0.2], [0.04, 0.228], [0.02, 0.24]].map(([r, y]) => new THREE.Vector2(r, y))).getPoints(48), 48);
-  g.add(mesh(body, gold, [0, 0.074, 0]));
-  g.add(sph(0.019, gold, [0, 0.322, 0]));
-  for (const s of [1, -1]) {                                           // arms up to the cup, and small wings behind
-    const arm = mesh(new THREE.CapsuleGeometry(0.011, 0.09, 4, 10), gold, [0.036 * s, 0.35, 0], [0, 0, -0.28 * s]); g.add(arm);
-    g.add(mesh(new THREE.SphereGeometry(1, 16, 10), gold, [0.03 * s, 0.3, -0.032], [0.3, 0, 0.5 * s], [0.012, 0.075, 0.03]));
+  const g = new THREE.Group(), gold = GOLD(), goldFlat = GOLD(); goldFlat.flatShading = true; goldFlat.side = THREE.DoubleSide; goldFlat.emissive.set('#8a5512'); goldFlat.emissiveIntensity = 0.85; goldFlat.roughness = 0.34;
+  const prof = (pts, seg = 40) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
+  g.add(cyl(0.097, 0.1, 0.012, gold, [0, 0.006, 0], 8));                       // base: gold foot, two lapis steps, gold ring
+  g.add(cyl(0.083, 0.092, 0.05, lapis(), [0, 0.037, 0], 8));
+  g.add(cyl(0.074, 0.08, 0.016, gold, [0, 0.07, 0], 8));
+  g.add(cyl(0.062, 0.07, 0.03, lapis(), [0, 0.093, 0], 8));
+  // the robed figure: flared hem, slim waist, soft chest, neck
+  const body = prof([[0.001, 0.108], [0.058, 0.108], [0.056, 0.124], [0.046, 0.15], [0.034, 0.19], [0.028, 0.225], [0.034, 0.255], [0.03, 0.275], [0.015, 0.292], [0.014, 0.3]]);
+  g.add(mesh(body, gold));
+  g.add(mesh(new THREE.SphereGeometry(0.021, 20, 14), gold, [0, 0.322, 0], null, [0.95, 1.12, 1]));
+  for (const s of [1, -1]) {                                                    // arms: shoulder -> elbow -> hand under the cup
+    const arm = new THREE.CatmullRomCurve3([new THREE.Vector3(0.03 * s, 0.265, 0), new THREE.Vector3(0.07 * s, 0.295, 0.004), new THREE.Vector3(0.078 * s, 0.35, 0.004), new THREE.Vector3(0.056 * s, 0.402, 0)]);
+    g.add(mesh(new THREE.TubeGeometry(arm, 18, 0.0125, 10, false), gold));
+    g.add(mesh(new THREE.SphereGeometry(1, 14, 10), gold, [0.022 * s, 0.232, -0.032], [0.35, 0.1 * s, 0.1 * s], [0.006, 0.04, 0.017]));   // small folded wings
   }
-  const cup = new THREE.LatheGeometry([[0.0, 0.0], [0.022, 0.0], [0.03, 0.012], [0.056, 0.052], [0.078, 0.108], [0.08, 0.12], [0.074, 0.12], [0.07, 0.108], [0.0, 0.1]].map(([r, y]) => new THREE.Vector2(r, y)), 8);
-  g.add(mesh(cup, goldFlat, [0, 0.378, 0]));
-  g.scale.setScalar(scale); g.userData.height = 0.5 * scale; return g;
+  const cup = prof([[0.0, 0.0], [0.02, 0.0], [0.03, 0.014], [0.06, 0.048], [0.088, 0.098], [0.098, 0.126], [0.09, 0.126], [0.084, 0.11], [0.0, 0.098]], 8);
+  g.add(mesh(cup, goldFlat, [0, 0.384, 0]));
+  g.scale.setScalar(scale); g.userData.height = 0.52 * scale; return g;
 }
 
 /** a glass display case on a wooden plinth */
@@ -33,9 +38,10 @@ export function makeCase(w = 0.7, h = 0.7, d = 0.7) {
   const brass = phys('#b88a3a', { metalness: 1, roughness: 0.3 });
   g.add(box(w + 0.12, 0.03, d + 0.12, brass, [0, 0.815, 0]));
   const glass = phys('#cfe6f0', { roughness: 0.03, transparent: true, opacity: 0.16, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.6, side: THREE.DoubleSide }); glass.depthWrite = false;
-  const gl = mesh(new THREE.BoxGeometry(w, h, d), glass, [0, 0.83 + h / 2, 0]); gl.castShadow = false; g.add(gl); g.userData.glass = gl;
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(box(0.02, h, 0.02, brass, [sx * w / 2, 0.83 + h / 2, sz * d / 2]));
-  g.add(box(w + 0.02, 0.02, d + 0.02, brass, [0, 0.83 + h, 0]));
+  const lid = new THREE.Group(); g.add(lid); g.userData.lid = lid;                       // glass + posts + top frame lift as one piece
+  const gl = mesh(new THREE.BoxGeometry(w, h, d), glass, [0, 0.83 + h / 2, 0]); gl.castShadow = false; lid.add(gl); g.userData.glass = gl;
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) lid.add(box(0.02, h, 0.02, brass, [sx * w / 2, 0.83 + h / 2, sz * d / 2]));
+  for (const s of [-1, 1]) { lid.add(box(w + 0.02, 0.02, 0.02, brass, [0, 0.83 + h, s * d / 2])); lid.add(box(0.02, 0.02, d + 0.02, brass, [s * w / 2, 0.83 + h, 0])); }
   g.userData.floorY = 0.83; return g;
 }
 
@@ -71,8 +77,9 @@ export function makeParcel() {
 }
 export function makeMoneyBag() {
   const g = new THREE.Group(), cloth = soft('#8a6a3c', { roughness: 0.95 }, { wrap: 0.4 });
-  g.add(sph(0.2, cloth, [0, 0.2, 0], [1, 1.1, 0.9])); g.add(cyl(0.05, 0.09, 0.12, cloth, [0, 0.4, 0], 16));
-  g.add(mesh(new THREE.TorusGeometry(0.06, 0.012, 6, 16), std('#5a4020'), [0, 0.37, 0], [Math.PI / 2, 0, 0]));
+  g.add(sph(0.21, cloth, [0, 0.19, 0], [1, 0.95, 0.92])); g.add(cyl(0.06, 0.085, 0.1, cloth, [0, 0.38, 0], 16));
+  g.add(mesh(new THREE.CylinderGeometry(0.13, 0.06, 0.12, 16, 1, true), soft('#8a6a3c', { roughness: 0.95, side: THREE.DoubleSide }, { wrap: 0.4 }), [0, 0.48, 0]));   // flared, floppy mouth
+  g.add(mesh(new THREE.TorusGeometry(0.068, 0.014, 6, 16), std('#5a4020'), [0, 0.4, 0], [Math.PI / 2, 0, 0]));
   const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#2a1a08'; x.font = 'bold 90px serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('\u00a3', 64, 70);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const dec = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.2), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.9 })); dec.position.set(0, 0.2, 0.185); g.add(dec);
   return g;

@@ -4,6 +4,8 @@ import { Toon } from '../../src/cine_chars.js';
 import { Dog } from '../../src/cine_dog.js';
 import * as E from '../pickles/envs.js';
 import * as P from '../pickles/props.js';
+import * as SO from '../pickles/sets_out.js';
+import * as SI from '../pickles/sets_in.js';
 
 export const PIPELINE = 'cine';
 export const SHADOW = 'pcf';
@@ -22,6 +24,14 @@ export function buildShots(timing) {
       });
       const q = new URLSearchParams(location.search), mode = q.get('mode') || 'dogs';
       this.items = [];
+      if (mode === 'set') {
+        const name = q.get('set'), SETS = { london: c => SO.buildLondon(c), suburb: c => SO.buildSuburb(c), park: c => SO.buildPark(c), wembley: c => SO.buildStadium(c, { kind: 'wembley' }), azteca: c => SO.buildStadium(c, { kind: 'azteca' }), rio: c => SO.buildRio(c),
+          hall: c => SI.buildHall(c), hallnight: c => SI.buildHall(c, { night: true }), office: c => SI.buildOffice(c), cab: c => SI.buildCabinetRoom(c), cabnight: c => SI.buildCabinetRoom(c, { night: true }), stage: c => SI.buildStageFx(c) };
+        ctx.env = ctx.getEnv(name, () => SETS[name](ctx)); this.set = name;
+        const nums = (k, d) => (q.get(k) ? q.get(k).split(',').map(Number) : d);
+        this.cam = nums('cam', [0, 1.6, 8]); this.tgt = nums('look', [0, 1.2, 0]); this.fv = +(q.get('fov') || 34); this.ap = +(q.get('ap') || 4);
+        const wantDog = q.get('dog'); if (wantDog) { const d = new Dog(); d.group.position.set(...nums('dogpos', [0, 0, 0])); d.group.rotation.y = +(q.get('dogyaw') || 0); ctx.env.scene.add(d.group); this.items.push([d, {}]); }
+      }
       if (mode === 'dogs') {
         const poses = [
           { walk: 0, ears: 0.5, mouth: 0.2, tongue: 0.5 },
@@ -56,13 +66,19 @@ export function buildShots(timing) {
         ];
         poses.forEach((o, i) => { const d = new Dog(); d.group.position.set(-0.95 + i * 0.63, 0, 0); d.group.rotation.y = 0.0; ctx.env.scene.add(d.group); this.items.push([d, o]); });
       }
+      if (mode === 'trophy') {
+        ctx.env = ctx.getEnv('stage', () => SI.buildStageFx(ctx)); const q2 = new URLSearchParams(location.search);
+        const tr = P.makeTrophy(1.35); tr.position.set(0, 0.745, 0); tr.rotation.y = +(q2.get('ry') || 0); ctx.env.scene.add(tr); this.items.push([{ group: tr, pose() {} }, {}]);
+      }
       this.mode = mode;
     },
     update(lt, ctx) {
-      const c = ctx.camera;
+      const c = ctx.camera; if (this.mode === 'set') ctx.env.tick?.(lt);
       for (const [d, o] of this.items) d.pose(Object.assign({ t: lt, wag: 0.6, tailUp: 0.5, blink: 0 }, o));
       c.near = 0.05; c.far = 500;
-      if (this.mode === 'faces') { c.fov = 20; c.position.set(0, 0.62, 2.6); c.lookAt(0, 0.56, 0); this.look.focus = 2.6; this.look.aperture = 6; }
+      if (this.mode === 'set') { c.fov = this.fv; c.near = 0.1; c.far = 2500; c.position.set(...this.cam); c.lookAt(...this.tgt); c.updateProjectionMatrix(); c.updateMatrixWorld(); this.look.focus = c.position.distanceTo(V(...this.tgt)); this.look.aperture = this.ap; this.look.maxCoc = 24; }
+      else if (this.mode === 'trophy') { const q = new URLSearchParams(location.search); const cy = +(q.get('cy') || 1.25), cd = +(q.get('cd') || 2.4); c.fov = 26; c.position.set(0, cy, cd); c.lookAt(0, 1.08, 0); this.look.focus = Math.hypot(cy - 1.08, cd); this.look.aperture = 6; }
+      else if (this.mode === 'faces') { c.fov = 20; c.position.set(0, 0.62, 2.6); c.lookAt(0, 0.56, 0); this.look.focus = 2.6; this.look.aperture = 6; }
       else if (this.mode === 'toons') { c.fov = 24; c.position.set(0.2, 1.1, 9.2); c.lookAt(0, 0.92, 0); this.look.focus = 9.2; this.look.aperture = 2; }
       else { c.fov = 24; c.position.set(0.5, 1.3, 6.2); c.lookAt(0, 0.28, 0); this.look.focus = 6.2; }
       c.updateProjectionMatrix(); c.updateMatrixWorld();

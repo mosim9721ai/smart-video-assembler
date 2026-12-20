@@ -43,7 +43,8 @@ export function buildStage(ctx, S = {}) {
   const env = baseEnv(ctx, Object.assign({ sky: 'night', skyOver: { zenith: '#070b18', skyUp: '#0c1428', skyMid: '#141c34', skyLow: '#1c2442', horizon: '#241e30', ground: '#0a0b10', cloudAmt: 0, sunGain: 0, glowWide: 0, glowTight: 0 },
     sunDir: [-0.45, 0.8, 0.55], sunColor: '#ffe6c0', sunIntensity: 5.5, shadow: 3.5, shadowMap: 2048, fog: '#10152a', fogDensity: 0.02, envIntensity: 0.9, fillColor: '#8fb0ff', fillIntensity: 0.35, softboxes: true, focus: [0, 0.6, 0] }, S));
   const floor = mesh(new THREE.CircleGeometry(40, 64), phys('#17181f', { roughness: 0.32, metalness: 0.1, clearcoat: 0.4 }), [0, 0, 0], [-Math.PI / 2, 0, 0]); floor.castShadow = false; env.scene.add(floor);
-  const ped = cyl(0.32, 0.36, 0.7, phys('#d8d3c8', { roughness: 0.35, clearcoat: 0.3 }), [0, 0.35, 0], 48); env.pedestal = ped; env.scene.add(ped);
-  env.scene.add(cyl(0.34, 0.34, 0.03, phys('#2a2f4a', { roughness: 0.3, metalness: 0.4 }), [0, 0.715, 0], 48));
+  const ped = cyl(0.32, 0.36, 0.7, phys('#15161d', { roughness: 0.22, clearcoat: 0.9, clearcoatRoughness: 0.08 }), [0, 0.35, 0], 48); env.pedestal = ped; env.scene.add(ped);
+  const gold = phys('#e0b450', { metalness: 1, roughness: 0.25, clearcoat: 0.3 });
+  env.scene.add(cyl(0.345, 0.345, 0.035, gold, [0, 0.715, 0], 48), cyl(0.375, 0.375, 0.03, gold, [0, 0.015, 0], 48), cyl(0.33, 0.33, 0.012, phys('#7a1a2a', { roughness: 0.9, sheen: 1 }), [0, 0.737, 0], 48));
   return env;
 }

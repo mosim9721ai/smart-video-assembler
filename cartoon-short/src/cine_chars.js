@@ -195,14 +195,14 @@ export class Toon {
   pose(P = {}) {
     const o = this.o, L = this.L, g = this.group;
     const p = Object.assign({ t: 0, walk: 0, phase: 0, lean: 0, twist: 0, roll: 0, look: null, lookLocal: null, headYaw: 0, headPitch: 0, headTilt: 0, eyeYaw: 0, eyePitch: 0,
-      blink: 0, lid: 0, winkL: 0, winkR: 0, brow: 0, browTilt: 0, smile: 0.3, open: 0, mouthW: 1, squash: 0, crouch: 0, handL: null, handR: null, handLk: 1, handRk: 1, bino: 0, binoHold: 1, binoOn: false, stride: 0.21, tiltBody: 0 }, P);
+      blink: 0, lid: 0, winkL: 0, winkR: 0, sit: 0, brow: 0, browTilt: 0, smile: 0.3, open: 0, mouthW: 1, squash: 0, crouch: 0, handL: null, handR: null, handLk: 1, handRk: 1, bino: 0, binoHold: 1, binoOn: false, stride: 0.21, tiltBody: 0 }, P);
     const t = p.t, w = p.walk;
     // --- idle life: breathing and a slow weight shift, never perfectly still
     const breath = Math.sin(t * 2.1) * 0.5 + 0.5, sway = Math.sin(t * 0.8 + 1.3);
     // --- legs
     const A = p.stride, GA = gait(p.phase, A, 0.09), GB = gait(p.phase + 0.5, A, 0.09);
     const bob = w * 0.03 * (0.5 - 0.5 * Math.cos(4 * Math.PI * p.phase));
-    const hipY = lerp(0.805, 0.782, w) + bob - p.crouch * 0.2;
+    const hipY = lerp(lerp(0.805, 0.782, w) + bob - p.crouch * 0.2, 0.5, p.sit);
     const pelvis = V(sway * 0.008 * (1 - w) + p.tiltBody * 0.0, hipY + 0.02, 0);
     const pelvisQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, w * 0.07 * Math.sin(2 * Math.PI * p.phase), w * 0.05 * Math.sin(2 * Math.PI * p.phase) + sway * 0.01 * (1 - w)));
     const tq = new THREE.Quaternion().setFromEuler(new THREE.Euler(p.lean + Math.sin(t * 2.1) * 0.006, p.twist - w * 0.1 * Math.sin(2 * Math.PI * p.phase), p.roll - w * 0.04 * Math.sin(2 * Math.PI * p.phase), 'YXZ'));
@@ -217,7 +217,7 @@ export class Toon {
     this.buttons.forEach((b, i) => { const yy = 0.1 + i * 0.1, zz = 0.206 * 0.78 * Math.sqrt(Math.max(0.2, 1 - ((yy - 0.3) / 0.45) ** 2 * 0.2)); b.position.copy(tPos(0, yy, zz + 0.002)); });
     for (const [leg, G, side] of [[this.legL, GA, 1], [this.legR, GB, -1]]) {
       const hip = pelvis.clone().add(V(L.hip * side, -0.02, 0).applyQuaternion(pelvisQ));
-      const ank = V(L.hip * 1.05 * side, L.ankle + w * G.y, w * G.z);
+      const ank = V(L.hip * 1.05 * side, L.ankle + w * G.y * (1 - p.sit), lerp(w * G.z, 0.4, p.sit));
       const r = ik2(hip, ank, L.thigh, L.shin, V(0.08 * side, 0, 1));
       leg.hp.position.copy(hip); leg.kn.position.copy(r.mid);
       place(leg.th, hip, r.mid); place(leg.sh, r.mid, r.end);
@@ -232,7 +232,7 @@ export class Toon {
     }
     if (this.coatM) {
       this.coatM.position.copy(pelvis).add(V(0, 0.02, 0)); this.coatM.quaternion.copy(tq);
-      const fl = w * 0.05 * Math.sin(4 * Math.PI * p.phase); this.coatM.rotation.x += fl; this.coatM.scale.set(1 + w * 0.03 * Math.sin(4 * Math.PI * p.phase + 1), 1 - p.crouch * 0.25, 0.82);
+      const fl = w * 0.05 * Math.sin(4 * Math.PI * p.phase); this.coatM.rotation.x += fl; this.coatM.scale.set(1 + w * 0.03 * Math.sin(4 * Math.PI * p.phase + 1), 1 - p.crouch * 0.25 - p.sit * 0.4, 0.98);
       for (const m of this.lapels) { const sd = m.userData.sd; m.position.copy(tPos(0.07 * sd, 0.42, 0.158)); m.quaternion.copy(tq).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -0.22 * sd))); }
     }
     if (this.tieM) { this.tieM.position.copy(tPos(0, 0.4, 0.166)); this.tieM.quaternion.copy(tq); this.knotM.position.copy(tPos(0, 0.505, 0.158)); this.knotM.quaternion.copy(tq); }

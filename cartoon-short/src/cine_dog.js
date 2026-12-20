@@ -90,7 +90,7 @@ export class Dog {
   setLead(handLocal) { this.lead = handLocal; }
 
   pose(P = {}) {
-    const p = Object.assign({ t: 0, walk: 0, phase: 0, run: 0, sit: 0, headDown: 0, sniff: 0, look: null, lookLocal: null, mouth: 0, tongue: 0.5, ears: 0.4, brow: 0, blink: 0, wag: 0.5, tailUp: 0.3, bounce: 0, medal: 0, tilt: 0, lead: null, pitch: 0, crouch: 0, shake: 0 }, P);
+    const p = Object.assign({ t: 0, walk: 0, phase: 0, run: 0, sit: 0, headDown: 0, sniff: 0, look: null, lookLocal: null, mouth: 0, tongue: 0.5, ears: 0.4, brow: 0, blink: 0, wag: 0.5, tailUp: 0.3, bounce: 0, medal: 0, tilt: 0, lead: null, pitch: 0, crouch: 0, shake: 0, paw: null, pawK: 1 }, P);
     const g = this.group, t = p.t, w = p.walk * (1 - p.sit);
     const A = lerp(0.1, 0.17, p.run), lift = lerp(0.06, 0.1, p.run);
     const bobY = w * lerp(0.012, 0.03, p.run) * Math.abs(Math.sin(2 * Math.PI * p.phase * 1.0)) + p.bounce * 0.12;
@@ -111,6 +111,7 @@ export class Dog {
       const G = gait(p.phase + off, A, lift, 0.55);
       const rest = V(0.092 * side, 0.036, front ? 0.18 : -0.2);
       let tgt = rest.clone(); tgt.z += w * G.z * (front ? 1 : 1); tgt.y += w * G.y;
+      if (p.paw && leg === this.legs[0]) tgt.lerp(p.paw, p.pawK);     // a raised front paw (wave)
       if (sit > 0) {                                                // sitting: hind paws fold under the hips, front legs stay straight
         const sitRest = front ? V(0.088 * side, 0.032, 0.2) : V(0.12 * side, 0.032, -0.02);
         tgt.lerp(sitRest, sit);
