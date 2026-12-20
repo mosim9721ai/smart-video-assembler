@@ -109,11 +109,12 @@ export function makeSky(preset = 'golden', over = {}, sunDir = new THREE.Vector3
     quad, params: P, sunDir: dirNorm, uniforms: quadMat.uniforms,
     update(camera, t) { quadMat.uniforms.invProj.value.copy(camera.projectionMatrix).invert(); quadMat.uniforms.camWorld.value.copy(camera.matrixWorld); quadMat.uniforms.time.value = t; },
     // the sky as a lighting environment (no sun disc: the sun is a DirectionalLight)
-    environment(renderer) {
+    environment(renderer, extras = null) {          // extras(scene): add emissive panels (softboxes) so metals have something to reflect
       const sc = new THREE.Scene();
       const mat = new THREE.ShaderMaterial({ vertexShader: SKY_VS_DOME, fragmentShader: SKY_FS, uniforms: uni(0), glslVersion: THREE.GLSL3, side: THREE.BackSide, depthWrite: false });
       mat.uniforms.glowTight.value = 0.25;
       sc.add(new THREE.Mesh(new THREE.SphereGeometry(50, 48, 24), mat));
+      if (extras) extras(sc);
       const pm = new THREE.PMREMGenerator(renderer);
       const rt = pm.fromScene(sc, 0, 0.1, 100); pm.dispose();
       return rt.texture;

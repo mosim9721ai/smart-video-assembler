@@ -12,7 +12,7 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
 // ---- two-bone IK: elbow/knee position for a root, a target and a pole hint
-function ik2(root, target, l1, l2, pole) {
+export function ik2(root, target, l1, l2, pole) {
   const d0 = target.clone().sub(root); let d = d0.length();
   const dir = d0.multiplyScalar(1 / Math.max(d, 1e-6));
   d = clamp(d, Math.abs(l1 - l2) + 1e-3, l1 + l2 - 1e-3);
@@ -23,13 +23,13 @@ function ik2(root, target, l1, l2, pole) {
   return { mid: root.clone().addScaledVector(dir, a).addScaledVector(pp, h), end: root.clone().addScaledVector(dir, d) };
 }
 // stretch a unit capsule between two points
-function place(mesh, a, b) {
+export function place(mesh, a, b) {
   const d = b.clone().sub(a), L = d.length();
   mesh.position.copy(a).addScaledVector(d, 0.5);
   mesh.quaternion.setFromUnitVectors(Yv, d.multiplyScalar(1 / Math.max(L, 1e-6)));
   mesh.scale.set(1, L / mesh.userData.len, 1);
 }
-function gait(p, A, lift, st = 0.58) {
+export function gait(p, A, lift, st = 0.58) {
   p = ((p % 1) + 1) % 1;
   if (p < st) return { z: lerp(A, -A, p / st), y: 0, swing: 0 };
   const u = (p - st) / (1 - st), e = u * u * (3 - 2 * u);
@@ -51,6 +51,7 @@ export class Toon {
     const o = this.o = Object.assign({
       skin: '#c58f66', shirt: '#2f8f86', pants: '#b99a64', boots: '#4a2e1d', belt: '#3a2415', hat: '#dcc690', hatBand: '#a8322a',
       hair: '#2a1a12', eye: '#5b3a1e', stache: true, hatOn: true, bino: true, scale: 1,
+      hatType: 'safari', coat: 0, coatColor: null, shorts: false, sock: '#f1f1f1', sockStripe: '#c8202a', tie: null, collarColor: null, shoeColor: null,
     }, opts);
     const g = this.group = new THREE.Group(); g.scale.setScalar(o.scale);
     const M = (color, { rough = 0.6, sheen = 0, bump = null, bs = 0.5, wrap = 0.35, sss = 0.5, cc = 0, metal = 0 } = {}) => {
@@ -101,6 +102,25 @@ export class Toon {
       foot: add(g, new THREE.CapsuleGeometry(0.064, 0.14, 6, 16), this.mat.boots), boot: capsule(0.074, 0.19, this.mat.boots), cuff: add(g, new THREE.TorusGeometry(0.07, 0.016, 10, 24), this.mat.pants) });
     this.armL = mkArm(1); this.armR = mkArm(-1); this.legL = mkLeg(1); this.legR = mkLeg(-1);
     for (const l of [this.legL, this.legR]) l.foot.rotation.order = 'YXZ';
+    if (o.shorts) {
+      this.mat.sock = M(o.sock, { rough: 0.8, sheen: 0.5, bump: weaveBump(), bs: 0.4, wrap: 0.3, sss: 0.2 }); this.mat.sockStripe = M(o.sockStripe, { rough: 0.7, wrap: 0.2, sss: 0.1 });
+      if (o.shoeColor) this.mat.boots.color.set(o.shoeColor);
+      for (const l of [this.legL, this.legR]) {
+        l.th.material = this.mat.skin; l.kn.material = this.mat.skin; l.sh.material = this.mat.skin; l.boot.material = this.mat.sock; l.cuff.material = this.mat.sockStripe;
+        l.th2 = capsule(0.108, L.thigh * 0.62, this.mat.pants); l.hp.material = this.mat.pants;
+      }
+    }
+    // ---- optional outfit parts
+    this.coatM = null; this.tieM = null;
+    if (o.coat) {
+      const cm = M(o.coatColor || o.shirt, { rough: 0.8, sheen: 0.5, bump: weaveBump(), bs: 0.5, wrap: 0.3, sss: 0.2 }); cm.side = THREE.DoubleSide; this.mat.coat = cm;
+      const len = o.coat, spread = 0.2 + len * 0.13;
+      const prof = new THREE.SplineCurve([[spread + 0.012, -len], [spread - 0.01, -len * 0.7], [0.222, -len * 0.35], [0.205, -len * 0.08], [0.2, 0.025]].map(([r, y]) => new THREE.Vector2(r, y))).getPoints(32);
+      this.coatM = add(g, new THREE.LatheGeometry(prof, 40), cm, [0, 0, 0], [1, 1, 0.82]);
+      this.lapels = [1, -1].map(sd => { const m = add(g, new THREE.BoxGeometry(0.075, 0.32, 0.012), cm); m.userData.sd = sd; return m; });
+    }
+    if (o.tie) { const tm = M(o.tie, { rough: 0.5, wrap: 0.2, sss: 0.1, sheen: 0.6 }); this.tieM = add(g, new THREE.BoxGeometry(0.04, 0.2, 0.012), tm); this.knotM = add(g, new THREE.SphereGeometry(0.026, 14, 10), tm, [0, 0, 0], [1, 0.8, 0.8]); }
+    if (o.collarColor) this.collar.material = M(o.collarColor, { rough: 0.6, wrap: 0.3, sss: 0.2 });
     // ---- head
     const head = this.head = new THREE.Group(); g.add(head);
     const R = L.headR;
@@ -129,11 +149,30 @@ export class Toon {
     this.stacheM = new THREE.Group(); head.add(this.stacheM);
     if (o.stache) for (const s of [1, -1]) { const m = add(this.stacheM, new THREE.CapsuleGeometry(0.015, 0.06, 4, 10), this.mat.hair, [0.038 * s, -0.068, 0.188]); m.rotation.z = Math.PI / 2 - 0.25 * s; }
     // hat
-    this.hatG = new THREE.Group(); head.add(this.hatG); this.hatG.visible = !!o.hatOn;
-    const hp = new THREE.SplineCurve([[0.0, 0.178], [0.07, 0.17], [0.135, 0.152], [0.166, 0.11], [0.178, 0.045], [0.198, 0.0], [0.27, -0.006], [0.33, -0.024], [0.352, -0.04], [0.345, -0.047], [0.28, -0.03], [0.2, -0.016], [0.0, -0.01]].map(([r, y]) => new THREE.Vector2(r, y))).getPoints(60);
-    add(this.hatG, new THREE.LatheGeometry(hp, 56), this.mat.hatDS);
-    add(this.hatG, new THREE.CylinderGeometry(0.172, 0.183, 0.04, 48, 1, true), this.mat.band, [0, 0.052, 0]);
-    this.hatG.position.set(0, 0.155, -0.004);
+    this.hatG = new THREE.Group(); head.add(this.hatG); this.hatG.visible = !!o.hatOn && o.hatType !== 'none';
+    const lathe = (pts, mat, seg = 56) => add(this.hatG, new THREE.LatheGeometry(new THREE.SplineCurve(pts.map(([r, y]) => new THREE.Vector2(r, y))).getPoints(60), seg), mat);
+    if (o.hatType === 'safari') {
+      lathe([[0.0, 0.178], [0.07, 0.17], [0.135, 0.152], [0.166, 0.11], [0.178, 0.045], [0.198, 0.0], [0.27, -0.006], [0.33, -0.024], [0.352, -0.04], [0.345, -0.047], [0.28, -0.03], [0.2, -0.016], [0.0, -0.01]], this.mat.hatDS);
+      add(this.hatG, new THREE.CylinderGeometry(0.172, 0.183, 0.04, 48, 1, true), this.mat.band, [0, 0.052, 0]);
+      this.hatG.position.set(0, 0.155, -0.004);
+    } else if (o.hatType === 'trilby') {
+      lathe([[0.0, 0.142], [0.06, 0.138], [0.118, 0.126], [0.156, 0.1], [0.172, 0.06], [0.178, 0.02], [0.2, 0.0], [0.255, -0.01], [0.3, -0.03], [0.312, -0.05], [0.304, -0.056], [0.255, -0.036], [0.19, -0.018], [0.0, -0.012]], this.mat.hatDS);
+      add(this.hatG, new THREE.CylinderGeometry(0.173, 0.181, 0.036, 44, 1, true), this.mat.band, [0, 0.034, 0]);
+      this.hatG.position.set(0, 0.168, -0.006); this.hatG.rotation.set(0.07, 0, -0.06);
+    } else if (o.hatType === 'cap') {                                                  // flat cap: a squashed dome with a short peak
+      const dome = add(this.hatG, new THREE.SphereGeometry(1, 44, 22, 0, Math.PI * 2, 0, Math.PI / 2), this.mat.hatDS, [0, 0, 0.012], [0.222, 0.092, 0.246]);
+      add(this.hatG, new THREE.SphereGeometry(1, 28, 14), this.mat.hatDS, [0, -0.004, 0.2], [0.15, 0.013, 0.105]).rotation.x = 0.3;
+      add(this.hatG, new THREE.SphereGeometry(0.014, 12, 8), this.mat.hatDS, [0, 0.092, 0.012]);
+      this.hatG.position.set(0, 0.162, -0.012); this.hatG.rotation.x = -0.1;
+    } else if (o.hatType === 'bobby') {                                                // custodian helmet
+      const hm = M(o.hat, { rough: 0.34, cc: 0.8, wrap: 0.15, sss: 0.05 }); hm.side = THREE.DoubleSide;
+      lathe([[0.0, 0.29], [0.035, 0.285], [0.08, 0.268], [0.125, 0.232], [0.16, 0.175], [0.186, 0.105], [0.2, 0.045], [0.208, 0.004], [0.228, -0.01], [0.24, -0.022], [0.234, -0.03], [0.206, -0.016], [0.0, -0.012]], hm);
+      add(this.hatG, new THREE.CapsuleGeometry(0.011, 0.26, 4, 8), hm, [0, 0.285, 0]).rotation.x = Math.PI / 2;
+      add(this.hatG, new THREE.SphereGeometry(0.026, 16, 12), this.mat.metal, [0, 0.312, 0.0]);
+      const bd = add(this.hatG, new THREE.CylinderGeometry(0.04, 0.04, 0.01, 8), this.mat.metal, [0, 0.085, 0.188]); bd.rotation.x = Math.PI / 2 - 0.3;
+      add(this.hatG, new THREE.SphereGeometry(0.014, 12, 8), this.mat.band, [0, 0.087, 0.196]);
+      this.hatG.position.set(0, 0.158, -0.008);
+    }
     // binoculars (held by both hands; the lens end points along +z)
     const B = this.binoG = new THREE.Group(); B.visible = !!o.bino; g.add(B);
     for (const s of [1, -1]) {
@@ -185,7 +224,18 @@ export class Toon {
       leg.foot.position.set(r.end.x, r.end.y - 0.011, r.end.z + 0.06);
       { const up = r.mid.clone().sub(r.end).normalize(); place(leg.boot, r.end.clone().addScaledVector(up, 0.17), r.end.clone().addScaledVector(up, -0.015)); leg.cuff.position.copy(r.end).addScaledVector(up, 0.19); leg.cuff.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), up); }
       leg.foot.scale.set(1.05, 1, 0.9); leg.foot.rotation.set(Math.PI / 2 - w * 0.35 * G.swing, 0, 0);
+      if (o.shorts) {
+        const up = r.mid.clone().sub(r.end).normalize();
+        place(leg.th2, hip, hip.clone().lerp(r.mid, 0.64)); place(leg.boot, r.end.clone().addScaledVector(up, 0.31), r.end.clone().addScaledVector(up, -0.015));
+        leg.cuff.position.copy(r.end).addScaledVector(up, 0.3); leg.cuff.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), up);
+      }
     }
+    if (this.coatM) {
+      this.coatM.position.copy(pelvis).add(V(0, 0.02, 0)); this.coatM.quaternion.copy(tq);
+      const fl = w * 0.05 * Math.sin(4 * Math.PI * p.phase); this.coatM.rotation.x += fl; this.coatM.scale.set(1 + w * 0.03 * Math.sin(4 * Math.PI * p.phase + 1), 1 - p.crouch * 0.25, 0.82);
+      for (const m of this.lapels) { const sd = m.userData.sd; m.position.copy(tPos(0.07 * sd, 0.42, 0.158)); m.quaternion.copy(tq).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -0.22 * sd))); }
+    }
+    if (this.tieM) { this.tieM.position.copy(tPos(0, 0.4, 0.166)); this.tieM.quaternion.copy(tq); this.knotM.position.copy(tPos(0, 0.505, 0.158)); this.knotM.quaternion.copy(tq); }
     // --- head & face (local to the head group)
     const neckTop = tPos(0, L.neckY, 0.0);
     this.neck.position.copy(tPos(0, L.neckY - 0.02, 0.005)); this.neck.quaternion.copy(tq);

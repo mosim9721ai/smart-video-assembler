@@ -1,0 +1,1539 @@
+{
+ "duration": 64.556,
+ "words": [
+  {
+   "w": "In",
+   "s": 0.15,
+   "e": 0.32,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "1966,",
+   "s": 0.32,
+   "e": 0.721,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "someone",
+   "s": 0.721,
+   "e": 1.422,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "stole",
+   "s": 1.422,
+   "e": 1.923,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 1.923,
+   "e": 2.224,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "World",
+   "s": 2.224,
+   "e": 2.725,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "Cup.",
+   "s": 2.725,
+   "e": 3.026,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "A",
+   "s": 3.026,
+   "e": 3.226,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "dog",
+   "s": 3.226,
+   "e": 3.526,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "found",
+   "s": 3.526,
+   "e": 4.027,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "it.",
+   "s": 4.027,
+   "e": 4.258,
+   "line": 0,
+   "spk": "n"
+  },
+  {
+   "w": "It",
+   "s": 4.558,
+   "e": 4.646,
+   "line": 1,
+   "spk": "n"
+  },
+  {
+   "w": "was",
+   "s": 4.646,
+   "e": 4.823,
+   "line": 1,
+   "spk": "n"
+  },
+  {
+   "w": "March,",
+   "s": 4.823,
+   "e": 5.119,
+   "line": 1,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 5.119,
+   "e": 5.237,
+   "line": 1,
+   "spk": "n"
+  },
+  {
+   "w": "few",
+   "s": 5.237,
+   "e": 5.415,
+   "line": 1,
+   "spk": "n"
+  },
+  {
+   "w": "months",
+   "s": 5.415,
+   "e": 5.77,
+   "line": 1,
+   "spk": "n"
+  },
+  {
+   "w": "before",
+   "s": 5.77,
+   "e": 6.124,
+   "line": 1,
+   "spk": "n"
+  },
+  {
+   "w": "England",
+   "s": 6.124,
+   "e": 6.538,
+   "line": 1,
+   "spk": "n"
+  },
+  {
+   "w": "would",
+   "s": 6.538,
+   "e": 6.834,
+   "line": 1,
+   "spk": "n"
+  },
+  {
+   "w": "host",
+   "s": 6.834,
+   "e": 7.071,
+   "line": 1,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 7.071,
+   "e": 7.248,
+   "line": 1,
+   "spk": "n"
+  },
+  {
+   "w": "tournament.",
+   "s": 7.248,
+   "e": 7.869,
+   "line": 1,
+   "spk": "n"
+  },
+  {
+   "w": "The",
+   "s": 7.919,
+   "e": 8.102,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "trophy",
+   "s": 8.102,
+   "e": 8.527,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "sat",
+   "s": 8.527,
+   "e": 8.74,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "in",
+   "s": 8.74,
+   "e": 8.881,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 8.881,
+   "e": 9.023,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "glass",
+   "s": 9.023,
+   "e": 9.378,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "case",
+   "s": 9.378,
+   "e": 9.661,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "at",
+   "s": 9.661,
+   "e": 9.803,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 9.803,
+   "e": 9.945,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "London",
+   "s": 9.945,
+   "e": 10.37,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "stamp",
+   "s": 10.37,
+   "e": 10.724,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "show.",
+   "s": 10.724,
+   "e": 11.038,
+   "line": 2,
+   "spk": "n"
+  },
+  {
+   "w": "Then,",
+   "s": 11.118,
+   "e": 11.394,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "on",
+   "s": 11.394,
+   "e": 11.548,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 11.548,
+   "e": 11.701,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "Sunday,",
+   "s": 11.701,
+   "e": 12.161,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "it",
+   "s": 12.161,
+   "e": 12.315,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "vanished.",
+   "s": 12.315,
+   "e": 12.958,
+   "line": 3,
+   "spk": "n"
+  },
+  {
+   "w": "The",
+   "s": 13.308,
+   "e": 13.473,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "police",
+   "s": 13.473,
+   "e": 13.863,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "searched",
+   "s": 13.863,
+   "e": 14.383,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 14.383,
+   "e": 14.578,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "whole",
+   "s": 14.578,
+   "e": 14.903,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "city.",
+   "s": 14.903,
+   "e": 15.163,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "Nothing.",
+   "s": 15.163,
+   "e": 15.648,
+   "line": 4,
+   "spk": "n"
+  },
+  {
+   "w": "Then",
+   "s": 15.948,
+   "e": 16.187,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 16.187,
+   "e": 16.388,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "Football",
+   "s": 16.388,
+   "e": 16.925,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "Association",
+   "s": 16.925,
+   "e": 17.664,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "got",
+   "s": 17.664,
+   "e": 17.865,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 17.865,
+   "e": 17.999,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "ransom",
+   "s": 17.999,
+   "e": 18.402,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "demand.",
+   "s": 18.402,
+   "e": 18.805,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "Fifteen",
+   "s": 18.805,
+   "e": 19.275,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "thousand",
+   "s": 19.275,
+   "e": 19.812,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "pounds.",
+   "s": 19.812,
+   "e": 20.245,
+   "line": 5,
+   "spk": "n"
+  },
+  {
+   "w": "Detectives",
+   "s": 20.365,
+   "e": 21.018,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "set",
+   "s": 21.018,
+   "e": 21.223,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 21.223,
+   "e": 21.36,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "trap,",
+   "s": 21.36,
+   "e": 21.633,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "and",
+   "s": 21.633,
+   "e": 21.838,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "arrested",
+   "s": 21.838,
+   "e": 22.385,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 22.385,
+   "e": 22.59,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "man",
+   "s": 22.59,
+   "e": 22.795,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "who",
+   "s": 22.795,
+   "e": 23.0,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "came",
+   "s": 23.0,
+   "e": 23.273,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "to",
+   "s": 23.273,
+   "e": 23.41,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "collect.",
+   "s": 23.41,
+   "e": 23.918,
+   "line": 6,
+   "spk": "n"
+  },
+  {
+   "w": "But",
+   "s": 24.018,
+   "e": 24.174,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "he",
+   "s": 24.174,
+   "e": 24.298,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "didn't",
+   "s": 24.298,
+   "e": 24.671,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "have",
+   "s": 24.671,
+   "e": 24.919,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 24.919,
+   "e": 25.105,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "cup.",
+   "s": 25.105,
+   "e": 25.321,
+   "line": 7,
+   "spk": "n"
+  },
+  {
+   "w": "A",
+   "s": 25.721,
+   "e": 25.838,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "week",
+   "s": 25.838,
+   "e": 26.131,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "went",
+   "s": 26.131,
+   "e": 26.423,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "by.",
+   "s": 26.423,
+   "e": 26.57,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "Still",
+   "s": 26.57,
+   "e": 26.936,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "nothing.",
+   "s": 26.936,
+   "e": 27.478,
+   "line": 8,
+   "spk": "n"
+  },
+  {
+   "w": "Then",
+   "s": 27.828,
+   "e": 28.089,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 28.089,
+   "e": 28.235,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "man",
+   "s": 28.235,
+   "e": 28.453,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "named",
+   "s": 28.453,
+   "e": 28.816,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "David",
+   "s": 28.816,
+   "e": 29.18,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "Corbett",
+   "s": 29.18,
+   "e": 29.689,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "took",
+   "s": 29.689,
+   "e": 29.98,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "his",
+   "s": 29.98,
+   "e": 30.198,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "dog",
+   "s": 30.198,
+   "e": 30.416,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "for",
+   "s": 30.416,
+   "e": 30.634,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 30.634,
+   "e": 30.78,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "walk.",
+   "s": 30.78,
+   "e": 31.1,
+   "line": 9,
+   "spk": "n"
+  },
+  {
+   "w": "The",
+   "s": 31.15,
+   "e": 31.351,
+   "line": 10,
+   "spk": "n"
+  },
+  {
+   "w": "dog's",
+   "s": 31.351,
+   "e": 31.735,
+   "line": 10,
+   "spk": "n"
+  },
+  {
+   "w": "name",
+   "s": 31.735,
+   "e": 32.042,
+   "line": 10,
+   "spk": "n"
+  },
+  {
+   "w": "was",
+   "s": 32.042,
+   "e": 32.273,
+   "line": 10,
+   "spk": "n"
+  },
+  {
+   "w": "Pickles.",
+   "s": 32.273,
+   "e": 32.841,
+   "line": 10,
+   "spk": "n"
+  },
+  {
+   "w": "And",
+   "s": 32.941,
+   "e": 33.099,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "Pickles",
+   "s": 33.099,
+   "e": 33.537,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "started",
+   "s": 33.537,
+   "e": 33.975,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "sniffing",
+   "s": 33.975,
+   "e": 34.477,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "at",
+   "s": 34.477,
+   "e": 34.602,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 34.602,
+   "e": 34.727,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "parcel",
+   "s": 34.727,
+   "e": 35.103,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "wrapped",
+   "s": 35.103,
+   "e": 35.541,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "in",
+   "s": 35.541,
+   "e": 35.667,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "newspaper.",
+   "s": 35.667,
+   "e": 36.26,
+   "line": 11,
+   "spk": "n"
+  },
+  {
+   "w": "Corbett",
+   "s": 36.38,
+   "e": 36.875,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "tore",
+   "s": 36.875,
+   "e": 37.175,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "it",
+   "s": 37.175,
+   "e": 37.325,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "open...",
+   "s": 37.325,
+   "e": 37.625,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "and",
+   "s": 37.625,
+   "e": 37.85,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "there",
+   "s": 37.85,
+   "e": 38.225,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "it",
+   "s": 38.225,
+   "e": 38.375,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "was.",
+   "s": 38.375,
+   "e": 38.6,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "The",
+   "s": 38.6,
+   "e": 38.825,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "World",
+   "s": 38.825,
+   "e": 39.2,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "Cup.",
+   "s": 39.2,
+   "e": 39.455,
+   "line": 12,
+   "spk": "n"
+  },
+  {
+   "w": "That",
+   "s": 39.905,
+   "e": 40.185,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "July,",
+   "s": 40.185,
+   "e": 40.496,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "England",
+   "s": 40.496,
+   "e": 41.039,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "won",
+   "s": 41.039,
+   "e": 41.272,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "it.",
+   "s": 41.272,
+   "e": 41.427,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "And",
+   "s": 41.427,
+   "e": 41.66,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "Pickles",
+   "s": 41.66,
+   "e": 42.203,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "became",
+   "s": 42.203,
+   "e": 42.668,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 42.668,
+   "e": 42.824,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "star.",
+   "s": 42.824,
+   "e": 43.164,
+   "line": 13,
+   "spk": "n"
+  },
+  {
+   "w": "But",
+   "s": 43.564,
+   "e": 43.728,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "here's",
+   "s": 43.728,
+   "e": 44.117,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 44.117,
+   "e": 44.311,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "strange",
+   "s": 44.311,
+   "e": 44.764,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "part.",
+   "s": 44.764,
+   "e": 45.053,
+   "line": 14,
+   "spk": "n"
+  },
+  {
+   "w": "That",
+   "s": 45.503,
+   "e": 45.739,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "wasn't",
+   "s": 45.739,
+   "e": 46.139,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 46.139,
+   "e": 46.339,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "last",
+   "s": 46.339,
+   "e": 46.606,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "time",
+   "s": 46.606,
+   "e": 46.873,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 46.873,
+   "e": 47.073,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "World",
+   "s": 47.073,
+   "e": 47.406,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "Cup",
+   "s": 47.406,
+   "e": 47.606,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "was",
+   "s": 47.606,
+   "e": 47.806,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "stolen.",
+   "s": 47.806,
+   "e": 48.236,
+   "line": 15,
+   "spk": "n"
+  },
+  {
+   "w": "You",
+   "s": 48.336,
+   "e": 48.566,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "see,",
+   "s": 48.566,
+   "e": 48.826,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "in",
+   "s": 48.826,
+   "e": 49.0,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "1970,",
+   "s": 49.0,
+   "e": 49.346,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "Brazil",
+   "s": 49.346,
+   "e": 49.866,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "won",
+   "s": 49.866,
+   "e": 50.126,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "their",
+   "s": 50.126,
+   "e": 50.56,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "third",
+   "s": 50.56,
+   "e": 50.993,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "World",
+   "s": 50.993,
+   "e": 51.427,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "Cup,",
+   "s": 51.427,
+   "e": 51.687,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "so",
+   "s": 51.687,
+   "e": 51.86,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "they",
+   "s": 51.86,
+   "e": 52.207,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "kept",
+   "s": 52.207,
+   "e": 52.553,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "the",
+   "s": 52.553,
+   "e": 52.813,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "trophy",
+   "s": 52.813,
+   "e": 53.333,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "forever.",
+   "s": 53.333,
+   "e": 53.97,
+   "line": 16,
+   "spk": "n"
+  },
+  {
+   "w": "Thirteen",
+   "s": 54.09,
+   "e": 54.536,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "years",
+   "s": 54.536,
+   "e": 54.833,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "later,",
+   "s": 54.833,
+   "e": 55.13,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "thieves",
+   "s": 55.13,
+   "e": 55.546,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "took",
+   "s": 55.546,
+   "e": 55.783,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "it",
+   "s": 55.783,
+   "e": 55.902,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "from",
+   "s": 55.902,
+   "e": 56.14,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "their",
+   "s": 56.14,
+   "e": 56.437,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "headquarters",
+   "s": 56.437,
+   "e": 57.15,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "in",
+   "s": 57.15,
+   "e": 57.269,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "Rio.",
+   "s": 57.269,
+   "e": 57.477,
+   "line": 17,
+   "spk": "n"
+  },
+  {
+   "w": "This",
+   "s": 57.577,
+   "e": 57.827,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "time,",
+   "s": 57.827,
+   "e": 58.107,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "there",
+   "s": 58.107,
+   "e": 58.456,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "was",
+   "s": 58.456,
+   "e": 58.666,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "no",
+   "s": 58.666,
+   "e": 58.806,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "dog.",
+   "s": 58.806,
+   "e": 59.016,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "It",
+   "s": 59.016,
+   "e": 59.156,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "has",
+   "s": 59.156,
+   "e": 59.366,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "never",
+   "s": 59.366,
+   "e": 59.716,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "been",
+   "s": 59.716,
+   "e": 59.995,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "found.",
+   "s": 59.995,
+   "e": 60.375,
+   "line": 18,
+   "spk": "n"
+  },
+  {
+   "w": "A",
+   "s": 60.925,
+   "e": 61.039,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "dog",
+   "s": 61.039,
+   "e": 61.255,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "found",
+   "s": 61.255,
+   "e": 61.615,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "it",
+   "s": 61.615,
+   "e": 61.759,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "in",
+   "s": 61.759,
+   "e": 61.903,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "a",
+   "s": 61.903,
+   "e": 62.047,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "week.",
+   "s": 62.047,
+   "e": 62.335,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "Nobody",
+   "s": 62.335,
+   "e": 62.766,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "has",
+   "s": 62.766,
+   "e": 62.982,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "found",
+   "s": 62.982,
+   "e": 63.342,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "it",
+   "s": 63.342,
+   "e": 63.486,
+   "line": 19,
+   "spk": "n"
+  },
+  {
+   "w": "since.",
+   "s": 63.486,
+   "e": 63.876,
+   "line": 19,
+   "spk": "n"
+  }
+ ],
+ "lines": [
+  {
+   "i": 0,
+   "text": "In 1966, someone stole the World Cup. A dog found it.",
+   "voice": "bm_george",
+   "s": 0.15,
+   "e": 4.258,
+   "asr": " NINETY HUNDRED SIXTY SIX SOME ONE STOLE THE WORLD CUP A DOG FOUND IT"
+  },
+  {
+   "i": 1,
+   "text": "It was March, a few months before England would host the tournament.",
+   "voice": "bm_george",
+   "s": 4.558,
+   "e": 7.869,
+   "asr": " IT WAS MARCH A FEW MONTHS BEFORE ENGLAND WOULD HOST THE TOURNAMENT"
+  },
+  {
+   "i": 2,
+   "text": "The trophy sat in a glass case at a London stamp show.",
+   "voice": "bm_george",
+   "s": 7.919,
+   "e": 11.038,
+   "asr": " A TROPHY SAT IN A GLASS CASE AT A LONDON STAMP SHOW"
+  },
+  {
+   "i": 3,
+   "text": "Then, on a Sunday, it vanished.",
+   "voice": "bm_george",
+   "s": 11.118,
+   "e": 12.958,
+   "asr": " THEN ON A SUNDAY IT VANISHED"
+  },
+  {
+   "i": 4,
+   "text": "The police searched the whole city. Nothing.",
+   "voice": "bm_george",
+   "s": 13.308,
+   "e": 15.648,
+   "asr": " THE POLICE SEARCHED THE WHOLE CITY NOTHING"
+  },
+  {
+   "i": 5,
+   "text": "Then the Football Association got a ransom demand. Fifteen thousand pounds.",
+   "voice": "bm_george",
+   "s": 15.948,
+   "e": 20.245,
+   "asr": " THEN THE FOOTBALL ASSOCIATION GOT A RANSOMED DEMAND FIFTEEN THOUSAND POUNDS"
+  },
+  {
+   "i": 6,
+   "text": "Detectives set a trap, and arrested the man who came to collect.",
+   "voice": "bm_george",
+   "s": 20.365,
+   "e": 23.918,
+   "asr": " DETECTIVES SET A TRAP AND ARRESTED THE MAN WHO CAME TO COLLECT"
+  },
+  {
+   "i": 7,
+   "text": "But he didn't have the cup.",
+   "voice": "bm_george",
+   "s": 24.018,
+   "e": 25.321,
+   "asr": " BUT HE DIDN'T HAVE THE CUP"
+  },
+  {
+   "i": 8,
+   "text": "A week went by. Still nothing.",
+   "voice": "bm_george",
+   "s": 25.721,
+   "e": 27.478,
+   "asr": " A WEEK WENT BY STILL NOTHING"
+  },
+  {
+   "i": 9,
+   "text": "Then a man named David Corbett took his dog for a walk.",
+   "voice": "bm_george",
+   "s": 27.828,
+   "e": 31.1,
+   "asr": " THEN A MAN NAMED DAVID CORBETT TOOK HIS DOG FOR A WALK"
+  },
+  {
+   "i": 10,
+   "text": "The dog's name was Pickles.",
+   "voice": "bm_george",
+   "s": 31.15,
+   "e": 32.841,
+   "asr": " THE DOG'S NAME WAS PICKLES"
+  },
+  {
+   "i": 11,
+   "text": "And Pickles started sniffing at a parcel wrapped in newspaper.",
+   "voice": "bm_george",
+   "s": 32.941,
+   "e": 36.26,
+   "asr": " PICKLES STARTED SNIFFING AT A PARCEL WRAPPED IN NEWSPAPER"
+  },
+  {
+   "i": 12,
+   "text": "Corbett tore it open... and there it was. The World Cup.",
+   "voice": "bm_george",
+   "s": 36.38,
+   "e": 39.455,
+   "asr": " THE HOB IT TORE IT OPEN AND THERE IT WAS THE WORLD CUP"
+  },
+  {
+   "i": 13,
+   "text": "That July, England won it. And Pickles became a star.",
+   "voice": "bm_george",
+   "s": 39.905,
+   "e": 43.164,
+   "asr": " JULY ENGLAND WON IT AND PICKLES BECAME A STAR"
+  },
+  {
+   "i": 14,
+   "text": "But here's the strange part.",
+   "voice": "bm_george",
+   "s": 43.564,
+   "e": 45.053,
+   "asr": " THAT HEARS THE STRANGE PART"
+  },
+  {
+   "i": 15,
+   "text": "That wasn't the last time the World Cup was stolen.",
+   "voice": "bm_george",
+   "s": 45.503,
+   "e": 48.236,
+   "asr": " THAT WASN'T THE LAST TIME THE WORLD CUP WAS STOLEN"
+  },
+  {
+   "i": 16,
+   "text": "You see, in 1970, Brazil won their third World Cup, so they kept the trophy forever.",
+   "voice": "bm_george",
+   "s": 48.336,
+   "e": 53.97,
+   "asr": " YOU SEE IN NINETEEN HUNDRED SEVENTY BRAZIL WON THEIR THIRD WORLD CUP SO THEY KEPT THE TROPHY FOREVER"
+  },
+  {
+   "i": 17,
+   "text": "Thirteen years later, thieves took it from their headquarters in Rio.",
+   "voice": "bm_george",
+   "s": 54.09,
+   "e": 57.477,
+   "asr": " THIRTEEN YEARS LATER THIEVES TOOK IT FROM THEIR HEADQUARTERS IN RIO"
+  },
+  {
+   "i": 18,
+   "text": "This time, there was no dog. It has never been found.",
+   "voice": "bm_george",
+   "s": 57.577,
+   "e": 60.375,
+   "asr": " THIS TIME THERE WAS NO DOG IT HAS NEVER BEEN FOUND"
+  },
+  {
+   "i": 19,
+   "text": "A dog found it in a week. Nobody has found it since.",
+   "voice": "bm_george",
+   "s": 60.925,
+   "e": 63.876,
+   "asr": " DOG FOUND IT IN A WEEK NOBODY HAS FOUND IT SINCE"
+  }
+ ]
+}
