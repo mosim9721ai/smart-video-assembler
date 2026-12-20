@@ -69,3 +69,17 @@ For each reference video, note: hook in the first 2 s, words per second, cuts pe
 - Top videos (CreatorRecon): "The Ancient Jar That Warned an Empire" 36.1M, "Why Perfect Railroads Don't Work" 33.1M, "The Job Nobody Wants in Japan" 19.4M, "Why Sailors Carried Storm Oil" 17.5M, "This Shape Saved Roller Coasters" 14.7M, "The Pink Prison Cell Experiment" 12.0M.
 - Title patterns that win: a concrete object plus a big consequence ("The ___ That ___"), or "Why ___" about something that sounds wrong. Short, no numbers, no clickbait words.
 - Not yet done: a frame-by-frame study of their videos. It needs the video files (YouTube is blocked in this environment), so it waits for uploads.
+
+## 3D engine (cine renderer)
+
+- **Say what the engine is.** Software WebGL cannot match Sora/Veo-style photorealism. Build a stylised PBR look on purpose and call it that.
+- **Additive accumulation needs `autoClear = false`.** `renderer.render()` clears the target first, so K sub-frames overwrote each other and the
+  image came out at 1/K brightness. Compare mean luma of a K=1 and a K=3 still after touching the accumulation code.
+- **A mauve sky is a mixing bug.** Mixing orange and blue directly passes through grey-pink. Use a 5-stop gradient (orange, amber, pale teal, blue, deep blue).
+- **Backlit characters need a fill light.** Golden-hour rim light alone gives a black silhouette. Add a cool, shadowless fill from the camera side (about 0.75-0.9).
+- **Depth-of-field strength is in pixels at far focus:** `far blur = aperture * (1 - focus / d)`. For a portrait look use `aperture` 15-20 and `maxCoc` 26-30; 7 is barely visible.
+- **Keep grass off the lens.** Tall blades between camera and actor hide the acting. Use a `clearing` around the actor and `grassFront` to keep the near field empty.
+- **Eyes must bulge a little more than the iris.** An iris sphere whose front is inside the eyeball never shows. Put its front at about 1.1 x the eye radius.
+- **Hold props continuously.** Binoculars that appear only when grabbed pop in. Hang them on a strap from frame 1 and let the hands reach for them.
+- **Time the reaction before the reveal.** Fright first with the binoculars still up, then drop them to show the face.
+- **Measure at the real size.** A 540x960 still is 4x cheaper than 1080x1920. Time the final size before planning a long render.

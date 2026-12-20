@@ -51,7 +51,7 @@ export const rampOf = (stops) => (n) => {        // stops: [[t, [r,g,b]], ...]
 const SKY_FS = /* glsl */`
 precision highp float;
 in vec3 vDir; out vec4 outColor;
-uniform vec3 sunDir; uniform vec3 zenith; uniform vec3 horizon; uniform vec3 ground; uniform vec3 sunColor;
+uniform vec3 sunDir; uniform vec3 zenith; uniform vec3 horizon; uniform vec3 skyLow; uniform vec3 skyMid; uniform vec3 skyUp; uniform vec3 ground; uniform vec3 sunColor;
 uniform vec3 cloudLit; uniform vec3 cloudShade; uniform float cloudAmt; uniform float cloudScale; uniform float time;
 uniform float sunGain; uniform float sunSize; uniform float glowWide; uniform float glowTight; uniform float disc; uniform float skyGain;
 float h12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
@@ -61,7 +61,10 @@ float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { v += a 
 void main(){
   vec3 d = normalize(vDir);
   float h = d.y;
-  vec3 col = mix(horizon, zenith, pow(clamp(h, 0.0, 1.0), 0.42));
+  vec3 col = mix(horizon, skyLow, smoothstep(0.0, 0.10, h));
+  col = mix(col, skyMid, smoothstep(0.06, 0.30, h));
+  col = mix(col, skyUp, smoothstep(0.25, 0.62, h));
+  col = mix(col, zenith, smoothstep(0.55, 1.0, h));
   float sd = max(dot(d, sunDir), 0.0);
   col += sunColor * (pow(sd, 6.0) * glowWide + pow(sd, 120.0) * glowTight);
   if (h > 0.0) {
@@ -82,7 +85,7 @@ void main(){ vec4 p = invProj * vec4(position.xy, 1.0, 1.0); vDir = mat3(camWorl
 const SKY_VS_DOME = /* glsl */`out vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 
 export const SKY_PRESETS = {
-  golden: { zenith: '#2f5f9c', horizon: '#ffa24f', ground: '#6b4426', sunColor: '#ffb55c', cloudLit: '#ffd9a0', cloudShade: '#8a5a62', cloudAmt: 0.5, cloudScale: 1.6, sunGain: 60, sunSize: 0.045, glowWide: 0.45, glowTight: 1.6, skyGain: 1.0 },
+  golden: { zenith: '#2c5a9a', skyUp: '#5f93cf', skyMid: '#a9c9d2', skyLow: '#ffd08c', horizon: '#ffa64d', ground: '#a8742f', sunColor: '#ffb55c', cloudLit: '#ffe2b0', cloudShade: '#6f78a6', cloudAmt: 0.5, cloudScale: 1.6, sunGain: 60, sunSize: 0.045, glowWide: 0.45, glowTight: 1.6, skyGain: 1.0 },
   day: { zenith: '#2c6fd0', horizon: '#bcd8f5', ground: '#7a7466', sunColor: '#fff0d8', cloudLit: '#ffffff', cloudShade: '#9fb0c8', cloudAmt: 0.45, cloudScale: 1.8, sunGain: 80, sunSize: 0.03, glowWide: 0.25, glowTight: 1.0, skyGain: 1.0 },
   dusk: { zenith: '#28305f', horizon: '#e0708a', ground: '#3d2a3c', sunColor: '#ff8f6a', cloudLit: '#ffb79a', cloudShade: '#4c3a66', cloudAmt: 0.5, cloudScale: 1.5, sunGain: 40, sunSize: 0.05, glowWide: 0.5, glowTight: 1.5, skyGain: 0.9 },
   night: { zenith: '#050b1e', horizon: '#16264a', ground: '#0b0f1a', sunColor: '#8aa4ff', cloudLit: '#3b4f86', cloudShade: '#0f1830', cloudAmt: 0.3, cloudScale: 1.6, sunGain: 6, sunSize: 0.03, glowWide: 0.3, glowTight: 0.6, skyGain: 0.8 },
@@ -90,8 +93,10 @@ export const SKY_PRESETS = {
 
 export function makeSky(preset = 'golden', over = {}, sunDir = new THREE.Vector3(0.45, 0.14, -0.88)) {
   const P = Object.assign({}, SKY_PRESETS[preset], over);
+  const mixc = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
+  P.skyLow = P.skyLow || P.horizon; P.skyMid = P.skyMid || mixc(P.horizon, P.zenith, 0.4); P.skyUp = P.skyUp || mixc(P.horizon, P.zenith, 0.75);
   const uni = (disc) => ({
-    sunDir: { value: sunDir.clone().normalize() }, zenith: { value: new THREE.Color(P.zenith) }, horizon: { value: new THREE.Color(P.horizon) }, ground: { value: new THREE.Color(P.ground) },
+    sunDir: { value: sunDir.clone().normalize() }, zenith: { value: new THREE.Color(P.zenith) }, horizon: { value: new THREE.Color(P.horizon) }, skyLow: { value: new THREE.Color(P.skyLow) }, skyMid: { value: new THREE.Color(P.skyMid) }, skyUp: { value: new THREE.Color(P.skyUp) }, ground: { value: new THREE.Color(P.ground) },
     sunColor: { value: new THREE.Color(P.sunColor) }, cloudLit: { value: new THREE.Color(P.cloudLit) }, cloudShade: { value: new THREE.Color(P.cloudShade) },
     cloudAmt: { value: P.cloudAmt }, cloudScale: { value: P.cloudScale }, time: { value: 0 }, sunGain: { value: P.sunGain }, sunSize: { value: P.sunSize },
     glowWide: { value: P.glowWide }, glowTight: { value: P.glowTight }, disc: { value: disc }, skyGain: { value: P.skyGain },
@@ -151,7 +156,7 @@ export function makeTerrain({ size = 320, seg = 240, heightAt, texture, palette,
 }
 
 // ------------------------------------------------------------------ grass: instanced blades, wind in the vertex shader
-export function makeGrass({ count, area, height = [0.35, 0.9], palette, heightAt, seed = 7, width = 0.045, wind = 0.22, castShadow = false }) {
+export function makeGrass({ count, area, height = [0.35, 0.9], palette, heightAt, seed = 7, width = 0.045, wind = 0.22, castShadow = false, clearing = null }) {
   const R = rng(seed), segs = 3;
   const verts = [], idx = [];
   for (let i = 0; i <= segs; i++) {
@@ -188,7 +193,8 @@ export function makeGrass({ count, area, height = [0.35, 0.9], palette, heightAt
   for (let i = 0; i < count; i++) {
     const x = area[0] + R() * (area[1] - area[0]), z = area[2] + R() * (area[3] - area[2]);
     const patch = fbm(x * 0.15, z * 0.15, 3, 11);
-    const h = height[0] + (height[1] - height[0]) * Math.pow(R(), 1.5) * (0.6 + 0.8 * patch);
+    let h = height[0] + (height[1] - height[0]) * Math.pow(R(), 1.5) * (0.6 + 0.8 * patch);
+    if (clearing) { const k = Math.min(1, Math.max(0, (Math.hypot(x - clearing[0], z - clearing[1]) - clearing[2]) / (clearing[3] - clearing[2]))); h *= clearing[4] + (1 - clearing[4]) * k * k * (3 - 2 * k); }
     o.position.set(x, heightAt(x, z) - 0.02, z);
     o.rotation.set((R() - 0.5) * 0.45, R() * Math.PI * 2, (R() - 0.5) * 0.45); o.scale.set(1, h, 1); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix);
     c.copy(ca).lerp(cb, R() * 0.8 + patch * 0.4).lerp(cc, Math.pow(R(), 4)); c.multiplyScalar(0.8 + R() * 0.4); mesh.setColorAt(i, c);
@@ -240,7 +246,7 @@ export function makeDust({ count = 400, box, size = 0.05, seed = 5 }) {
   g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('ph', new THREE.BufferAttribute(ph, 3));
   const uTime = { value: 0 }, uScale = { value: 900 };
   const mat = new THREE.ShaderMaterial({
-    uniforms: { uTime, uScale, uSize: { value: size }, uColor: { value: new THREE.Color('#ffd9a0') }, uGain: { value: 5.0 } },
+    uniforms: { uTime, uScale, uSize: { value: size }, uColor: { value: new THREE.Color('#ffc57a') }, uGain: { value: 2.4 } },
     vertexShader: `uniform float uTime; uniform float uScale; uniform float uSize; attribute vec3 ph; varying float vA;
       void main(){ vec3 q = position + vec3(sin(uTime * 0.3 * ph.z + ph.x), sin(uTime * 0.23 + ph.y) * 0.6 + uTime * 0.05 * ph.z, cos(uTime * 0.27 * ph.z + ph.y)) * 0.5;
         q.y = mod(q.y + 3.0, 6.0) - 3.0 + position.y * 0.0; vec4 mv = modelViewMatrix * vec4(q, 1.0);
@@ -251,6 +257,19 @@ export function makeDust({ count = 400, box, size = 0.05, seed = 5 }) {
   });
   const pts = new THREE.Points(g, mat); pts.frustumCulled = false; pts.userData.noInk = true;
   return { points: pts, tick(t, H) { uTime.value = t; if (H) uScale.value = H / 2 / Math.tan(THREE.MathUtils.degToRad(38) / 2); } };
+}
+
+export function makeRidge({ radius = 250, height = 20, seed = 3, color = '#996' }) {
+  const seg = 360, pos = [], idx = [];
+  for (let i = 0; i <= seg; i++) {
+    const a = i / seg * Math.PI * 2, x = Math.cos(a) * radius, z = Math.sin(a) * radius;
+    const n = fbm(Math.cos(a) * 1.7 + 5, Math.sin(a) * 1.7 + 5, 5, seed) * 0.8 + fbm(Math.cos(a) * 9, Math.sin(a) * 9, 3, seed + 4) * 0.2;
+    pos.push(x, -20, z, x, -2 + n * height, z);
+    if (i < seg) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, fog: false }));
+  m.frustumCulled = false; m.userData.noInk = true; return m;
 }
 
 // ------------------------------------------------------------------ a complete golden-hour savanna, built once and shared by shots
@@ -267,6 +286,8 @@ export function buildSavanna(ctx, spec = {}) {
   const sc = sun.shadow.camera; sc.left = -S.shadow; sc.right = S.shadow; sc.top = S.shadow; sc.bottom = -S.shadow; sc.near = 1; sc.far = 160;
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.035; sun.shadow.radius = 4;
   const target = new THREE.Object3D(); scene.add(target); sun.target = target; scene.add(sun);
+  // soft cool fill from the camera side, so backlit characters keep their faces (no shadows)
+  const fill = new THREE.DirectionalLight(S.fillColor || '#bfd4ff', S.fillIntensity ?? 0.9); fill.position.set(...(S.fillDir || [-0.55, 0.35, 0.8])).multiplyScalar(30); scene.add(fill);
   const focus = new THREE.Vector3(...(S.focus || [0, 1, 0]));
   target.position.copy(focus); sun.position.copy(focus).addScaledVector(sunDir, 70);
   // ground
@@ -275,18 +296,23 @@ export function buildSavanna(ctx, spec = {}) {
   const ground = makeTerrain({ heightAt: hAt, texture: groundTex, palette: { dry: '#d9b36a', green: '#8c9a45', earth: '#a7683a' }, bumpScale: 1.2 }); scene.add(ground);
   const grass = [];
   const dens = S.grass;
-  const g1 = makeGrass({ count: Math.round(dens * 0.55), area: [focus.x - 9, focus.x + 9, focus.z - 10, focus.z + (S.grassFront ?? 2.6)], height: [0.45, 1.1], palette: { a: '#c9a24f', b: '#9aa04a', c: '#e8c46c' }, heightAt: hAt, seed: S.seed });
-  const g2 = makeGrass({ count: Math.round(dens * 0.45), area: [focus.x - 30, focus.x + 30, focus.z - 46, focus.z + (S.grassFront ?? 2.6)], height: [0.5, 1.25], palette: { a: '#bd9a4c', b: '#8c9645', c: '#dfba62' }, heightAt: hAt, seed: S.seed + 1, width: 0.07 });
+  const g1 = makeGrass({ count: Math.round(dens * 0.55), area: [focus.x - 9, focus.x + 9, focus.z - 10, focus.z + (S.grassFront ?? 2.6)], height: [0.45, 1.1], palette: { a: '#c9a24f', b: '#9aa04a', c: '#e8c46c' }, heightAt: hAt, seed: S.seed, clearing: S.clearing });
+  const g2 = makeGrass({ count: Math.round(dens * 0.45), area: [focus.x - 30, focus.x + 30, focus.z - 46, focus.z + (S.grassFront ?? 2.6)], height: [0.5, 1.25], palette: { a: '#bd9a4c', b: '#8c9645', c: '#dfba62' }, heightAt: hAt, seed: S.seed + 1, width: 0.07, clearing: S.clearing });
   scene.add(g1.mesh, g2.mesh); grass.push(g1, g2);
   // trees and far land
   const trees = new THREE.Group();
   const R = rng(S.seed + 5);
   for (const [x, z, s, sd] of (S.trees || [[-9, -16, 1.0, 3], [14, -30, 1.4, 8], [-24, -48, 1.8, 5]])) { const t = makeAcacia({ seed: sd, height: 6.5 * s, spread: 5 * s }); t.position.set(x, hAt(x, z), z); t.rotation.y = R() * 6; trees.add(t); }
   scene.add(trees);
+  // hazy ridges: three layers of silhouettes, lighter and bluer with distance (atmospheric perspective)
+  const ridges = new THREE.Group();
+  const hor = new THREE.Color(sky.params.horizon), skl = new THREE.Color(sky.params.skyLow);
+  [[210, 16, 0.80, '#8a5a4a'], [300, 30, 0.62, '#9a6c5c'], [420, 55, 0.45, '#b98a72']].forEach(([r, hgt, mixv, col], i) => ridges.add(makeRidge({ radius: r, height: hgt, seed: S.seed + 30 + i, color: new THREE.Color(col).lerp(hor, mixv * 0.55).lerp(skl, 0.12) })));
+  scene.add(ridges);
   // dust
   const dust = makeDust({ count: 500, box: [focus.x - 5, focus.x + 5, 0.1, 3.5, focus.z - 7, focus.z + 5], seed: S.seed + 9 }); scene.add(dust.points);
   const env = {
-    scene, sky, sun, sunDir, hAt, focus, grass, trees, dust,
+    scene, sky, sun, fill, sunDir, hAt, focus, grass, trees, dust, ridges,
     tick(t) { sky.update(ctx.camera, t); for (const g of grass) g.tick(t); dust.tick(t, ctx.H); },
   };
   return env;

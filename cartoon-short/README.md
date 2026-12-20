@@ -98,6 +98,35 @@ python3 tools/make_srt.py stories/cow-eyes/assets/timing.json seo/cow-eyes/eyes_
 `audio.py` also writes `_music`, `_sfx`, `_amb`, `_voice` and `_nomusic` stems, all at the mix's scale. Run Whisper on the mix
 and on `_nomusic` to find any word the music or the effects hide.
 
+## The cine renderer: PBR 3D with a film-style post stack (`PIPELINE = 'cine'`)
+
+The default pipeline draws flat, ink-outlined 2D characters in a painted 3D world. A story can instead opt into the
+**cine** pipeline (`export const PIPELINE = 'cine'` in its `shots.js`) and get a physically based, HDR, "animated feature" look.
+It is still three.js on a software GPU (SwiftShader), so the target is stylised Pixar-grade 3D, **not** photoreal AI video.
+
+| Piece | File | What it does |
+| --- | --- | --- |
+| Renderer | `src/cine.js` | HDR (RGBA16F) 4x MSAA scene, optional sub-frame accumulation (real motion blur + AA), half-res ambient occlusion with a bilateral blur, god rays toward the sun, camera-reprojection motion blur, bokeh depth of field (near and far, highlight weighted), 5-level bloom, ACES / neutral tone map, lift-gamma-gain, split toning, chromatic aberration, vignette, grain, dither |
+| World kit | `src/cine_kit.js` | procedural HDR sky (5-stop golden-hour gradient, clouds, sun) that also feeds image-based lighting, sun + fill lights, wind-blown instanced grass with backlit translucency and a clearing, acacia trees, hazy ridge layers (atmospheric perspective), dust motes, `softShade()` wrap/SSS patch |
+| Characters | `src/cine_chars.js` | `Toon`: a vinyl-toy figure with PBR skin / cloth / leather, glossy eyes with lids, brows, a smiling / open mouth, hat, binoculars on a strap, analytic two-bone IK for arms and legs, a procedural walk, breathing and head noise |
+| Demo | `stories/cine-lab` | the 6.4 s "scout" shot: walk in, binoculars, a fright, a hat tip. `audio.py` scores it |
+
+Per-shot `look` knobs: `focus, aperture, maxCoc, nearBlur, bokeh, exposure, contrast, saturation, motionBlur, subframes, shutter,
+ao{radius,intensity,strength}, rays{strength,color}, bloom{strength,threshold}, tonemap, vignette, grain, ca, lift, gamma, gain,
+shadowTint, highTint, fade, debug (1 scene, 2 AO, 3 depth, 4 bloom)`. `look.focus` can be set from `update()` every frame: the demo
+auto-focuses on the actor.
+
+Measured on 4 CPU cores, no GPU, 1080x1920: **about 2.4 s per frame with 1 sub-frame, about 5.9 s with 3** (the grass and the
+4096 shadow map dominate; the post passes are cheap). A 60 s film at 30 fps is therefore about 1.2 h (K=1) to 3 h (K=3) on one core; `tools/render_parallel.sh` splits it over all cores (the 6.4 s demo, 192 frames, K=3, took 5 min on 4 cores, so a 60 s film is about 50 min).
+
+```bash
+node tools/still.mjs out --story cine-lab --w 540 --h 960 --shot scout:4.6 --param k=1   # fast look-dev still
+node tools/still.mjs out --story cine-lab --w 1080 --h 1920 --shot scout:3.4 --profile     # per-pass timing
+tools/render_parallel.sh raw.mp4 --story cine-lab --w 1080 --h 1920                     # the film, one chunk per CPU core (video only)
+python3 stories/cine-lab/audio.py stories/cine-lab/assets/timing.json mix.wav 1.0
+python3 tools/master.py mix.wav mix14.wav --lufs -14 --tp -1.5
+```
+
 ## Checks before upload
 
 ```bash

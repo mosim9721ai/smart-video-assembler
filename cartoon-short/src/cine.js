@@ -337,7 +337,8 @@ export class CinePipeline {
       this.accum.u.weight.value = 1 / K;
       r.setRenderTarget(this.rtAccum);
       if (k === 0) { r.setClearColor(0x000000, 1); r.clear(); }
-      r.render(this.accum.sc, this.orthoCam);
+      const ac = r.autoClear; r.autoClear = false;     // additive: must not wipe what earlier sub-frames put there
+      r.render(this.accum.sc, this.orthoCam); r.autoClear = ac;
       this._t('accum');
     }
   }

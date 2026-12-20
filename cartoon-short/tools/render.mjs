@@ -12,6 +12,7 @@ p.on('pageerror', e => console.log('[err]', e.message));
 await p.goto(`http://127.0.0.1:${port}/src/index.html?w=${opt.w}&h=${opt.h}&story=${opt.story}`);
 await p.waitForFunction('typeof window.setup === "function"');
 const info = await p.evaluate(() => window.setup());
+if (opt.info) { console.log(info.frames); await b.close(); srv.close(); process.exit(0); }   // --info 1: just print the frame count
 const to = opt.to < 0 ? info.frames : Math.min(opt.to, info.frames);
 const fps = 30 / opt.step;
 const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
