@@ -1,6 +1,7 @@
 // Entry: deterministic frame renderer driven by Playwright.
 import * as THREE from 'three';
 import { Pipeline } from './post.js';
+import { CinePipeline } from './cine.js';
 import { drawCaption, buildCaptionGroups, setCaptionStyle } from './captions.js';
 
 const params = new URLSearchParams(location.search);
@@ -17,7 +18,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H, false);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
-const pipe = new Pipeline(renderer, W, H);
+let pipe = null;   // chosen per story in setup(): the ink pipeline (post.js) or the cinematic one (cine.js)
 const out = document.createElement('canvas'); out.width = W; out.height = H;
 const octx = out.getContext('2d');
 document.body.appendChild(out);
@@ -43,7 +44,13 @@ function getEnv(key, builder) {
 window.setup = async () => {
   await loadFonts();
   timing = await (await fetch(STORY_TIMING)).json();
-  const { buildShots, FONTS, CAPTIONS } = await import(STORY_SHOTS);
+  const mod = await import(STORY_SHOTS);
+  const { buildShots, FONTS, CAPTIONS } = mod;
+  if (mod.PIPELINE === 'cine') {
+    renderer.shadowMap.type = mod.SHADOW === 'vsm' ? THREE.VSMShadowMap : THREE.PCFShadowMap;
+    pipe = new CinePipeline(renderer, W, H, Object.assign({ profile: params.get('profile') === '1' }, mod.CINE_OPTIONS || {}));
+  } else pipe = new Pipeline(renderer, W, H);
+  if (mod.preload) await mod.preload({ renderer, W, H });   // async assets (HDR environments...)
   if (CAPTIONS) setCaptionStyle(CAPTIONS);
   if (FONTS) for (const [fam, url, desc] of FONTS) { const f = new FontFace(fam, `url(${url})`, desc || {}); await f.load(); document.fonts.add(f); }
   shots = buildShots(timing);
@@ -57,32 +64,57 @@ function shotAt(t) {
 }
 
 window.renderFrame = (f, opts = {}) => {
-  const t = f / FPS;
-  const s = opts.shot ? shots.find(x => x.name === opts.shot) : shotAt(t);
-  const lt = opts.shot ? (opts.lt ?? 0) : t - s.start;
+  const s = opts.shot ? shots.find(x => x.name === opts.shot) : shotAt(f / FPS);
+  const lt = opts.shot ? (opts.lt ?? 0) : f / FPS - s.start;
+  const t = opts.shot ? s.start + lt : f / FPS;
   if (current !== s) {
     if (current && current.teardown) current.teardown();
     current = s;
-    s.ctx = { camera, getEnv, W, H };
+    s.ctx = { camera, getEnv, W, H, renderer };
     s.init(s.ctx);
   }
-  s.update(lt, s.ctx);
   const env = s.ctx.env;
-  env.tick(t);
-  const look = Object.assign({}, s.look, s.ctx.lookOverride || {});
-  // camera life shared by every shot: a slow push-in, a soft settle right after each cut
-  // and a faint drift, so the frame is never perfectly frozen
-  if (!look.noCamLife) {
-    const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
-    const fd = look.focus || 5;
-    const settle = Math.pow(1 - Math.min(1, lt / 0.55), 3) * 0.06 * fd;
-    const push = Math.min(lt, 6) * (look.push ?? 0.02) * fd;
-    camera.position.addScaledVector(fwd, push - settle);
-    camera.position.x += Math.sin(t * 0.61) * 0.0025 * fd; camera.position.y += Math.sin(t * 0.83 + 1) * 0.0018 * fd;
-    camera.updateMatrixWorld();
-    look.focus = Math.max(0.3, fd - push + settle);
-  }
-  pipe.render(env.scene, camera, look, t);
+  // one state of the world at local time lt (a pure function of time, so it can be sampled at any sub-frame)
+  const stateAt = (lt_, t_) => {
+    s.update(lt_, s.ctx);
+    env.tick(t_);
+    const look = Object.assign({}, s.look, s.ctx.lookOverride || {});
+    // camera life shared by every shot: a slow push-in, a soft settle right after each cut
+    // and a faint drift, so the frame is never perfectly frozen
+    if (!look.noCamLife) {
+      const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
+      const fd = look.focus || 5;
+      const settle = Math.pow(1 - Math.min(1, lt_ / 0.55), 3) * 0.06 * fd;
+      const push = Math.min(Math.max(lt_, 0), 6) * (look.push ?? 0.02) * fd;
+      camera.position.addScaledVector(fwd, push - settle);
+      camera.position.x += Math.sin(t_ * 0.61) * 0.0025 * fd; camera.position.y += Math.sin(t_ * 0.83 + 1) * 0.0018 * fd;
+      camera.updateMatrixWorld();
+      look.focus = Math.max(0.3, fd - push + settle);
+    }
+    return look;
+  };
+  let look = stateAt(lt, t);
+  if (pipe.cine) {
+    const K = Math.max(1, look.subframes | 0), shutter = (look.shutter ?? 0.5) / FPS;
+    if (K > 1) {            // average K moments inside the shutter: real motion blur (objects too) and anti-aliasing
+      for (let k = 0; k < K; k++) {
+        const dt = ((k + 0.5) / K - 0.5) * shutter;
+        look = stateAt(lt + dt, t + dt);
+        pipe.beauty(env.scene, camera, look, { k, K, jitter: true });
+      }
+      pipe.finish(env.scene, camera, look, t, { K, sunDir: env.sunDir });
+    } else {
+      let prev = null;      // camera-only motion blur from the previous camera pose
+      if ((look.motionBlur ?? 0) > 0) {
+        stateAt(lt - shutter, t - shutter); camera.updateMatrixWorld();
+        prev = camera.projectionMatrix.clone().multiply(camera.matrixWorld.clone().invert());
+        look = stateAt(lt, t);
+      }
+      pipe.beauty(env.scene, camera, look);
+      pipe.finish(env.scene, camera, look, t, { prevViewProj: prev, sunDir: env.sunDir });
+    }
+    if (pipe.profile && opts.shot) console.log('profile ms', JSON.stringify(Object.fromEntries(Object.entries(pipe.prof).map(([k, v]) => [k, Math.round(v)]))));
+  } else pipe.render(env.scene, camera, look, t);
   octx.drawImage(canvas, 0, 0);
   if (s.overlay) s.overlay(octx, W, H, lt, s.ctx);
   if (!opts.noCaptions) drawCaption(octx, W, H, groups, opts.shot ? s.start + lt : t);
