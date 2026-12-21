@@ -240,7 +240,7 @@ export function shotsC() {
   }));
 
   // ---------------------------------------------------------------- 28 "A dog found it in a week. Nobody has found it since."  (the cup dissolves, Pickles tilts his head)
-  out.push(shot('end', 60.38, 64.56, LOOK({ focus: 3.6, aperture: 5, maxCoc: 20, subframes: 3, exposure: 0.0, bloom: { strength: 0.3, threshold: 1.0 }, vignette: 0.5 }), {
+  out.push(shot('end', 60.38, 64.56, LOOK({ focus: 3.6, aperture: 5, maxCoc: 20, subframes: 3, adaptive: { gap: 4, kmax: 12, camGap: 3.5 }, exposure: 0.0, bloom: { strength: 0.3, threshold: 1.0 }, vignette: 0.5 }), {
     init(ctx) {
       this.env = ctx.env = stage(ctx); this.env.pedestal.visible = true; this.D = new Dog(); this.add(this.D.group); this.tro = this.add(P.makeTrophy(1.4));
       this.sp = B.makeSparkles(130, { color: '#ffe2a0', size: 0.13, life: 1.4, speed: [0.5, 2.4], gravity: -0.35 }); this.add(this.sp.points);
