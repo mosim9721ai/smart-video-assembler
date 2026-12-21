@@ -151,7 +151,7 @@ export function buildCabinetRoom(ctx, S = {}) {
   for (const x of [-1.25, 1.25]) cab.add(box(0.05, 1.7, 0.05, wood, [x, 1.78, 0.4]));
   const velvet = soft('#7a1a2a', { roughness: 1, sheen: 1 }, { wrap: 0.4 }); cab.add(cyl(0.34, 0.38, 0.14, velvet, [0, 1.05, 0.0], 24));
   env.trophy = P.makeTrophy(1.45); env.trophy.position.set(0, 1.12, 0); cab.add(env.trophy);
-  for (const [x, s] of [[-0.8, 0.5], [0.85, 0.55], [-0.4, 0.4]]) { const c = P.makeTrophy(s); c.position.set(x, 1.0, 0.1); c.children.forEach(ch => { if (ch.material && ch.material.color) ch.material = ch.material.clone(); }); cab.add(c); c.visible = x !== -0.4; }
+  for (const [x, s] of [[-0.8, 0.5], [0.85, 0.55], [-0.4, 0.4]]) { const c = P.makeTrophy(s); c.position.set(x, 1.0, 0.1); c.children.forEach(ch => { if (ch.material && ch.material.color) ch.material = ch.material.clone(); }); cab.add(c); c.visible = c.userData.vis = x !== -0.4; (env.smallTr ||= []).push(c); }
   const f1 = brazilFlag(1.5); f1.position.set(-X + 0.9, 2.2, -2.3); f1.rotation.y = Math.PI / 2 - 0.2; sc.add(f1); sc.add(cyl(0.025, 0.025, 2.6, phys('#c9a050', { metalness: 1, roughness: 0.3 }), [-X + 0.9, 1.3, -2.3 - 0.0], 8)); env.flag = f1; env.ticks.push(t => f1.userData.wave(t));
   for (let i = 0; i < 4; i++) { const f = new THREE.Group(); f.position.set(-X + 0.04, 2.0 + (i % 2) * 0.1, -5.6 + i * 0.1 - 0.0); f.rotation.y = Math.PI / 2; } 
   for (let i = 0; i < 3; i++) { const p = new THREE.Group(); p.position.set(-2.2 + i * 2.2, 2.4, Z0 + 0.03); sc.add(p); p.add(box(1.1, 0.8, 0.05, wood), (() => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 0.68), std(['#e8d8a0', '#c8d8c0', '#e0c8b0'][i])); m.position.z = 0.03; return m; })()); }

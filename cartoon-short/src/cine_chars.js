@@ -115,7 +115,7 @@ export class Toon {
     if (o.coat) {
       const cm = M(o.coatColor || o.shirt, { rough: 0.8, sheen: 0.5, bump: weaveBump(), bs: 0.5, wrap: 0.3, sss: 0.2 }); cm.side = THREE.DoubleSide; this.mat.coat = cm;
       const len = o.coat, spread = 0.2 + len * 0.13;
-      const prof = new THREE.SplineCurve([[spread + 0.012, -len], [spread - 0.01, -len * 0.7], [0.222, -len * 0.35], [0.205, -len * 0.08], [0.2, 0.025]].map(([r, y]) => new THREE.Vector2(r, y))).getPoints(32);
+      const prof = new THREE.SplineCurve([[spread + 0.03, -len], [spread + 0.03, -len * 0.7], [0.262, -len * 0.35], [0.215, -len * 0.08], [0.2, 0.025]].map(([r, y]) => new THREE.Vector2(r, y))).getPoints(32);
       this.coatM = add(g, new THREE.LatheGeometry(prof, 40), cm, [0, 0, 0], [1, 1, 0.82]);
       this.lapels = [1, -1].map(sd => { const m = add(g, new THREE.BoxGeometry(0.075, 0.32, 0.012), cm); m.userData.sd = sd; return m; });
     }

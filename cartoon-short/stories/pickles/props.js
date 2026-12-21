@@ -22,11 +22,12 @@ export function makeTrophy(scale = 1) {
   g.add(mesh(body, gold));
   g.add(mesh(new THREE.SphereGeometry(0.021, 20, 14), gold, [0, 0.322, 0], null, [0.95, 1.12, 1]));
   for (const s of [1, -1]) {                                                    // arms: shoulder -> elbow -> hand under the cup
-    const arm = new THREE.CatmullRomCurve3([new THREE.Vector3(0.03 * s, 0.265, 0), new THREE.Vector3(0.07 * s, 0.295, 0.004), new THREE.Vector3(0.078 * s, 0.35, 0.004), new THREE.Vector3(0.056 * s, 0.402, 0)]);
+    const arm = new THREE.CatmullRomCurve3([new THREE.Vector3(0.03 * s, 0.265, 0), new THREE.Vector3(0.07 * s, 0.295, 0.004), new THREE.Vector3(0.076 * s, 0.352, 0.004), new THREE.Vector3(0.05 * s, 0.416, 0)]);
     g.add(mesh(new THREE.TubeGeometry(arm, 18, 0.0125, 10, false), gold));
+    g.add(mesh(new THREE.SphereGeometry(0.0135, 12, 10), gold, [0.05 * s, 0.416, 0]));                 // the hand, pressed into the cup
     g.add(mesh(new THREE.SphereGeometry(1, 14, 10), gold, [0.022 * s, 0.232, -0.032], [0.35, 0.1 * s, 0.1 * s], [0.006, 0.04, 0.017]));   // small folded wings
   }
-  const cup = prof([[0.0, 0.0], [0.02, 0.0], [0.03, 0.014], [0.06, 0.048], [0.088, 0.098], [0.098, 0.126], [0.09, 0.126], [0.084, 0.11], [0.0, 0.098]], 8);
+  const cup = prof([[0.0, 0.0], [0.026, 0.0], [0.04, 0.016], [0.064, 0.05], [0.088, 0.098], [0.098, 0.126], [0.09, 0.126], [0.084, 0.11], [0.0, 0.098]], 8);
   g.add(mesh(cup, goldFlat, [0, 0.384, 0]));
   g.scale.setScalar(scale); g.userData.height = 0.52 * scale; return g;
 }

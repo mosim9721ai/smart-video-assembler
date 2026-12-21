@@ -152,7 +152,8 @@ export function buildRio(ctx, S = {}) {
   // the HQ: a 1980s office block with a glass lobby
   const hq = new THREE.Group(); hq.position.set(-3, 0, -18); sc.add(hq); env.hq = hq;
   const hqTex = B.ctex(512, 512, (x, W, H) => { x.fillStyle = '#c9c2b2'; x.fillRect(0, 0, W, H); const Rr = rng(11); for (let r = 0; r < 8; r++) for (let q = 0; q < 8; q++) { const lit = Rr() < 0.32; x.fillStyle = lit ? '#ffd78a' : '#1c2434'; x.fillRect(q * 64 + 10, r * 64 + 12, 44, 38); } });
-  hq.add(mesh(new THREE.BoxGeometry(22, 26, 14), [soft('#6e6a62'), soft('#6e6a62'), soft('#55524c'), soft('#333'), soft('#ffffff', { map: hqTex, roughness: 0.85, emissive: '#ffffff', emissiveMap: hqTex, emissiveIntensity: 0.55 }, { wrap: 0.2 }), soft('#6e6a62')], [0, 13, 0]));
+  const hqEm = B.ctex(512, 512, (x, W, H) => { x.fillStyle = '#000'; x.fillRect(0, 0, W, H); const Rr = rng(11); for (let r = 0; r < 8; r++) for (let q = 0; q < 8; q++) { if (Rr() < 0.32) { x.fillStyle = '#ffd78a'; x.fillRect(q * 64 + 10, r * 64 + 12, 44, 38); } } });
+  hq.add(mesh(new THREE.BoxGeometry(22, 26, 14), [soft('#6e6a62'), soft('#6e6a62'), soft('#55524c'), soft('#333'), soft('#ffffff', { map: hqTex, roughness: 0.85, emissive: '#ffffff', emissiveMap: hqEm, emissiveIntensity: 1.5 }, { wrap: 0.2 }), soft('#6e6a62')], [0, 13, 0]));
   hq.add(box(10, 4.2, 1.4, phys('#1a2a3a', { roughness: 0.1, clearcoat: 1 }), [0, 2.2, 7.5]), box(11, 0.5, 2.4, soft('#9a958a'), [0, 4.5, 7.8]));
   const lobby = new THREE.PointLight('#ffd08a', 140, 14, 2); lobby.position.set(0, 3, 11); hq.add(lobby);
   for (const x of [-16, 14]) { const lp = B.makeLamp({ style: 'modern', glow: 3 }); lp.position.set(x, 0, 6); lp.rotation.y = x < 0 ? 0 : Math.PI; sc.add(lp); const pl = new THREE.PointLight('#ffc878', 380, 22, 2); pl.position.set(x + (x < 0 ? 1.5 : -1.5), 5, 6); sc.add(pl); }
