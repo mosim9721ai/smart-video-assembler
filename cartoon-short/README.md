@@ -138,10 +138,24 @@ It is still three.js on a software GPU (SwiftShader), so the target is stylised 
 | Characters | `src/cine_chars.js` | `Toon`: a vinyl-toy figure with PBR skin / cloth / leather, glossy eyes with lids, brows, a smiling / open mouth, hat, binoculars on a strap, analytic two-bone IK for arms and legs, a procedural walk, breathing and head noise |
 | Demo | `stories/cine-lab` | the 6.4 s "scout" shot: walk in, binoculars, a fright, a hat tip. `audio.py` scores it |
 
-Per-shot `look` knobs: `focus, aperture, maxCoc, nearBlur, bokeh, exposure, contrast, saturation, motionBlur, subframes, shutter,
+Per-shot `look` knobs: `focus, aperture, maxCoc, nearBlur, bokeh, exposure, contrast, saturation, motionBlur, subframes, shutter, mbFill, adaptive,
 ao{radius,intensity,strength}, rays{strength,color}, bloom{strength,threshold}, tonemap, vignette, grain, ca, lift, gamma, gain,
 shadowTint, highTint, fade, debug (1 scene, 2 AO, 3 depth, 4 bloom)`. `look.focus` can be set from `update()` every frame: the demo
 auto-focuses on the actor.
+
+### Motion blur: sub-frames, gap-fill and `adaptive`
+
+`subframes` (K) renders K moments inside the shutter (`shutter` = fraction of a frame, 0.5 = a 180-degree shutter) and averages them in HDR. That gives
+real object motion blur plus anti-aliasing, but the copies must sit only a few pixels apart (`speed * shutter / K <= 4 px`) or they show as steps.
+
+* `adaptive: { gap: 4, kmax: 12, camGap: 70, minShutter: 0.25 }` (on by default in `stories/pickles`): per frame `src/adaptive.js` measures the on-screen
+  speed of the visible meshes (object-only, camera-only and both) and sets K from it, so a still frame costs 2-3 renders and a whip-pan or a flung arm gets up to
+  `kmax`. If K would pass `kmax` the shutter is shortened instead. `?ov=adaptive:0` turns it off for a comparison still.
+* `mbFill: 1`: a centred camera-reprojection blur as long as the gap between sub-frames, applied to the K-averaged image. It welds the copies of a camera-only move
+  (whip-pan, push-in) into one streak. `adaptive` switches it on by itself when the camera dominates. Do not use it while the camera tracks a moving subject.
+* `tools/ghost_looks.mjs` + `tools/ghost_audit.py` audit a finished film: optical flow times `shutter / K`, ranked by how much edge-bearing picture shows a
+  gap above 5 px (`node tools/ghost_looks.mjs --story pickles > looks.json; python3 tools/ghost_audit.py film.mp4 looks.json --sheet worst.jpg`).
+  `window.renderFrame(0, {shot, lt, noReturn: true, adaptOnly: true})` returns the decision (K, shutter, fill, D) for one frame without rendering.
 
 Measured on 4 CPU cores, no GPU, 1080x1920: **about 2.4 s per frame with 1 sub-frame, about 5.9 s with 3** (the grass and the
 4096 shadow map dominate; the post passes are cheap). A 60 s film at 30 fps is therefore about 1.2 h (K=1) to 3 h (K=3) on one core; `tools/render_parallel.sh` splits it over all cores (the 6.4 s demo, 192 frames, K=3, took 5 min on 4 cores, so a 60 s film is about 50 min).
