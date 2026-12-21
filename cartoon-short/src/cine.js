@@ -13,7 +13,17 @@
 import * as THREE from 'three';
 
 const VS = /* glsl */`out vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
-const HEAD = /* glsl */`precision highp float; in vec2 vUv; out vec4 outColor;`;
+// The HDR buffers are half float (max 65504). A glossy highlight under a strong spot (gold trophy, glass) can
+// overflow that to Inf, and a single Inf pixel turns into NaN in the bloom pyramid and then spreads into a big black
+// block (frame 344 of the Pickles film, only visible at 1080p with K=12 sub-frames). So every read of an HDR buffer
+// goes through safe(): NaN -> 0, anything beyond +-HDRMAX is limited. 1000 is far above anything the grade can show
+// (the tonemap is white long before that, and the bloom's Karis average is flat beyond ~50), so nothing visible changes.
+const HEAD = /* glsl */`precision highp float; in vec2 vUv; out vec4 outColor;
+const float HDRMAX = 1000.0;
+vec3 safe(vec3 c){
+  bvec3 nan = greaterThan(floatBitsToUint(c) & uvec3(0x7FFFFFFFu), uvec3(0x7F800000u));
+  return mix(clamp(c, vec3(-HDRMAX), vec3(HDRMAX)), vec3(0.0), nan);
+}`;
 const COMMON = /* glsl */`
 uniform float near; uniform float far;
 float linDepth(float d){ float z = d * 2.0 - 1.0; return 2.0 * near * far / (far + near - z * (far - near)); }
@@ -78,7 +88,7 @@ void main(){
     uv += dv;
     if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) break;
     float sky = step(0.99999, texture(tDepth, uv).r);
-    vec3 c = texture(tScene, uv).rgb;
+    vec3 c = safe(texture(tScene, uv).rgb);
     acc += c * sky * max(0.0, luma(c) - thresh) / max(luma(c), 1e-3) * w;
     w *= decay;
   }
@@ -93,7 +103,7 @@ uniform float mbCenter; uniform float mbMax; uniform float mbTaps;
 uniform float aoStrength; uniform vec3 rayColor; uniform float rayStrength;
 void main(){
   float d = texture(tDepth, vUv).r;
-  vec3 col = texture(tScene, vUv).rgb;
+  vec3 col = safe(texture(tScene, vUv).rgb);
   if (mb > 0.0) {
     vec4 w = invViewProj * vec4(vUv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0); w /= w.w;
     vec4 pc = prevViewProj * w;
@@ -106,7 +116,7 @@ void main(){
       vec3 acc = vec3(0.0); float jit = ign(gl_FragCoord.xy);
       for (int i = 0; i < 24; i++) {
         if (i >= n) break;
-        acc += texture(tScene, vUv + vel * ((float(i) + jit) / float(n) - mbCenter)).rgb;
+        acc += safe(texture(tScene, vUv + vel * ((float(i) + jit) / float(n) - mbCenter)).rgb);
       }
       col = acc / float(n);
     }
@@ -174,7 +184,7 @@ void main(){
 const BDOWN_FS = HEAD + /* glsl */`
 uniform sampler2D tSrc; uniform vec2 texel; uniform float first; uniform float threshold; uniform float knee;
 float lum(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
-vec3 T(vec2 o){ return texture(tSrc, vUv + o * texel).rgb; }
+vec3 T(vec2 o){ return safe(texture(tSrc, vUv + o * texel).rgb); }
 vec3 prefilter(vec3 c){
   float br = max(c.r, max(c.g, c.b));
   float rq = clamp(br - threshold + knee, 0.0, 2.0 * knee); rq = rq * rq / (4.0 * knee + 1e-4);
@@ -241,7 +251,21 @@ vec3 sceneAt(vec2 uv){
 void main(){
   vec2 q = vUv - 0.5;
   vec3 col;
-  if (dbg > 0.5) {   // look-dev views: 1 scene, 2 AO, 3 depth, 4 bloom
+  if (dbg > 5.5) {   // 6: circle of confusion in pixels, from the depth of the LAST sub-frame (what the DOF and the sharp/blur mix use). red = behind the focus plane, blue = in front, brightness = size
+    float dd = linDepth(texture(tDepth, vUv).r);
+    float far_ = max(0.0, (dd - focus) / dd) * aperture, near_ = max(0.0, (focus - dd) / focus) * aperture * max(nearBlur, 0.0);
+    float cc = min(maxCoc, far_ + near_);
+    float mixk = smoothstep(0.6, 2.5, coc(dd));
+    outColor = vec4(far_ >= near_ ? vec3(cc / maxCoc * 4.0, 0.0, 0.0) + vec3(mixk * 0.0) : vec3(0.0, 0.0, cc / maxCoc * 4.0), 1.0); return;
+  }
+  if (dbg > 4.5) {   // 5: pre-pass output health. magenta = NaN/Inf, yellow = above 1000, cyan = above 60 (these three are what poisons the bloom chain)
+    vec3 d = texture(tSharp, vUv).rgb;
+    uvec3 b = floatBitsToUint(d) & uvec3(0x7F800000u);
+    bool bad = any(equal(b, uvec3(0x7F800000u)));
+    float m = max(d.r, max(d.g, d.b));
+    outColor = vec4(bad ? vec3(1.0, 0.0, 1.0) : m > 1000.0 ? vec3(1.0, 1.0, 0.0) : m > 60.0 ? vec3(0.0, 1.0, 1.0) : toSRGB(d / (1.0 + d)) * 0.5, 1.0); return;
+  }
+  if (dbg > 0.5) {   // look-dev views: 1 scene, 2 AO, 3 depth, 4 bloom, 5 non-finite pixels
     vec3 d = dbg < 1.5 ? texture(tSharp, vUv).rgb : dbg < 2.5 ? texture(tAO, vUv).rgb : dbg < 3.5 ? vec3(pow(texture(tDepth, vUv).r, 40.0)) : texture(tBloom, vUv).rgb;
     outColor = vec4(toSRGB(d / (1.0 + d)), 1.0); return;
   }
@@ -266,7 +290,7 @@ void main(){
   outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
 
-const ACCUM_FS = HEAD + /* glsl */`uniform sampler2D tSrc; uniform float weight; void main(){ outColor = vec4(texture(tSrc, vUv).rgb * weight, 1.0); }`;
+const ACCUM_FS = HEAD + /* glsl */`uniform sampler2D tSrc; uniform float weight; void main(){ outColor = vec4(safe(texture(tSrc, vUv).rgb) * weight, 1.0); }`;
 
 function quad(fs, uniforms, extra = {}) {
   const m = new THREE.ShaderMaterial(Object.assign({ vertexShader: VS, fragmentShader: fs, uniforms, glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false }, extra));

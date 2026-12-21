@@ -43,7 +43,11 @@ Brazil's cup was stolen in 1983 and has never been found. Pickles found England'
 ## Upload settings
 - **Category:** Education
 - **Subtitles:** upload `the_dog_that_found_the_world_cup.en.srt` under Subtitles. YouTube reads captions for search, so this helps people find the video.
-- **Thumbnail frame:** see the note at the bottom (chosen from the finished render).
+- **Cover image:** three caption-free 1080x1920 stills are in `covers/` (rendered crisp, no motion blur, about 0.6-0.7 MB each, so well under YouTube's 2 MB limit). Pick one in Studio: use the frame picker, or upload it if Studio offers a custom thumbnail for Shorts on your account.
+  - `cover_dog.jpg` (best): Pickles face-on with big eyes and an open mouth, the character the title is about. A face is the easiest thing for a viewer to read in a small tile.
+  - `cover_trophy.jpg`: the trophy alone on a red plinth in the dark, the same image the film opens on. Strong if you want the cover to say "World Cup" first.
+  - `cover_reveal.jpg`: the celebratory moment (trophy held up in a burst of sparkles). Colourful, but his face is half hidden by his arms.
+  I cannot know in advance which one gets more clicks; `cover_dog` is my pick only because a face reads best in a small tile.
 - **File name:** rename the file to `pickles-the-dog-found-stolen-world-cup-1966.mp4` before uploading.
 - **Audience:** choose honestly. If your channel is for teens and adults, pick "No, it's not made for kids". "Made for kids" turns off comments and notifications.
 - **Timing:** 2026 was the 60th anniversary of the theft and a World Cup year, so the story is topical; press ran it that June. That is a reason to publish soon, not a promise of views.

@@ -133,14 +133,14 @@ It is still three.js on a software GPU (SwiftShader), so the target is stylised 
 
 | Piece | File | What it does |
 | --- | --- | --- |
-| Renderer | `src/cine.js` | HDR (RGBA16F) 4x MSAA scene, optional sub-frame accumulation (real motion blur + AA), half-res ambient occlusion with a bilateral blur, god rays toward the sun, camera-reprojection motion blur, bokeh depth of field (near and far, highlight weighted), 5-level bloom, ACES / neutral tone map, lift-gamma-gain, split toning, chromatic aberration, vignette, grain, dither |
+| Renderer | `src/cine.js` | HDR (RGBA16F, every read goes through `safe()`: NaN to 0, limited to +-1000, so one Inf pixel cannot poison the bloom pyramid) 4x MSAA scene, optional sub-frame accumulation (real motion blur + AA), half-res ambient occlusion with a bilateral blur, god rays toward the sun, camera-reprojection motion blur, bokeh depth of field (near and far, highlight weighted), 5-level bloom, ACES / neutral tone map, lift-gamma-gain, split toning, chromatic aberration, vignette, grain, dither |
 | World kit | `src/cine_kit.js` | procedural HDR sky (5-stop golden-hour gradient, clouds, sun) that also feeds image-based lighting, sun + fill lights, wind-blown instanced grass with backlit translucency and a clearing, acacia trees, hazy ridge layers (atmospheric perspective), dust motes, `softShade()` wrap/SSS patch |
 | Characters | `src/cine_chars.js` | `Toon`: a vinyl-toy figure with PBR skin / cloth / leather, glossy eyes with lids, brows, a smiling / open mouth, hat, binoculars on a strap, analytic two-bone IK for arms and legs, a procedural walk, breathing and head noise |
 | Demo | `stories/cine-lab` | the 6.4 s "scout" shot: walk in, binoculars, a fright, a hat tip. `audio.py` scores it |
 
 Per-shot `look` knobs: `focus, aperture, maxCoc, nearBlur, bokeh, exposure, contrast, saturation, motionBlur, subframes, shutter, mbFill, adaptive,
 ao{radius,intensity,strength}, rays{strength,color}, bloom{strength,threshold}, tonemap, vignette, grain, ca, lift, gamma, gain,
-shadowTint, highTint, fade, debug (1 scene, 2 AO, 3 depth, 4 bloom)`. `look.focus` can be set from `update()` every frame: the demo
+shadowTint, highTint, fade, debug (1 scene, 2 AO, 3 depth, 4 bloom, 5 non-finite pixels: magenta NaN/Inf, yellow >1000, cyan >60, 6 circle of confusion)`. `look.focus` can be set from `update()` every frame: the demo
 auto-focuses on the actor.
 
 ### Motion blur: sub-frames, gap-fill and `adaptive`
@@ -148,13 +148,16 @@ auto-focuses on the actor.
 `subframes` (K) renders K moments inside the shutter (`shutter` = fraction of a frame, 0.5 = a 180-degree shutter) and averages them in HDR. That gives
 real object motion blur plus anti-aliasing, but the copies must sit only a few pixels apart (`speed * shutter / K <= 4 px`) or they show as steps.
 
-* `adaptive: { gap: 4, kmax: 12, camGap: 70, minShutter: 0.25 }` (on by default in `stories/pickles`): per frame `src/adaptive.js` measures the on-screen
-  speed of the visible meshes (object-only, camera-only and both) and sets K from it, so a still frame costs 2-3 renders and a whip-pan or a flung arm gets up to
-  `kmax`. If K would pass `kmax` the shutter is shortened instead. `?ov=adaptive:0` turns it off for a comparison still.
+* `adaptive: { gap: 4, kmax: 12, camGap: 70, minShutter: 0.15 }` (on by default in `stories/pickles`): per frame `src/adaptive.js` measures the on-screen
+  speed of the visible meshes, each instance of an `InstancedMesh` and a lattice on big surfaces (object-only, camera-only and both) and sets K from it, so a still
+  frame costs 2-3 renders and a whip-pan or a flung arm gets up to `kmax`. If K would pass `kmax` the shutter is shortened instead (down to `minShutter`).
+  `camGap` is the largest camera-only gap that the gap-fill is trusted to weld: the default suits banners and whip-pans, a close curved face wants about 3.5.
+  `?ov=adaptive:0` turns it off for a comparison still.
 * `mbFill: 1`: a centred camera-reprojection blur as long as the gap between sub-frames, applied to the K-averaged image. It welds the copies of a camera-only move
   (whip-pan, push-in) into one streak. `adaptive` switches it on by itself when the camera dominates. Do not use it while the camera tracks a moving subject.
 * `tools/ghost_looks.mjs` + `tools/ghost_audit.py` audit a finished film: optical flow times `shutter / K`, ranked by how much edge-bearing picture shows a
-  gap above 5 px (`node tools/ghost_looks.mjs --story pickles > looks.json; python3 tools/ghost_audit.py film.mp4 looks.json --sheet worst.jpg`).
+  gap above 5 px (`node tools/ghost_looks.mjs --story pickles > looks.json; python3 tools/ghost_audit.py film.mp4 looks.json --cache flow.npz --json all.json --sheet worst.jpg`).
+  `--cache` keeps the film's optical flow so another `looks.json` can be scored in seconds; `ghost_looks.mjs --only shot --debug` lists which meshes the estimator kept or dropped.
   `window.renderFrame(0, {shot, lt, noReturn: true, adaptOnly: true})` returns the decision (K, shutter, fill, D) for one frame without rendering.
 
 Measured on 4 CPU cores, no GPU, 1080x1920: **about 2.4 s per frame with 1 sub-frame, about 5.9 s with 3** (the grass and the
@@ -171,7 +174,9 @@ python3 tools/master.py mix.wav mix14.wav --lufs -14 --tp -1.5
 ## Checks before upload
 
 ```bash
-bash tools/qa.sh output/<film>.mp4 stories/<name>/assets/timing.json   # streams, black frames, freezes, loudness, Whisper WER, contact sheets
+bash tools/qa.sh output/<film>.mp4 stories/<name>/assets/timing.json   # streams, black frames, freezes, one-frame black blocks, loudness, Whisper WER, contact sheets
+python3 tools/blackpop_scan.py output/<film>.mp4   # on its own: a block that is black in one frame and bright in both neighbours (NaN blots)
+node tools/still.mjs out --story <name> --nocap --q 0.97 --param "ov=adaptive:0,subframes:16,shutter:0.02,motionBlur:0" --shot name:lt   # crisp caption-free cover still
 python3 tools/asr_check.py stories/<name>/assets/vo.wav stories/<name>/assets/timing.json   # the dry voice's WER, for comparison
 ```
 

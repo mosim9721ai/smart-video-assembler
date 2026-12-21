@@ -2,6 +2,7 @@
 # Checks on a Short, or on a silent preview straight from render.mjs:
 #   bash tools/qa.sh output/<film>.mp4 [stories/<name>/assets/timing.json] [outdir]
 # Prints the streams, black frames, freezes over 0.6 s (only the 1.4 s end hold should show),
+# one-frame black blocks (blackpop_scan.py: NaN/Inf blots from the bloom pyramid),
 # loudness (target -14 LUFS, true peak at most -1.5 dBTP) and the Whisper word error rate, and
 # writes contact sheets to <outdir>/sheet_NN.jpg: one frame per second, left to right, top to bottom.
 # Loudness and Whisper are skipped when the file has no audio; Whisper also needs the timing file.
@@ -15,6 +16,8 @@ echo "== black frames"
 ffmpeg -hide_banner -i "$V" -vf blackdetect=d=0.1:pix_th=0.08 -an -f null - 2>&1 | grep -o "black_start.*" || echo "none"
 echo "== freezes over 0.6 s"
 ffmpeg -hide_banner -i "$V" -vf freezedetect=n=0.002:d=0.6 -an -f null - 2>&1 | grep -o "freeze_start: [0-9.]*\|freeze_duration: [0-9.]*" | paste - - || echo "none"
+echo "== one-frame black blocks (every frame; a 1 fps sheet can miss them)"
+python3 "$HERE/blackpop_scan.py" "$V" | sed 's/^/  /' || true
 if [ -n "$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$V")" ]; then
   echo "== loudness"
   ffmpeg -hide_banner -i "$V" -vn -af ebur128=peak=true -f null - 2>&1 | grep -A20 Summary | grep -E "I:|Peak:"
