@@ -167,7 +167,7 @@ export class Toon {
     } else if (o.hatType === 'bobby') {                                                // custodian helmet
       const hm = M(o.hat, { rough: 0.34, cc: 0.8, wrap: 0.15, sss: 0.05 }); hm.side = THREE.DoubleSide;
       lathe([[0.0, 0.29], [0.035, 0.285], [0.08, 0.268], [0.125, 0.232], [0.16, 0.175], [0.186, 0.105], [0.2, 0.045], [0.208, 0.004], [0.228, -0.01], [0.24, -0.022], [0.234, -0.03], [0.206, -0.016], [0.0, -0.012]], hm);
-      add(this.hatG, new THREE.CapsuleGeometry(0.011, 0.26, 4, 8), hm, [0, 0.285, 0]).rotation.x = Math.PI / 2;
+      add(this.hatG, new THREE.CylinderGeometry(0.052, 0.062, 0.016, 20), this.mat.metal, [0, 0.288, 0]);
       add(this.hatG, new THREE.SphereGeometry(0.026, 16, 12), this.mat.metal, [0, 0.312, 0.0]);
       const bd = add(this.hatG, new THREE.CylinderGeometry(0.04, 0.04, 0.01, 8), this.mat.metal, [0, 0.085, 0.188]); bd.rotation.x = Math.PI / 2 - 0.3;
       add(this.hatG, new THREE.SphereGeometry(0.014, 12, 8), this.mat.band, [0, 0.087, 0.196]);

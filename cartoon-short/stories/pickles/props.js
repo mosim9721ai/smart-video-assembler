@@ -85,12 +85,17 @@ export function makeParcel() {
   g.userData.body = b; return g;
 }
 export function makeMoneyBag() {
-  const g = new THREE.Group(), cloth = soft('#8a6a3c', { roughness: 0.95 }, { wrap: 0.4 });
-  g.add(sph(0.21, cloth, [0, 0.19, 0], [1, 0.95, 0.92])); g.add(cyl(0.06, 0.085, 0.1, cloth, [0, 0.38, 0], 16));
-  g.add(mesh(new THREE.CylinderGeometry(0.13, 0.06, 0.12, 16, 1, true), soft('#8a6a3c', { roughness: 0.95, side: THREE.DoubleSide }, { wrap: 0.4 }), [0, 0.48, 0]));   // flared, floppy mouth
-  g.add(mesh(new THREE.TorusGeometry(0.068, 0.014, 6, 16), std('#5a4020'), [0, 0.4, 0], [Math.PI / 2, 0, 0]));
-  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#2a1a08'; x.font = 'bold 90px serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('\u00a3', 64, 70);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const dec = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.2), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.9 })); dec.position.set(0, 0.2, 0.185); g.add(dec);
+  const g = new THREE.Group();
+  const weave = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#a98250'; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 256; i += 4) { x.fillStyle = `rgba(70,44,14,${0.12 + 0.1 * ((i / 4) % 3) / 2})`; x.fillRect(i, 0, 2, 256); x.fillRect(0, i, 256, 2); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); t.anisotropy = 4; return t; })();
+  const cloth = soft('#ffffff', { map: weave, roughness: 0.96 }, { wrap: 0.4 });
+  const prof = [[0.0, 0.0], [0.14, 0.008], [0.225, 0.07], [0.255, 0.17], [0.225, 0.28], [0.15, 0.37], [0.085, 0.425], [0.058, 0.455]].map(([r, y]) => new THREE.Vector2(r, y));
+  g.add(mesh(new THREE.LatheGeometry(prof, 28), cloth));                                                                        // squat sack, wide at the bottom, gathered at the neck
+  const mouth = mesh(new THREE.CylinderGeometry(0.115, 0.058, 0.11, 16, 1, true), soft('#ffffff', { map: weave, roughness: 0.96, side: THREE.DoubleSide }, { wrap: 0.4 }), [0.025, 0.505, 0]);
+  mouth.rotation.z = -0.38; g.add(mouth);                                                                                        // the floppy, tilted top
+  g.add(mesh(new THREE.TorusGeometry(0.062, 0.016, 6, 16), std('#4a3418'), [0, 0.452, 0], [Math.PI / 2, 0, 0]));                 // the string round the neck
+  g.add(sph(0.022, std('#4a3418'), [0.06, 0.445, 0.03]), sph(0.019, std('#4a3418'), [0.075, 0.43, 0.0]));                         // knot
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.fillStyle = '#2a1a08'; x.font = 'bold 96px serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('\u00a3', 64, 70);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const dec = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.17), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.9 })); dec.position.set(0, 0.18, 0.252); g.add(dec);
   return g;
 }
 

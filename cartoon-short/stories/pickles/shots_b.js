@@ -28,7 +28,7 @@ export function shotsB() {
   const out = [];
 
   // ---------------------------------------------------------------- 10 "...and arrested the man who came to collect."
-  out.push(shot('arrest', 21.84, 24.02, LOOK({ focus: 6, aperture: 5, maxCoc: 20, subframes: 3, shutter: 0.55, exposure: 0.04 }), {
+  out.push(shot('arrest', 21.84, 24.02, LOOK({ focus: 6, aperture: 5, maxCoc: 20, subframes: 6, shutter: 0.4, exposure: 0.04 }), {
     init(ctx) {
       parkSetup(this, ctx);
       this.dA = toon('detective'); this.dB = toon('detective2'); this.gb = toon('gobetween'); [this.dA, this.dB, this.gb].forEach(t => this.add(t.group));
@@ -44,7 +44,7 @@ export function shotsB() {
         const x = gx(t), turn = ss(0.5, 0.78, t), eng = ss(0.62, 0.8, t), down = ss(0.98, 1.12, t), walk = 1 - ss(tStop - 0.04, tStop + 0.06, t);
         place(G, x, 0, gz, lerp(-Math.PI / 2 + 0.1, -0.12, turn));
         G.pose({ t, walk, phase: walkPhase(1.1 * Math.min(t, tStop), 0.22), stride: 0.22, lean: 0.05,
-          look: t < 0.5 ? V(x - 3, 1.5, gz + 3 * Math.sin(t * 4)) : mix(V(-1.0, 1.6, -1.2), V(1.0, 1.6, -1.2), ss(0.62, 0.74, t)),
+          look: t < 0.5 ? V(x - 3, 1.5, gz + 3 * Math.sin(t * 4)) : mix(V(-1.0, 1.6, -1.2), V(1.0, 1.6, -1.2), ss(0.6, 0.84, t)),
           brow: 0.5 * ss(0.5, 0.6, t), open: 0.9 * ss(0.52, 0.62, t) * (1 - ss(1.1, 1.3, t)), smile: -0.2 - 0.4 * ss(1.1, 1.4, t), squash: -0.12 * pulse(t, 0.58, 0.14), blink: blinks(t, 0.3), headPitch: 0.35 * ss(1.25, 1.6, t),
           handL: { pos: mix(V(0.36, 1.55, 0.16), V(0.07, 0.98, 0.34), down), pole: V(0.9, -0.3, -0.1) }, handLk: eng,
           handR: { pos: mix(V(-0.36, 1.55, 0.16), V(-0.07, 0.98, 0.34), down), pole: V(-0.9, -0.3, -0.1) }, handRk: eng });
@@ -197,12 +197,12 @@ export function shotsB() {
   }));
 
   // ---------------------------------------------------------------- 16 "...a parcel wrapped in newspaper."  (profile close-up: he creeps up, nose bumps the parcel, a paw scratches, then he looks up at the lens and barks)
-  out.push(shot('parcel', 34.70, 36.38, LOOK({ focus: 2.15, aperture: 4, maxCoc: 18, subframes: 8, shutter: 0.4, exposure: 0.05, bloom: { strength: 0.16, threshold: 1.2 } }), {
+  out.push(shot('parcel', 34.70, 36.38, LOOK({ focus: 2.15, aperture: 4, maxCoc: 18, subframes: 8, shutter: 0.25, exposure: 0.05, bloom: { strength: 0.16, threshold: 1.2 } }), {
     init(ctx) { this.env = ctx.env = suburb(ctx); this.D = new Dog(); this.par = this.add(P.makeParcel()); this.add(this.D.group); },
     update(lt, ctx) {
       const c = ctx.camera, D = this.D, par = this.par, k = lt / 1.68, dz = -3.1;
       // beats: creep forward 0-0.35, nose bumps at 0.42 0.68 0.94, a paw scratch 1.0-1.3, the head lifts 1.1-1.42 (slow enough to blur cleanly), the bark at 1.52
-      const nudge = Math.max(pulse(lt, 0.42, 0.09), pulse(lt, 0.68, 0.09), pulse(lt, 0.94, 0.09)), scratch = bump(lt, 1.0, 1.3) * Math.abs(Math.sin(lt * 20)), bark = pulse(lt, 1.52, 0.09), up = ss(1.1, 1.42, lt);
+      const nudge = Math.max(pulse(lt, 0.42, 0.09), pulse(lt, 0.68, 0.09), pulse(lt, 0.94, 0.09)), scratch = bump(lt, 1.0, 1.3) * Math.abs(Math.sin(lt * 20)), bark = pulse(lt, 1.52, 0.09), up = ss(1.0, 1.5, lt);
       const cr = ss(0, 0.35, lt), xd = lerp(XP + 0.97, XP + 0.78, cr) - 0.02 * nudge;
       par.position.set(XP - 0.035 * nudge, 0, ZP); par.rotation.set(0, 0.05 * nudge, 0.07 * nudge * (lt < 1.05 ? 1 : 0));
       place(D, xd, 0, dz, -Math.PI / 2 + 0.7 * up);
@@ -266,7 +266,7 @@ export function shotsB() {
   out.push(shot('england', 39.90, 41.43, LOOK({ focus: 6, aperture: 3.5, maxCoc: 18, subframes: 3, exposure: 0.06, bloom: { strength: 0.18, threshold: 1.2 }, rays: { strength: 0.12, color: '#ffe0b0' } }), {
     init(ctx) {
       this.env = ctx.env = wembley(ctx); this.cap = toon('england', { hair: '#c8a050' }); this.m1 = toon('england', { hair: '#2a1a12', skin: '#d9a47e' }); this.m2 = toon('england', { hair: '#6a4a2a' });
-      [this.cap, this.m1, this.m2].forEach(t => this.add(t.group)); this.tro = this.add(P.makeTrophy(0.95)); this.sp = B.makeSparkles(120, { color: '#ffe2a0', size: 0.18, life: 1.0, speed: [1, 4.5], gravity: 0.5 }); this.add(this.sp.points);
+      [this.cap, this.m1, this.m2].forEach(t => this.add(t.group)); this.tro = this.add(P.makeTrophy(1.3)); this.sp = B.makeSparkles(120, { color: '#ffe2a0', size: 0.18, life: 1.0, speed: [1, 4.5], gravity: 0.5 }); this.add(this.sp.points);
     },
     update(lt, ctx) {
       const c = ctx.camera, k = lt / 1.53, y0 = 1.2, z0 = -22.0, tWon = 1.14, raise = easeInOut(ss(0.75, 1.15, lt)), cheer = ss(1.0, 1.2, lt);

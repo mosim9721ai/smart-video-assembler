@@ -176,8 +176,8 @@ export function shotsA() {
       T.pose({ t: lt, sit: 1, lean: 0.05 - 0.1 * shock + 0.05 * settle, look: shock > 0.2 ? V(0.4, 1.4, -1.2) : V(0, 1.0, -3.7), headPitch: 0.12 * (1 - shock), blink: blinks(lt, 0.4, 1.3, 2.2), brow: 0.15 + 0.95 * shock - 0.6 * settle, open: 0.9 * shock * (1 - settle * 0.5), smile: -0.2 * shock, squash: -0.14 * pulse(lt, 1.7, 0.2),
         handL: arm(T, lh, V(0.8, -0.3, 0.1)), handLk: 1, handR: arm(T, rh, V(-0.8, -0.3, 0.1)), handRk: 1 });
       this.envl.visible = showEnv > 0.02; this.envl.position.set(0, 1.0, -3.72); this.envl.rotation.set(-0.6, 0, 0.08); this.envl.scale.setScalar(0.5 + 0.5 * showEnv);
-      this.letter.visible = pull > 0.02; this.letter.position.set(0, hp.y + 0.03, hp.z + 0.02); this.letter.rotation.set(-0.7 - 0.1 * shock, 0, 0.02 * Math.sin(lt * 9) * shock); this.letter.scale.setScalar(lerp(0.4, 1, easeOut(pull)));
-      aim(c, V(lerp(0.5, 0.1, k), lerp(1.5, 1.42, k), lerp(-1.1, -1.9, k)).add(hand(lt, 0.005)), V(0, 1.22, -4.0), lerp(36, 30, k));
+      this.letter.visible = pull > 0.02; this.letter.position.set(0, hp.y + 0.085, hp.z + 0.02); this.letter.rotation.set(-0.7 - 0.1 * shock, 0, 0.02 * Math.sin(lt * 9) * shock); this.letter.scale.setScalar(lerp(0.4, 1, easeOut(pull)));
+      aim(c, V(lerp(0.5, 0.1, k), lerp(1.5, 1.42, k), lerp(-1.1, -1.9, k)).add(hand(lt, 0.005)), V(0, 1.06, -4.0), lerp(36, 30, k));
       this.look.focus = c.position.distanceTo(V(0, 1.3, -4.1));
     },
     teardown() { this.env.deskLamp.intensity = 20; },
