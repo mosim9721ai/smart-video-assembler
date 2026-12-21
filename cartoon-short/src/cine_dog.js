@@ -65,10 +65,10 @@ export class Dog {
     this.eyes = [1, -1].map(side => {
       const e = new THREE.Group(); e.position.set(0.058 * side, 0.028, 0.1); head.add(e);
       ball(e, this.mat.eyeW, 0.036, [0, 0, 0], [1, 1.05, 0.72]);
-      ball(e, this.mat.iris, 0.027, [0, 0, 0.012], [1, 1.02, 0.5]);
-      ball(e, this.mat.eye, 0.0165, [0, 0, 0.0185], [1, 1.02, 0.45]);
-      const gl = ball(e, this.mat.glint, 0.0105, [-0.009 * side, 0.012, 0.027]); gl.castShadow = false;
-      ball(e, this.mat.glint, 0.0048, [0.01 * side, -0.01, 0.025]).castShadow = false;
+      ball(e, this.mat.iris, 0.027, [0, 0, 0.021], [1, 1.02, 0.5]);
+      ball(e, this.mat.eye, 0.0165, [0, 0, 0.0285], [1, 1.02, 0.45]);
+      const gl = ball(e, this.mat.glint, 0.0105, [-0.009 * side, 0.012, 0.036]); gl.castShadow = false;
+      ball(e, this.mat.glint, 0.0048, [0.01 * side, -0.01, 0.034]).castShadow = false;
       const lid = add(e, new THREE.SphereGeometry(0.0385, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), this.mat.black); lid.material = this.mat.black; lid.scale.set(1, 1.05, 0.78);
       const brow = ball(head, new THREE.MeshStandardMaterial({ color: '#c28a4a', roughness: 0.8 }), 0.014, [0.058 * side, 0.074, 0.106], [1.5, 0.8, 0.8]);
       return { side, e, lid, brow };
@@ -111,11 +111,11 @@ export class Dog {
       const G = gait(p.phase + off, A, lift, 0.55);
       const rest = V(0.092 * side, 0.036, front ? 0.18 : -0.2);
       let tgt = rest.clone(); tgt.z += w * G.z * (front ? 1 : 1); tgt.y += w * G.y;
-      if (p.paw && leg === this.legs[0]) tgt.lerp(p.paw, p.pawK);     // a raised front paw (wave)
       if (sit > 0) {                                                // sitting: hind paws fold under the hips, front legs stay straight
         const sitRest = front ? V(0.088 * side, 0.032, 0.2) : V(0.12 * side, 0.032, -0.02);
         tgt.lerp(sitRest, sit);
       }
+      if (p.paw && leg === this.legs[0]) tgt.lerp(p.paw, p.pawK);     // a raised front paw (wave), applied last so it works while sitting too
       const r = ik2(root, tgt, 0.17, 0.19, front ? V(0, 0.2, -1) : V(0, 0.1, 1));
       leg.jt.position.copy(root); place(leg.up, root, r.mid); place(leg.lo, r.mid, r.end);
       leg.paw.position.set(r.end.x, Math.max(0.034, r.end.y - 0.004), r.end.z + 0.026);
@@ -123,7 +123,7 @@ export class Dog {
     // --- neck and head: sniffing lowers the nose to the ground and twitches it
     const shoulder = B(0, 0.12, 0.46), nodY = Math.sin(t * 17) * 0.012 * p.sniff, nodZ = Math.sin(t * 13 + 1) * 0.01 * p.sniff;
     const headRest = B(0, lerp(0.2, 0.22, sit) + 0.0, 0.67).add(V(0, bobY * 0.0, 0));
-    const down = ss(0, 1, p.headDown);
+    const down = ss(0, 1, Math.min(p.headDown, 0.66));   // past ~0.66 the nose would go through the pavement
     const hp = headRest.clone().lerp(V(0, 0.13, shoulder.z + 0.2), down); hp.y += nodY; hp.z += nodZ;
     hp.y += w * 0.01 * Math.sin(4 * Math.PI * p.phase);
     let yaw = 0, pit = 0;

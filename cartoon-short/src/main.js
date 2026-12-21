@@ -5,6 +5,7 @@ import { CinePipeline } from './cine.js';
 import { drawCaption, buildCaptionGroups, setCaptionStyle } from './captions.js';
 
 const params = new URLSearchParams(location.search);
+const OV = params.get('ov') ? Object.fromEntries(params.get('ov').split(',').map(s => { const [k, v] = s.split(':'); return [k, +v]; })) : null;
 // which film to play: the original lives in src/ + assets/, later ones in stories/<name>/
 const STORY = params.get('story') || 'great-stink';
 const STORY_SHOTS = STORY === 'great-stink' ? './shots.js' : `/stories/${STORY}/shots.js`;
@@ -77,6 +78,7 @@ window.renderFrame = (f, opts = {}) => {
   // one state of the world at local time lt (a pure function of time, so it can be sampled at any sub-frame)
   const stateAt = (lt_, t_) => {
     s.update(lt_, s.ctx);
+    if (window.__camOv) { const o = window.__camOv; camera.position.set(...o.p); camera.up.set(0, 1, 0); camera.lookAt(...o.t); camera.fov = o.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); s.look.focus = o.focus ?? camera.position.distanceTo(new THREE.Vector3(...o.t)); }   // debug only: tools/camgrid.mjs
     env.tick(t_);
     const look = Object.assign({}, s.look, s.ctx.lookOverride || {});
     // camera life shared by every shot: a slow push-in, a soft settle right after each cut
@@ -91,6 +93,7 @@ window.renderFrame = (f, opts = {}) => {
       camera.updateMatrixWorld();
       look.focus = Math.max(0.3, fd - push + settle);
     }
+    if (OV) Object.assign(look, OV);   // debug only: ?ov=subframes:1,maxCoc:0 overrides look values for stills
     return look;
   };
   let look = stateAt(lt, t);

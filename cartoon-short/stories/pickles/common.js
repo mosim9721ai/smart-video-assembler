@@ -97,3 +97,15 @@ export const faceYaw = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
 export const fovW = (width, dist) => 2 * Math.atan(width / (2 * dist) / 0.5625) * 180 / Math.PI;
 /** smooth 0..1..0 bump between a and b */
 export const bump = (lt, a, b) => ss(a, (a + b) / 2, lt) * (1 - ss((a + b) / 2, b, lt));
+
+/** dog gait phase for a distance walked: one cycle covers 2A/0.55 metres (A = stride amplitude, 0.1 walk .. 0.17 run) */
+export const dogPhase = (dist, run = 0.5) => dist * 0.55 / (2 * lerp(0.1, 0.17, run));
+
+/** trapezoid distance profile 0..1 (accelerate for a, cruise, brake for d): a run that starts and stops without foot slide */
+export const trap = (u, a = 0.15, d = 0.25) => { u = clamp01(u); const v = 1 / (1 - a / 2 - d / 2); if (u < a) return v * u * u / (2 * a); if (u < 1 - d) return v * (a / 2 + (u - a)); const w = 1 - u; return 1 - v * w * w / (2 * d); };
+
+/** a hat "take": lifts the hat `up` metres off the head and tips it by `tilt` radians (call after pose()) */
+export function hatPop(T, up = 0, tilt = 0) {
+  const g = T.hatG; if (!g) return; if (!g.userData.rest) g.userData.rest = { p: g.position.clone(), r: g.rotation.clone() };
+  const r = g.userData.rest; g.position.set(r.p.x, r.p.y + up, r.p.z); g.rotation.set(r.r.x + tilt * 0.5, r.r.y, r.r.z + tilt);
+}
