@@ -116,7 +116,7 @@ export function shotsB() {
   }));
 
   // ---------------------------------------------------------------- 12 "A week went by. Still nothing."  (calendar pages fly, then the silent phone)
-  out.push(shot('calendar', 25.72, 27.83, LOOK({ focus: 1.0, aperture: 4.5, maxCoc: 22, subframes: 4, shutter: 0.6, exposure: -0.05, bloom: { strength: 0.16, threshold: 1.2 }, vignette: 0.38 }), {
+  out.push(shot('calendar', 25.72, 27.83, LOOK({ focus: 1.0, aperture: 4.5, maxCoc: 22, subframes: 4, shutter: 0.6, mbFill: 1, exposure: -0.05, bloom: { strength: 0.16, threshold: 1.2 }, vignette: 0.38 }), {
     init(ctx) {
       this.env = ctx.env = office(ctx); const e = this.env; e.deskLamp.intensity = 14;
       this.T = toon('official'); this.add(this.T.group); this.cal = this.add(P.makeCalendar(DAYS)); this.cal.position.set(-0.12, 0.805, -3.3);
@@ -215,7 +215,7 @@ export function shotsB() {
   }));
 
   // ---------------------------------------------------------------- 17 "Corbett tore it open... and there it was."  (waist-up: he rips the paper off, scraps burst, warm light blooms on his face, he gasps)
-  out.push(shot('tear', 36.38, 38.30, LOOK({ focus: 2.1, aperture: 4.5, maxCoc: 20, subframes: 4, shutter: 0.5, exposure: 0.0, bloom: { strength: 0.2, threshold: 1.15 } }), {
+  out.push(shot('tear', 36.38, 38.30, LOOK({ focus: 2.1, aperture: 4.5, maxCoc: 20, subframes: 8, shutter: 0.4, exposure: 0.0, bloom: { strength: 0.2, threshold: 1.15 } }), {
     init(ctx) {
       this.env = ctx.env = suburb(ctx); this.Cb = toon('corbett'); this.D = new Dog(); this.add(this.Cb.group); this.add(this.D.group);
       this.par = this.add(P.makeParcel()); this.scr = B.makePaperScraps(34, 7); this.add(this.scr.mesh); this.glow = this.add(new THREE.PointLight('#ffc860', 0, 5, 2));
@@ -240,14 +240,15 @@ export function shotsB() {
   }));
 
   // ---------------------------------------------------------------- 18 "...The World Cup."  (low-angle hero: he stands and raises it into the sky)
-  out.push(shot('reveal', 38.30, 39.90, LOOK({ focus: 3, aperture: 5, maxCoc: 22, subframes: 4, shutter: 0.6, exposure: 0.05, bloom: { strength: 0.3, threshold: 1.0 }, rays: { strength: 0.15, color: '#ffe2a0' }, vignette: 0.4 }), {
+  out.push(shot('reveal', 38.30, 39.90, LOOK({ focus: 3, aperture: 5, maxCoc: 22, subframes: 8, shutter: 0.25, exposure: 0.05, bloom: { strength: 0.3, threshold: 1.0 }, rays: { strength: 0.15, color: '#ffe2a0' }, vignette: 0.4 }), {
     init(ctx) {
       this.env = ctx.env = suburb(ctx); this.Cb = toon('corbett'); this.D = new Dog(); this.add(this.Cb.group); this.add(this.D.group);
       this.tro = this.add(P.makeTrophy(1.15)); this.sp = B.makeSparkles(150, { color: '#ffe2a0', size: 0.12, life: 1.0, speed: [0.8, 3.2], gravity: 0.4 }); this.add(this.sp.points); this.glow = this.add(new THREE.PointLight('#ffd68a', 0, 6, 2));
     },
     update(lt, ctx) {
       const c = ctx.camera, Cb = this.Cb, D = this.D, k = lt / 1.6, cx = XP + 0.3, cz = -2.6, tHit = 0.525;
-      const e = easeOut(clamp01((lt - 0.02) / 0.5)), yh = lerp(0.85, 1.88, e);       // 1.88 is as high as his fists can really go
+      const e = ss(0.0, 0.52, lt), yh = lerp(0.85, 1.88, e);       // 1.88 is as high as his fists can really go; smoothstep: it lands on the flash (tHit)
+      this.look.subframes = lt < 0.75 ? 8 : 3; this.look.shutter = lt < 0.75 ? 0.25 : 0.5;   // arms fly for the first 0.5 s: short shutter, many sub-frames
       place(Cb, cx, 0, cz, 0.0);
       Cb.pose({ t: lt, crouch: 0.6 * (1 - e), lean: -0.06 * e, headPitch: -0.3 * e, look: V(cx, 2.9, cz + 0.2), brow: 0.9, open: 0.35 + 0.4 * pulse(lt, tHit + 0.1, 0.2), smile: 0.5, blink: blinks(lt, 1.3),
         handL: { pos: V(0.14, yh, 0.12), pole: V(0.9, -0.2, -0.3) }, handLk: 1, handR: { pos: V(-0.14, yh, 0.12), pole: V(-0.9, -0.2, -0.3) }, handRk: 1 });
@@ -263,7 +264,7 @@ export function shotsB() {
   }));
 
   // ---------------------------------------------------------------- 19 "That July, England won it."  (Wembley: the captain lifts it, confetti, a packed stand behind)
-  out.push(shot('england', 39.90, 41.43, LOOK({ focus: 6, aperture: 3.5, maxCoc: 18, subframes: 3, exposure: 0.06, bloom: { strength: 0.18, threshold: 1.2 }, rays: { strength: 0.12, color: '#ffe0b0' } }), {
+  out.push(shot('england', 39.90, 41.43, LOOK({ focus: 6, aperture: 3.5, maxCoc: 18, subframes: 3, adaptive: { gap: 2.5, kmax: 16 }, exposure: 0.06, bloom: { strength: 0.18, threshold: 1.2 }, rays: { strength: 0.12, color: '#ffe0b0' } }), {
     init(ctx) {
       this.env = ctx.env = wembley(ctx); this.cap = toon('england', { hair: '#c8a050' }); this.m1 = toon('england', { hair: '#2a1a12', skin: '#d9a47e' }); this.m2 = toon('england', { hair: '#6a4a2a' });
       [this.cap, this.m1, this.m2].forEach(t => this.add(t.group)); this.tro = this.add(P.makeTrophy(1.3)); this.sp = B.makeSparkles(120, { color: '#ffe2a0', size: 0.18, life: 1.0, speed: [1, 4.5], gravity: 0.5 }); this.add(this.sp.points);

@@ -89,6 +89,7 @@ void main(){
 const PRE_FS = HEAD + COMMON + /* glsl */`
 uniform sampler2D tScene; uniform sampler2D tDepth; uniform sampler2D tAO; uniform sampler2D tRays;
 uniform mat4 invViewProj; uniform mat4 prevViewProj; uniform float mb; uniform vec2 res;
+uniform float mbCenter; uniform float mbMax; uniform float mbTaps;
 uniform float aoStrength; uniform vec3 rayColor; uniform float rayStrength;
 void main(){
   float d = texture(tDepth, vUv).r;
@@ -99,12 +100,13 @@ void main(){
     vec2 vel = (pc.xy / pc.w * 0.5 + 0.5 - vUv) * mb;
     float l = length(vel * res);
     if (l > 1.0) {
-      if (l > 60.0) vel *= 60.0 / l;
-      int n = int(clamp(l * 0.5, 2.0, 16.0));
+      float cap = mbMax * res.x / 1080.0;
+      if (l > cap) { vel *= cap / l; l = cap; }
+      int n = int(clamp(l * 0.5, 2.0, mbTaps));
       vec3 acc = vec3(0.0); float jit = ign(gl_FragCoord.xy);
-      for (int i = 0; i < 16; i++) {
+      for (int i = 0; i < 24; i++) {
         if (i >= n) break;
-        acc += texture(tScene, vUv + vel * ((float(i) + jit) / float(n) - 0.35)).rgb;
+        acc += texture(tScene, vUv + vel * ((float(i) + jit) / float(n) - mbCenter)).rgb;
       }
       col = acc / float(n);
     }
@@ -300,7 +302,7 @@ export class CinePipeline {
     this.rays = quad(RAYS_FS, { tScene: U(null), tDepth: U(this.rtScene.depthTexture), sunUV: U(new THREE.Vector2(0.5, 0.5)), density: U(0.95), decay: U(0.965), thresh: U(0.9) });
     this.pre = quad(PRE_FS, Object.assign(cam(), {
       tScene: U(null), tDepth: U(this.rtScene.depthTexture), tAO: U(this.rtAO.texture), tRays: U(this.rtRays.texture),
-      invViewProj: U(new THREE.Matrix4()), prevViewProj: U(new THREE.Matrix4()), mb: U(0), res: U(full), aoStrength: U(0.8), rayColor: U(new THREE.Color(1, 0.8, 0.5)), rayStrength: U(0),
+      invViewProj: U(new THREE.Matrix4()), prevViewProj: U(new THREE.Matrix4()), mb: U(0), mbCenter: U(0.35), mbMax: U(60), mbTaps: U(16), res: U(full), aoStrength: U(0.8), rayColor: U(new THREE.Color(1, 0.8, 0.5)), rayStrength: U(0),
     }));
     this.dof = quad(DOF_FS, Object.assign(cam(), dofU(), { tColor: U(this.rtPre.texture), tDepth: U(this.rtScene.depthTexture), res: U(half) }));
     this.near = quad(NEAR_FS, Object.assign(cam(), dofU(), { tColor: U(this.rtPre.texture), tDepth: U(this.rtScene.depthTexture), res: U(half) }));
@@ -344,7 +346,8 @@ export class CinePipeline {
   }
 
   // All post work after the last sub-frame; writes the finished frame to the canvas.
-  finish(scene, camera, look, t, { K = 1, prevViewProj = null, sunDir = null } = {}) {
+  finish(scene, camera, look, t, { K = 1, prevViewProj = null, sunDir = null, fill = null } = {}) {   // fill: sub-frame gap-fill blur (see main.js), a scale on the camera blur
+
     const r = this.r, W = this.W, H = this.H;
     camera.updateMatrixWorld();
     const proj = camera.projectionMatrix, projInv = proj.clone().invert();
@@ -377,7 +380,8 @@ export class CinePipeline {
     // pre pass
     const P = this.pre.u;
     P.tScene.value = src; P.invViewProj.value.copy(vp).invert();
-    P.prevViewProj.value.copy(prevViewProj || vp); P.mb.value = prevViewProj ? (look.motionBlur ?? 1) : 0;
+    P.prevViewProj.value.copy(prevViewProj || vp); P.mb.value = prevViewProj ? (fill ?? look.motionBlur ?? 1) : 0;
+    P.mbCenter.value = fill != null ? 0.5 : 0.35; P.mbMax.value = fill != null ? 160 : 60; P.mbTaps.value = fill != null ? 24 : 16;
     P.aoStrength.value = A.strength ?? 0.85; P.rayStrength.value = rayOn ? G.strength : 0; P.rayColor.value.set(G.color || '#ffcf8a');
     this._pass(this.pre, this.rtPre); this._t('pre');
     // depth of field

@@ -25,7 +25,7 @@ export function aim(c, pos, tgt, fov = null, roll = 0) {
 export const hand = (t, a = 0.01) => V(Math.sin(t * 1.3) * a + Math.sin(t * 2.9 + 1) * a * 0.4, Math.sin(t * 1.7 + 2) * a * 0.7 + Math.sin(t * 3.7) * a * 0.3, Math.sin(t * 1.1 + 4) * a * 0.5);
 
 /** the base look for most shots */
-export const LOOK = (over = {}) => Object.assign({ focus: 4, aperture: 9, maxCoc: 22, nearBlur: 0.8, exposure: 0, contrast: 1.07, saturation: 1.12, motionBlur: 1, subframes: 2, shutter: 0.5,
+export const LOOK = (over = {}) => Object.assign({ focus: 4, aperture: 9, maxCoc: 22, nearBlur: 0.8, exposure: 0, contrast: 1.07, saturation: 1.12, motionBlur: 1, subframes: 2, shutter: 0.5, adaptive: { gap: 4, kmax: 12 },
   bloom: { strength: 0.13, threshold: 1.3 }, vignette: 0.3, noCamLife: true, ca: 0.5, grain: 0.02 }, over);
 
 /** a shot that tracks the objects it adds so teardown can remove them */

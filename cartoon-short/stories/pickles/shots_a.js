@@ -132,7 +132,7 @@ export function shotsA() {
   }));
 
   // ---------------------------------------------------------------- 06 the police search: a whip-pan from the bin to the post box
-  out.push(shot('police', 13.31, 15.95, LOOK({ focus: 7, aperture: 7, maxCoc: 20, subframes: 3, motionBlur: 1.3 }), {
+  out.push(shot('police', 13.31, 15.95, LOOK({ focus: 7, aperture: 7, maxCoc: 20, subframes: 3, motionBlur: 1.3, mbFill: 1 }), {
     init(ctx) {
       this.env = ctx.env = london(ctx); const e = this.env; e.bus.position.set(-300, 0, 6); e.cab.position.set(-300, 0, 9); e.car.position.set(-300, 0, 0); e.banner.visible = false;
       this.lampX = e.lamps[2].position.x; e.lamps[2].position.x = 9;

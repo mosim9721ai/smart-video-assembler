@@ -89,7 +89,7 @@ export function shotsC() {
   }));
 
   // ---------------------------------------------------------------- 22 "That wasn't the last time the World Cup was stolen."  (newspapers spin in, the last one slams down)
-  out.push(shot('again', 45.50, 48.34, LOOK({ focus: 2.45, aperture: 3, maxCoc: 14, subframes: 4, shutter: 0.7, exposure: 0.05, bloom: { strength: 0.18, threshold: 1.2 }, vignette: 0.5 }), {
+  out.push(shot('again', 45.50, 48.34, LOOK({ focus: 2.45, aperture: 3, maxCoc: 14, subframes: 8, shutter: 0.4, exposure: 0.05, bloom: { strength: 0.18, threshold: 1.2 }, vignette: 0.5 }), {
     init(ctx) {
       this.env = ctx.env = stage(ctx); this.env.pedestal.visible = false;
       const defs = [['WORLD CUP STOLEN', '#ece0c2', '#1a1a1a'], ['WORLD CUP STOLEN', '#e4d6b6', '#1a1a1a'], ['CUP STOLEN', '#efe4c8', '#1a1a1a'], ['STOLEN AGAIN', '#f4ecd6', '#a01820']];

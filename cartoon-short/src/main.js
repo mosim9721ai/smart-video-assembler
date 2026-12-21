@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { Pipeline } from './post.js';
 import { CinePipeline } from './cine.js';
+import { adaptMotion } from './adaptive.js';
 import { drawCaption, buildCaptionGroups, setCaptionStyle } from './captions.js';
 
 const params = new URLSearchParams(location.search);
@@ -98,14 +99,31 @@ window.renderFrame = (f, opts = {}) => {
   };
   let look = stateAt(lt, t);
   if (pipe.cine) {
-    const K = Math.max(1, look.subframes | 0), shutter = (look.shutter ?? 0.5) / FPS;
+    let K = Math.max(1, look.subframes | 0), shutF = look.shutter ?? 0.5, fill = look.mbFill ?? 0;
+    if (look.adaptive) {    // look.adaptive: pick K and shutter for this frame from how far things really move (src/adaptive.js)
+      const mb = adaptMotion({ scene: env.scene, camera, stateAt, lt, t, K0: K, shutter0: shutF, W, H, FPS, opts: look.adaptive });
+      K = mb.K; shutF = mb.shutter; fill = mb.fill || fill; window.__mb = mb;
+      look = stateAt(lt, t);   // the probes moved the world: back to the middle of the frame
+      if (opts.adaptOnly) return JSON.stringify(mb);
+    }
+    const shutter = shutF / FPS;
     if (K > 1) {            // average K moments inside the shutter: real motion blur (objects too) and anti-aliasing
+      let dtLast = 0;
       for (let k = 0; k < K; k++) {
-        const dt = ((k + 0.5) / K - 0.5) * shutter;
+        const dt = ((k + 0.5) / K - 0.5) * shutter; dtLast = dt;
         look = stateAt(lt + dt, t + dt);
         pipe.beauty(env.scene, camera, look, { k, K, jitter: true });
       }
-      pipe.finish(env.scene, camera, look, t, { K, sunDir: env.sunDir });
+      // gap fill (look.mbFill): when the camera moves farther between two sub-frames than a few pixels the K copies show as a
+      // stepped ghost. A camera-reprojection blur as long as that gap, centred, welds them into one continuous streak.
+      let gapPrev = null;
+      if (fill > 0) {
+        const gap = shutter / K;
+        stateAt(lt + dtLast - gap, t + dtLast - gap); camera.updateMatrixWorld();
+        gapPrev = camera.projectionMatrix.clone().multiply(camera.matrixWorld.clone().invert());
+        look = stateAt(lt + dtLast, t + dtLast);
+      }
+      pipe.finish(env.scene, camera, look, t, { K, sunDir: env.sunDir, prevViewProj: gapPrev, fill: fill > 0 ? fill : null });
     } else {
       let prev = null;      // camera-only motion blur from the previous camera pose
       if ((look.motionBlur ?? 0) > 0) {
