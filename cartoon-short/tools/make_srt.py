@@ -20,7 +20,10 @@ def stamp(x):
     return '%02d:%02d:%02d,%03d' % (h, m, s, ms)
 
 
-WEAK = {'a', 'an', 'the', 'to', 'of', 'on', 'in', 'at', 'for', 'with', 'and', 'but', 'or', 'named', 'so', 'is', 'were', 'was', 'be', 'got', 'one', 'very'}
+WEAK = {'a', 'an', 'the', 'to', 'of', 'on', 'in', 'at', 'for', 'with', 'and', 'but', 'or', 'named', 'so', 'is', 'were', 'was', 'be', 'got', 'one', 'very',
+        'from', 'their', 'his', 'her', 'its', 'our', 'your', 'my', 'that', 'who', 'which', 'than', 'as', 'if', 'when'}
+# a caption is easiest to read when the next one opens a new phrase: 'a glass case | at a London stamp show', not 'a glass | case at ...'
+STARTERS = {'at', 'in', 'on', 'with', 'from', 'to', 'for', 'that', 'who', 'which', 'because', 'when', 'so', 'and', 'but', 'or', 'as', 'after', 'before', 'while', 'by', 'into'}
 
 
 def clauses(ws):
@@ -49,6 +52,7 @@ def best_split(ws):
             ideal = length(ws) / len(parts)
             cost = sum((length(p) - ideal) ** 2 for p in parts)
             cost += sum(400 for p in parts[:-1] if p[-1]['w'].lower().strip(',.') in WEAK)
+            cost -= sum(300 for q in parts[1:] if q[0]['w'].lower().strip(',.') in STARTERS)
             cost += sum(400 for p, q in zip(parts, parts[1:]) if p[-1]['w'][:1].isupper() and q[0]['w'][:1].isupper())   # keep names whole
             if best is None or cost < best[0]: best = (cost, parts)
             return

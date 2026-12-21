@@ -98,6 +98,33 @@ python3 tools/make_srt.py stories/cow-eyes/assets/timing.json seo/cow-eyes/eyes_
 `audio.py` also writes `_music`, `_sfx`, `_amb`, `_voice` and `_nomusic` stems, all at the mix's scale. Run Whisper on the mix
 and on `_nomusic` to find any word the music or the effects hide.
 
+### The Dog That Found the World Cup (`stories/pickles`), the first full film on the cine renderer
+
+London, 1966: the Jules Rimet Trophy is stolen from a stamp show, a dog called Pickles finds it a week later, and the story ends
+with the 1983 theft in Rio that nobody has solved. 64.6 s, 28 shots, 1080x1920, `PIPELINE = 'cine'`. Everything is 3D: a clay-toy
+`Toon` cast in different outfits (bobby, trilby, coat, cap, shorts), a four-legged `Pickles` rig, Westminster Central Hall, a London
+street, a police station, a park, a Wembley stand, a newsroom, the Rio facade at night. The shots are split over `shots_a.js`
+(1-9), `shots_b.js` (10-20) and `shots_c.js` (21-28); `common.js`, `props.js`, `sets_out.js`, `sets_in.js` and `envs.js` hold the shared parts.
+
+```bash
+python3 -I tools/make_vo.py <models> stories/pickles/assets bm_george stories/pickles 1.25
+node tools/still.mjs out --story pickles --w 540 --h 960 --shot arrest:0.9 --shot empty:1.1      # look at single moments
+node tools/probe.mjs --story pickles --shot arrest:0.9 'return JSON.stringify(c.position.toArray())'   # read a value (here the camera) inside a shot at local time 0.9
+KEEP_TMP=1 tools/render_parallel.sh output/pk_video.mp4 --story pickles --w 1080 --h 1920 --crf 16 --jobs 4 --chunks 16 --frames 1937
+python3 stories/pickles/audio.py stories/pickles/assets/timing.json stories/pickles/assets/vo.wav output/pk_mix.wav
+python3 tools/mask_check.py output/pk_mix.wav output/pk_mix_voice.wav stories/pickles/assets/timing.json \
+  --stems output/pk_mix_music.wav output/pk_mix_sfx.wav output/pk_mix_amb.wav
+python3 tools/master.py output/pk_mix.wav output/pk_mix_norm.wav --lufs -14 --tp -1.5
+ffmpeg -i output/pk_video.mp4 -i output/pk_mix_norm.wav -filter_complex "[0:v]tpad=stop_mode=clone:stop_duration=1.4,format=yuv420p[v]" \
+  -map "[v]" -map 1:a -c:v libx264 -preset slow -crf 16 -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest output/the_dog_that_found_the_world_cup.mp4
+python3 tools/make_srt.py stories/pickles/assets/timing.json seo/pickles/the_dog_that_found_the_world_cup.en.srt
+```
+
+`stories/pickles/audio.py` writes the whole sound track: a 28-section MIDI score (swing band with jazz kit, a samba for Brazil, creeping
+pizzicato for the thefts, choir and brass for the find, a lonely oboe for the empty cabinet) rendered with FluidSynth, about 600 synthesized
+effects placed on the frames where the shots act (footsteps from the gait phase, the glass break on the crowbar's strike, a record scratch
+after "cup"), ambience beds per place, and a dynamic-EQ pass that keeps the voice 9 dB above everything else in the speech bands.
+
 ## The cine renderer: PBR 3D with a film-style post stack (`PIPELINE = 'cine'`)
 
 The default pipeline draws flat, ink-outlined 2D characters in a painted 3D world. A story can instead opt into the
